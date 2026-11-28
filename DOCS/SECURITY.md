@@ -1,9 +1,10 @@
-Last verified: 2026-10-24, 670b4de
+Last verified: 2026-11-28, 9aabbff
 # Security
 
-This page covers the security controls in the VoiceIQ service at the commit
-above, how to report a vulnerability, how secrets are handled, and the known
-limitations in general terms. It does not repeat two related documents:
+This page covers the security controls in the VoiceIQ service, and one
+control in its evaluation tooling, at the commit above, how to report a
+vulnerability, how secrets are handled, and the known limitations in general
+terms. It does not repeat two related documents:
 
 - [DATA-FLOW.md](DATA-FLOW.md) lists every point where data leaves the host.
 - [SECURITY-HARDENING-PLAN.md](SECURITY-HARDENING-PLAN.md) records the Tier S
@@ -70,7 +71,7 @@ container. The limitations below assume this setup.
 | 6 | Retention of job files and stored records | `app/utils/retention.py`, `app/utils/job_io.py` | `test_job_retention.py`, `test_record_retention.py` | `3c3adb2`, `cbdafb4` |
 | 7 | API docs hidden in production | `app/main.py`, `app/insight_main.py` | `test_docs_gating.py` | `c7c34db` |
 | 8 | Egress controls | `app/utils/factcheck_gate.py` | `test_factcheck_gate.py` | `61fbf56` |
-| 9 | HMAC-signed callback, https only | `app/agent_brain/integrations/java_callback_client.py` | `app/agent_brain/tests/test_java_callback.py`, `app/agent_brain/tests/test_pipeline_callback.py` | `a54944b` |
+| 9 | HMAC-signed callback; https only, except plain http to a local host | `app/agent_brain/integrations/java_callback_client.py` | `app/agent_brain/tests/test_java_callback.py`, `app/agent_brain/tests/test_pipeline_callback.py` | `a54944b` |
 | 10 | Secrets kept out of logs | `app/utils/logger.py`, `app/pipeline/orchestrator.py` | `test_logging_hygiene.py`, `test_logging_settings.py` | `c1b35d9`, `cedfe96`, `dc03a44`, `e25a3b2`, `45a5b22` |
 | 11 | Internal detail kept out of responses (where fixed) | several, see below | `test_factcheck_source_replies.py`, `test_error_text.py`, `test_non_finite_inputs.py`, `test_factcheck_reply_limits.py`, `test_pipeline_error_text.py`, `test_readiness.py` | `f7ecd55`, `9aff207`, `8e51a94`, `0011dd7`, `93dda14`, `83803b5`, `dc97a84`, `660558c` |
 | 12 | Secret scanning (gitleaks) | `.pre-commit-config.yaml`, `.github/workflows/test.yml` | — | `fceeeac`, `1a9fbed`, `c661bad` |
@@ -79,6 +80,7 @@ container. The limitations below assume this setup.
 | 15 | Audio length limit | `app/utils/audio_utils.py`, `app/pipeline/orchestrator.py` | `test_audio_duration.py`, `test_orchestrator.py` | `6c17c72` |
 | 16 | Fact-check run caps | `app/insights/core/factcheck/factcheck_engine.py` | `test_factcheck_run_limits.py` | `da92ae4` |
 | 17 | Weights-only loading of the diarization checkpoints | `app/services/diarization_service.py` | `test_diarization_service.py` | `9887e0b` |
+| 18 | Bake-off harness output kept on the host (evaluation tooling) | `app/evaluation/bakeoff/wrapper.py`, `app/evaluation/bakeoff/cli.py`, `app/evaluation/bakeoff/records.py`, `app/evaluation/bakeoff/launch.py`, `app/evaluation/bakeoff/client.py` | `app/evaluation/tests/test_wrapper.py`, `app/evaluation/tests/test_cli.py`, `app/evaluation/tests/test_hygiene.py` | `91d8289`, `cf874ee`, `feee39a` |
 
 Test files without a path are in `app/insights/tests/`.
 
@@ -242,7 +244,7 @@ are turned off in both entry points (`app/main.py:45-52`,
 The full list of egress points, with what is sent to each, is in
 [DATA-FLOW.md](DATA-FLOW.md).
 
-### 9. HMAC-signed callback, https only
+### 9. HMAC-signed callback; https only, except plain http to a local host
 
 Every callback carries two signatures (`java_callback_client.py:78-95`):
 
@@ -408,6 +410,33 @@ service never sets `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD`; setting it turns
 this protection off for every model the process loads, so do not use it
 outside a local test. The model repositories are fetched at their latest
 revision; no revision is pinned.
+
+### 18. Bake-off harness output kept on the host
+
+The D6 bake-off harness in `app/evaluation/bakeoff/` is evaluation tooling,
+not part of the service, which never imports it. Every harness step that
+reads the gold set or a run directory runs only through a wrapper; run
+directly, such a step refuses before it reads anything (`cli.py:459-496`).
+Before the step runs, the wrapper points its standard output and standard
+error at a log file on the host, created new and refused when its resolved
+path runs through a folder whose name starts with OneDrive, and leaves them
+there until the process exits (`wrapper.py:290-312`, `launch.py:309-310`,
+`records.py:241-247`). The console gets only `key: value` lines whose key
+is on a fixed list and whose value matches that key's grammar: exit codes,
+ids, counts, hashes, fractions, fault kinds, and values from fixed sets or
+fixed patterns (such as the command name, the decision rule, the error
+class, the gold version and report file names), with the log's file name
+and a count of anything withheld (`wrapper.py:74-127`, `:173-196`). It
+never shows a path, a message or a row. An error shows only as a class name
+from a fixed list, as `usage`, or as `other`; a refusal whose class is not
+on the list is withheld and counted (`wrapper.py:237-250`,
+`cli.py:489-491`). The log is meant for the project owner alone; the code
+creates it with default file permissions. The harness's only network client
+accepts the base address `http://127.0.0.1:<port>` alone (`client.py:108`,
+`:218-226`), so the harness itself sends nothing to another host. The
+console still shows counts computed over the gold text, such as overlap
+counts, which say a little about that text. The wrapper's tests run
+locally, outside CI ([WORKFLOW.md](WORKFLOW.md#the-bake-off-harness-tests)).
 
 ### Also in place
 
