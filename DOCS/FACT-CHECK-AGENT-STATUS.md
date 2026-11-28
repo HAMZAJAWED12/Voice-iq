@@ -15,8 +15,8 @@ Source plan: `VoiceIQ_Fact_Check_Agent_Implementation_Plan.pdf` v1.1
 | | |
 |---|---|
 | Date | 2026-11-28 |
-| Branch | `main` @ `bec15ec` (as of 2026-11-27; pull request #1 merged `sprint7/doc-sync` at `49063bb`: M1 at `c1b35d9` + `cedfe96`; M2 at `9aff207`; M3 at `dc03a44`; M4 at `8e51a94`; M5 at `1dbfac7`; M6 at `dc9caf3`; M7 at `dbae452`; pull-request review fix round at `8563572`, `efdd1a9`, `ee2e15b`); the Phase 0 sign-off is recorded on `sprint7/phase0-decisions`, merged by pull request #2 (`6e92898`); the diarization fix (`9887e0b`) was merged by pull request #3 (`4025199`); the gold set v0.4 (`d7071b2`) by pull request #4 (`c021e03`); the D5 run deadline and the signed D6 criteria note S1 and S2 (`420f659`, `ed6792c`) by pull request #5 (`3a22ed2`); the bake-off model-weight record (`be42d0d`) by pull request #6 (`a16f72c`); the removal of diarization's Hugging Face login (`670b4de`, `551fc85`) by pull request #7 (`c86f0fc`); the D6 bake-off harness H1 to H3 (`fb4a5d8`, `91d8289`, `cf874ee`), with three docs commits (`911ddb1`, `86fd358`, `0ea4ddd`) and three commits that correct stale notes (`3059a59`, `962e0da`, `247d8a1`), by pull request #8 (`6534094`), from `sprint7/phase1-harness`, cut from `main` at `c021e03` with `main` at `c86f0fc` merged in (`cbc3e2f`); the docs commit that records pull request #8 (`8a62a37`) by pull request #9 (`b2f32d1`), from the same branch; harness milestone H4a (`ad6b79e`), the docs commit that records H4a and pull request #9 (`39e51d3`), and the commit that makes the harness messages cite the signed D6 criteria note (`a97679c`), by pull request #10 (`0bd99d0`), from the same branch; the docs commit that records pull request #10 and H4a (`e97e13d`) by pull request #11 (`b7ec04f`), from the same branch; harness milestone H4b (`7f91130`) and the docs commit that records H4b and pull request #11 (`8c0fd31`) by pull request #12 (`efb1f03`), from the same branch; the docs commit that records pull request #12 and H4b on `main` (`144fd66`) by pull request #13 (`631e658`), from the same branch; and the eight commits after `631e658` by pull request #14 (`bec15ec`, 2026-11-27), from `sprint7/demo` (cut from `sprint7/phase1-harness` at `ef8b556`): the six harness-branch commits `e85c273` to `ef8b556` (the docs that record the plan to the first run, H5a's code, claim fidelity (AMB-4), the closed NEEDS-OWNER markers, the signed D6 criteria note S3 and a fix to the command line's context check), the fact-check demo (`1f6d793`) and its docs (`913c714`). Its three CI checks passed (lint, types and secrets; unit tests on 3.10 and 3.11). The remote branches `sprint7/demo` (`913c714`) and `sprint7/phase1-harness` (`144fd66`) still exist; the local `sprint7/phase1-harness` is at `ef8b556`, which is on `main` |
-| Current phase | **Phase 0 — Contract and scope lock: complete** (signed 2026-10-19). **Phase 1 — model bake-off: in progress.** The gold set is at v0.4 (200 items, not yet frozen as v1.0), and the bake-off harness has milestones H1 to H4b on `main` (H4b merged by pull request #12, `efb1f03`), with H5a under way (its code is on `main` since pull request #14, `bec15ec`; its frozen inputs are not committed); no bake-off has run. A demo on synthetic transcripts, on a model that is not pinned (`1f6d793`), is on `main` too, and the project owner accepted it on 2026-11-28. Phases 2–7 not started. No Sprint 7 application code exists: the harness and the demo are evaluation tooling under `app/evaluation/`, not application code (the harness's place is set in [D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 item 9; the demo sits beside it). |
+| Branch | `main` @ `d81e697` (as of 2026-11-28; pull request #1 merged `sprint7/doc-sync` at `49063bb`: M1 at `c1b35d9` + `cedfe96`; M2 at `9aff207`; M3 at `dc03a44`; M4 at `8e51a94`; M5 at `1dbfac7`; M6 at `dc9caf3`; M7 at `dbae452`; pull-request review fix round at `8563572`, `efdd1a9`, `ee2e15b`); the Phase 0 sign-off is recorded on `sprint7/phase0-decisions`, merged by pull request #2 (`6e92898`); the diarization fix (`9887e0b`) was merged by pull request #3 (`4025199`); the gold set v0.4 (`d7071b2`) by pull request #4 (`c021e03`); the D5 run deadline and the signed D6 criteria note S1 and S2 (`420f659`, `ed6792c`) by pull request #5 (`3a22ed2`); the bake-off model-weight record (`be42d0d`) by pull request #6 (`a16f72c`); the removal of diarization's Hugging Face login (`670b4de`, `551fc85`) by pull request #7 (`c86f0fc`); the D6 bake-off harness H1 to H3 (`fb4a5d8`, `91d8289`, `cf874ee`), with three docs commits (`911ddb1`, `86fd358`, `0ea4ddd`) and three commits that correct stale notes (`3059a59`, `962e0da`, `247d8a1`), by pull request #8 (`6534094`), from `sprint7/phase1-harness`, cut from `main` at `c021e03` with `main` at `c86f0fc` merged in (`cbc3e2f`); the docs commit that records pull request #8 (`8a62a37`) by pull request #9 (`b2f32d1`), from the same branch; harness milestone H4a (`ad6b79e`), the docs commit that records H4a and pull request #9 (`39e51d3`), and the commit that makes the harness messages cite the signed D6 criteria note (`a97679c`), by pull request #10 (`0bd99d0`), from the same branch; the docs commit that records pull request #10 and H4a (`e97e13d`) by pull request #11 (`b7ec04f`), from the same branch; harness milestone H4b (`7f91130`) and the docs commit that records H4b and pull request #11 (`8c0fd31`) by pull request #12 (`efb1f03`), from the same branch; the docs commit that records pull request #12 and H4b on `main` (`144fd66`) by pull request #13 (`631e658`), from the same branch; and the eight commits after `631e658` by pull request #14 (`bec15ec`, 2026-11-27), from `sprint7/demo` (cut from `sprint7/phase1-harness` at `ef8b556`): the six harness-branch commits `e85c273` to `ef8b556` (the docs that record the plan to the first run, H5a's code, claim fidelity (AMB-4), the closed NEEDS-OWNER markers, the signed D6 criteria note S3 and a fix to the command line's context check), the fact-check demo (`1f6d793`) and its docs (`913c714`). Its three CI checks passed (lint, types and secrets; unit tests on 3.10 and 3.11). The docs commit that records pull request #14 on `main` and the demo's acceptance (`4d2650d`) was merged by pull request #15 (`d81e697`, 2026-11-28), from `sprint7/demo-accepted`, cut from `main` at `bec15ec`; its three CI checks passed. The remote branches `sprint7/demo` (`913c714`), `sprint7/demo-accepted` (`4d2650d`) and `sprint7/phase1-harness` (`144fd66`) still exist; the local `sprint7/phase1-harness` was fast-forwarded to `d81e697` and holds harness milestone H5a's frozen inputs (`a67178a`) and the docs commit that records them, which are not on `main` and not pushed |
+| Current phase | **Phase 0 — Contract and scope lock: complete** (signed 2026-10-19). **Phase 1 — model bake-off: in progress.** The gold set is at v0.4 (200 items, not yet frozen as v1.0), and the bake-off harness has milestones H1 to H4b on `main` (H4b merged by pull request #12, `efb1f03`) and H5a committed (its code on `main` since pull request #14, `bec15ec`; its frozen inputs, their hash file and the synthetic dev set in `a67178a` on `sprint7/phase1-harness`, not yet merged), with H5b, the freeze on gold v1.0, next; no bake-off has run. A demo on synthetic transcripts, on a model that is not pinned (`1f6d793`), is on `main` too, and the project owner accepted it on 2026-11-28. Phases 2–7 not started. No Sprint 7 application code exists: the harness and the demo are evaluation tooling under `app/evaluation/`, not application code (the harness's place is set in [D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 item 9; the demo sits beside it). |
 | Overall progress | **4.17 %** |
 
 **How the percentage is computed** — countable plan deliverables only. Each
@@ -40,7 +40,7 @@ deliverables approved **3 / 3**. Some values are still open (see
 and the earliest phase any of them names is Phase 2. Prerequisite fixes (such
 as M1) are not plan deliverables and do not move the percentage. The
 Phase 1 work so far (the gold set up to v0.4, harness milestones H1 to
-H3, H4a and H4b, H5a's code and the demo) completes no Phase 1 bullet:
+H3, H4a, H4b and H5a, and the demo) completes no Phase 1 bullet:
 the gold set is not frozen as v1.0, H5 is not finished, and no exit
 deliverable in *Acceptance evidence* holds yet, so the figure stays
 4.17 %. The demo moves nothing because it is not the bake-off: it pins no
@@ -48,10 +48,52 @@ model and measures no verdict quality.
 
 ## Completed
 
-Verified against the repository on 2026-11-28 (`bec15ec`).
+Verified against the repository on 2026-11-28 (`a67178a`).
 
 - **Phase 1 work so far** (no Phase 1 bullet is done yet; see *How the
   percentage is computed*):
+  - **H5a's frozen inputs** (2026-11-28), on `sprint7/phase1-harness`,
+    not yet merged:
+    - `a67178a` — **H5a's frozen inputs, their hash file and the
+      synthetic dev set**, the data commit of H5a after its code
+      (`feee39a`). `app/evaluation/frozen/` holds five prompt files under
+      `prompts/` (the extraction prompt set, the reasoning-probe prompt
+      and the retry wording), `probe.json` (the reasoning probe: 20
+      claims, each with 5 sources), `warmup.json` (the discarded warm-up
+      conversation), the hash file `INPUTS.sha256` over those seven files
+      (each hash over the file's bytes with LF line ends; the loader
+      checks it before it parses any file) and a README that is not
+      hashed. `app/evaluation/devset/` holds the synthetic dev set the
+      extraction prompt and the retry wording were developed on, with one
+      candidate, Qwen3-4B: 12 files and a README, not hashed and read by
+      no module or test; its labels are the drafter's, not approved by
+      the project owner. Everything is synthetic and written fresh, with
+      no gold text and no verdict labels. The project owner reviewed and
+      approved the prompts, the retry wording, the probe and the warm-up
+      before the freeze, and the dev set is committed on the project
+      owner's go. The SHA-256 of `INPUTS.sha256` as stored in git is
+      `24ab0d354a42c2bc9d2c9a9a566ba31d05108100117f458cf290bce1da36ee1a`.
+      Data files and a two-line `.gitattributes` rule that keeps LF line
+      ends in the two folders; no code or test changes. The hygiene test
+      that verifies the committed inputs against their hash file, skipped
+      until this commit, now runs: 6184 passed, 3 skipped.
+
+    Harness tests at `a67178a` (2026-11-28, local `.venv`, CPython
+    3.12.10): 6184 passed, 3 skipped (two need a symlink, which this host
+    refuses, and one a directory name ending in a space, which this host
+    drops); one more than the 6183 at `1f6d793`, from the hygiene test
+    that the committed frozen inputs switch on. On WSL, Python 3.11.17,
+    the same tests give 6180 passed and 7 skipped (all seven are f-string
+    forms that only the Python 3.12 parser accepts, in `test_hygiene.py`).
+    `ruff check` and `ruff format --check` on `app/evaluation` are clean
+    (67 files), so are `ruff check .` and `ruff format --check .` (275
+    files), and `mypy --python-version 3.10` finds no issues in the 22
+    source files of `app/evaluation/bakeoff` and the 4 of
+    `app/evaluation/demo`. No test uses a gold row, and H5a adds no
+    NEEDS-OWNER marker. H5a changes no file outside `app/evaluation/`
+    except the two `.gitattributes` lines. The main suite
+    (`app/insights/tests/` and `app/agent_brain/tests/`) gives 1797
+    passed locally at `a67178a`.
   - **Fact-check demo, not pinned** (2026-11-27), on `sprint7/demo`, cut
     from `sprint7/phase1-harness` at `ef8b556`; merged with its docs
     (`913c714`) by pull request #14 (`bec15ec`):
@@ -83,8 +125,9 @@ Verified against the repository on 2026-11-28 (`bec15ec`).
     - **First live page** (2026-11-27), rendered on the project's local
       machine inside the loopback-only namespace: Qwen3-4B (Q4_K_M) at a
       context of 21,504 tokens with the q8_0 KV cache of the signed note
-      S3. It used the reviewed draft prompts, not committed frozen inputs
-      (see *Next milestone*). Result: 21 claims; 14 verdicts (7
+      S3. It used the reviewed draft prompts; the frozen inputs were
+      committed later, in `a67178a` (see *H5a's frozen inputs* above).
+      Result: 21 claims; 14 verdicts (7
       SUPPORTED, 6 CONTRADICTED, 1 INSUFFICIENT_EVIDENCE), 6 claims with
       no evidence fixture and 1 leaked out-of-scope claim; every call was
       valid at its first attempt. Verdict quality is not measured; an
@@ -107,9 +150,13 @@ Verified against the repository on 2026-11-28 (`bec15ec`).
       gold`, `run` and `context`; `report` and `void` go to `entry`
       unchanged) and the wrapper (`wrapper`: every step that reads gold
       runs with its output in a log on the host, and the console shows
-      only checked fields). 5876 passed, 4 skipped (the new skip waits
-      for the committed frozen inputs). H5a itself stays under way (see
-      *In progress*).
+      only `key: value` fields whose values match a fixed grammar: exit
+      codes, ids, counts, hashes, fractions, fault kinds, and values from
+      fixed sets or fixed patterns (such as the command name, the
+      decision rule, the error class, the gold version and report file
+      names), with the log's file name and a count of anything
+      withheld). 5876 passed, 4 skipped (the new skip waited for the
+      committed frozen inputs). Its frozen inputs followed in `a67178a`.
     - `b69e580` — **claim fidelity and per-proposition recall**, the two
       reported-only metrics of note section 5.2, as the project owner
       ruled them (AMB-4), in the new module `fidelity`. 6024 passed, 4
@@ -128,8 +175,8 @@ Verified against the repository on 2026-11-28 (`bec15ec`).
       skipped.
 
     The counts are those in each commit message (`.venv`, CPython 3.12).
-    At `1f6d793`, `mypy --python-version 3.10 app/evaluation/bakeoff`
-    finds no issues in 22 source files.
+    The harness's test evidence at `a67178a` is under *H5a's frozen
+    inputs* above.
   - **Gold set v0.1 to v0.4** (2026-10-23 to 2026-10-25), on
     `sprint7/phase1-gold-set`, merged by pull request #4 (`c021e03`):
     [GOLD-SET-LABELLING-GUIDE.md](GOLD-SET-LABELLING-GUIDE.md), now v0.7
@@ -189,8 +236,8 @@ Verified against the repository on 2026-11-28 (`bec15ec`).
       docstring only. 983 new passing tests. At this commit it loaded
       no machine evidence, so gate M could not pass and a scored report
       pinned nothing (rule 5), and a run to be scored that held an
-      attempt's host record was refused; H4b (`7f91130`) ends both. No
-      model or server has run through this code.
+      attempt's host record was refused; H4b (`7f91130`) ends both. When
+      it was committed, no model or server had run through this code.
     - `a97679c` — **the harness messages cite the signed note:** twelve
       operator messages of the report and void commands, and one note in
       every scored report body, cited rule ids of a milestone spec outside
@@ -222,10 +269,10 @@ Verified against the repository on 2026-11-28 (`bec15ec`).
       of microseconds, a contention command that ended early can be
       recorded as terminated, so the report lists the together session
       as present, not partial; gate M's swap and RAM figures are not
-      affected. No model, server or `nvidia-smi` has run through this
-      code; the `nvidia-smi` command lines, line form and compute-apps
-      header follow an operator capture in WSL, inside the loopback-only
-      namespace.
+      affected. When it was committed, no model, server or `nvidia-smi`
+      had run through this code; the `nvidia-smi` command lines, line
+      form and compute-apps header follow an operator capture in WSL,
+      inside the loopback-only namespace.
 
     Harness tests at `efb1f03` (2026-11-14, local `.venv`, CPython
     3.12.10): 4877 passed, 3 skipped (two need a symlink, which this host
@@ -240,10 +287,11 @@ Verified against the repository on 2026-11-28 (`bec15ec`).
     3.10 app/evaluation/bakeoff` finds no issues in 18 source files. CI
     runs neither these tests nor this mypy, so these local runs are
     the harness's only test evidence. No test uses a gold row, and
-    the harness holds no prompt text yet. Readings the note does not
-    settle were marked NEEDS-OWNER in the code at `efb1f03` (since
-    `b69e580` and `903124d`, only AMB-29 is): AMB-1 to AMB-4, AMB-26
-    to AMB-30, AMB-66 and AMB-69; H4a's AMB-106, AMB-116, AMB-129,
+    the harness held no prompt text at that commit (the frozen prompt
+    files came in `a67178a`, in `app/evaluation/frozen/`). Readings the
+    note does not settle were marked NEEDS-OWNER in the code at `efb1f03`
+    (since `b69e580` and `903124d`, only AMB-29 is): AMB-1 to AMB-4,
+    AMB-26 to AMB-30, AMB-66 and AMB-69; H4a's AMB-106, AMB-116, AMB-129,
     AMB-130, AMB-134, AMB-135, AMB-136, AMB-137 and AMB-139; and H4b's
     AMB-108 and AMB-140, with a second AMB-69 site in `run_bakeoff`. H1
     to H4b change no file outside `app/evaluation/`, and the main suite
@@ -458,16 +506,19 @@ Verified against the repository on 2026-11-28 (`bec15ec`).
   manifest hashes ([D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md)
   section 11 item 1). Data preparation, no code.
 - **Phase 1, bake-off harness** — developed on `sprint7/phase1-harness`;
-  all of it is on `main` since pull request #14 (`bec15ec`). H1 to H3
-  are done and merged by pull request #8 (`6534094`); H4a is done
-  (`ad6b79e`) and merged by pull request #10 (`0bd99d0`); H4b is done
-  (`7f91130`) and merged by pull request #12 (`efb1f03`; see
-  *Completed*). H5a's code (`feee39a`), claim fidelity (`b69e580`) and a
-  first part of H5b (`ef8b556`) are on `main`, merged by pull request #14
-  (`bec15ec`). H5a stays under way: its frozen inputs and their hash file
-  are not committed (see *Next milestone*). A synthetic end-to-end pass
-  with the real machine hooks, in the loopback-only namespace, is an
-  operator step with its own approval and has not run.
+  all of it up to `ef8b556` is on `main` since pull request #14
+  (`bec15ec`). H1 to H3 are done and merged by pull request #8
+  (`6534094`); H4a is done (`ad6b79e`) and merged by pull request #10
+  (`0bd99d0`); H4b is done (`7f91130`) and merged by pull request #12
+  (`efb1f03`; see *Completed*). H5a's code (`feee39a`), claim fidelity
+  (`b69e580`) and a first part of H5b (`ef8b556`) are on `main`, merged
+  by pull request #14 (`bec15ec`). H5a is committed: its frozen inputs,
+  their hash file and the synthetic dev set are in `a67178a`, on
+  `sprint7/phase1-harness` and not yet merged (see *Completed*). H5b,
+  the freeze on gold v1.0, is next and waits for gold v1.0 (see *Next
+  milestone*). A synthetic end-to-end pass with the real machine hooks,
+  in the loopback-only namespace, is an operator step with its own
+  approval; it had not run when `a67178a` was committed.
 - **Prerequisite fixes** — only fixes that need no pending decision, one
   per milestone, smallest first. M1–M7, the old-rows fix, the decision-free
   hardening items, the owner-decided items and the pull-request review fix
@@ -489,7 +540,7 @@ Ordered backlog. Phase numbers are the plan's.
    1. Java callback fires on every Agent Brain run — needs the D10 final-pass predicate and an exactly-one test; lands with Phase 6, which adds the re-run [6].
    2. Claim-detector limits left after M5 — past prices read as current ("I bought ETH at 1200"), capitalised acronyms read as tickers, any number after a coin, ticker or commodity read as a price ("Gold is 29.99 with free shipping"); listed in [FEATURES.md §4.3](FEATURES.md#43-known-functional-limits-of-the-detector). *Wait for Phase 3* (DECISIONS #26) [3].
    3. A Unicode-capable PDF font — M6 only contains the failure (DECISIONS #31) [6].
-3. **Phase 1** — harness milestone H5; the preconditions in [D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 (gold set v1.0, the Annex A checks, the GGUF model files, the local model server (U3) and its start-up checks, the memory measurement, the freeze hashes); the bake-off; a pinned model and runtime.
+3. **Phase 1** — harness milestones H5b and H5c; the preconditions in [D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 (gold set v1.0, the Annex A checks, the GGUF model files, the local model server (U3) and its start-up checks, the memory measurement, the freeze hashes); the bake-off; a pinned model and runtime.
 4. **Phase 2** — typed v2 models, OpenAI-compatible client, the `VOICEIQ_` settings named in PHASE-0 §7 (claim cap and run deadline renamed `FACTCHECK_AGENT_*`; no key reuses an existing name), stubbed boundary, the DB-polled runner's run model (U1).
 5. **Phase 3** — claim extraction with segment/speaker/timestamp traceability, checkability gate, dedup, claim cap.
 6. **Phase 4** — retrieval interface, trusted clients first, SearXNG adapter, `url_guard` SSRF controls, frozen fixtures.
@@ -533,7 +584,9 @@ before the phase that uses it:
 v0.4 and the bake-off harness has milestones H1 to H4b on `main`
 (H4b merged by pull request #12, `efb1f03`; see *Completed*); H5a's
 code, claim fidelity and a first part of H5b are on `main` too, merged
-by pull request #14 (`bec15ec`).
+by pull request #14 (`bec15ec`). H5a's frozen inputs followed in
+`a67178a`, on `sprint7/phase1-harness` and not yet merged, so all of
+H5a is committed (see *Completed*).
 D5's run deadline was set and the D6 criteria note
 ([D6-CRITERIA-NOTE-S1.md](D6-CRITERIA-NOTE-S1.md): who may win, the gates,
 the margin and the licence check) was signed on 2026-10-28; its launch line
@@ -559,24 +612,14 @@ come after 2026-11-30; no date is set. The fallback moves no plan bullet,
 so the percentage stays 4.17 %. Phases 2 to 7 come after. H5 is split in
 three:
 
-- **H5a** (under way since 2026-11-15, when the project owner approved
-  its plan): the frozen inputs that need no gold data, committed with a
-  hash file. They are the prompt set and the retry wording, developed on
-  a fresh synthetic development set outside the gold set; the reasoning
-  probe of 20 synthetic claims, each with five sources of 300 tokens,
-  which the project owner approves (note section 4); and the synthetic
-  warm-up. H5a's code is committed (`feee39a`): the frozen-input loader,
-  which checks the committed hashes; the run command line (`freeze
-  inputs`, `freeze gold`, `run`, and `context`, a check of request size
-  against the context); and a wrapper that keeps gold data on the host.
-  Every step that reads gold runs through the wrapper, which prints only
-  checked fields (ids, counts, hashes, fractions, fault kinds and fixed
-  labels) and sends
-  everything else to a log on the host that only the project owner reads.
-  The frozen inputs and their hash file are not committed yet (there is
-  no `app/evaluation/frozen/` at `bec15ec`): the freeze waits on the
-  project owner's approval of the reasoning probe.
-- **H5b:** the freeze on gold v1.0, with the cap-session list and the
+- **H5a** (committed; `feee39a` and `a67178a`, see *Completed*): the
+  frozen inputs that need no gold data, committed with a hash file, the
+  frozen-input loader, the run command line and a wrapper that keeps gold
+  data on the host. The project owner approved the prompts and the retry
+  wording on 2026-11-21 and the reasoning probe on 2026-11-28; the inputs
+  were frozen and committed on 2026-11-28.
+- **H5b** (next; it waits for gold v1.0; the gold set is at v0.4): the
+  freeze on gold v1.0, with the cap-session list and the
   expected freeze hashes, and the context check on the real requests:
   the note gives every candidate 12,288 tokens and raises the context
   for every candidate if any request uses more than 90% of it (note
@@ -607,8 +650,8 @@ model-weight downloads are recorded in
 
 ## Acceptance evidence
 
-H5a is done when all of the following hold (its plan, approved on
-2026-11-15):
+H5a's acceptance list (its plan, approved on 2026-11-15); each entry
+holds at `a67178a`:
 
 - the loader accepts a synthetic gold set shaped like v1.0 and refuses a
   tampered input file on a hash mismatch;
@@ -620,11 +663,17 @@ H5a is done when all of the following hold (its plan, approved on
   real gold version directory;
 - the harness suite passes on Windows and on WSL, and ruff and mypy
   (`--python-version 3.10`) are clean;
-- the size stays within twice the plan's figure of about 900 code and
-  2,000 test lines (size rule);
+- the size stays within the limits the project owner set on 2026-11-15,
+  when asked under the size rule
+  ([DECISIONS #27](DECISIONS.md#27-size-rule-for-milestones-and-security-fixes)):
+  1,800 code and 6,000 test lines (the plan's figure was about 900 code
+  and 2,000 test lines); H5a changes 1,662 code and 5,688 test lines, the
+  count `git show --stat feee39a` gives for the `.py` files under
+  `app/evaluation/bakeoff/` and `app/evaluation/tests/` (`a67178a`
+  changes no `.py` file);
 - the project owner has approved the probe and the prompt and retry
   wording, the committed hash file verifies, and the model used to develop
-  the prompts is recorded.
+  the prompts is recorded (Qwen3-4B; `app/evaluation/devset/README.md`).
 
 Phase 1 is complete when all of the following hold (plan v1.1, Phase 1 exit
 deliverables):

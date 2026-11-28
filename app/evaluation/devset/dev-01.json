@@ -1,0 +1,226 @@
+{
+  "expected": {
+    "claims": [
+      [
+        "s_003"
+      ],
+      [
+        "s_005"
+      ],
+      [
+        "s_009"
+      ],
+      [
+        "s_013"
+      ]
+    ],
+    "nonCheckable": [
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_002"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_004"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "s_006"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_007"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_008"
+        ]
+      },
+      {
+        "reasonKind": "prediction",
+        "segmentIds": [
+          "s_010"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_011"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_012"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "s_014"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_015"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_016"
+        ]
+      }
+    ]
+  },
+  "notes": "Phone call to a currency-exchange desk: market rates (in scope) mixed with the desk's own quote and fees (outOfScope), a private purchase (outOfScope), questions, advice, an opinion and a prediction.",
+  "segments": [
+    {
+      "confidence": 0.91,
+      "end": 3.86,
+      "segmentId": "s_001",
+      "speaker": "SPEAKER_00",
+      "start": 0.0,
+      "text": "Good morning, foreign exchange desk, how can I help"
+    },
+    {
+      "confidence": 0.88,
+      "end": 10.93,
+      "segmentId": "s_002",
+      "speaker": "SPEAKER_01",
+      "start": 4.06,
+      "text": "hi yeah I need to send about 12,000 dollars to a supplier in Canada next week"
+    },
+    {
+      "confidence": 0.94,
+      "end": 18.58,
+      "segmentId": "s_003",
+      "speaker": "SPEAKER_00",
+      "start": 11.28,
+      "text": "okay sure. so the Canadian dollar is trading at around 1.37 to the US dollar right now"
+    },
+    {
+      "confidence": 0.83,
+      "end": 22.94,
+      "segmentId": "s_004",
+      "speaker": "SPEAKER_01",
+      "start": 19.08,
+      "text": "right and what's sterling doing against the dollar today"
+    },
+    {
+      "confidence": 0.95,
+      "end": 28.74,
+      "segmentId": "s_005",
+      "speaker": "SPEAKER_00",
+      "start": 23.59,
+      "text": "sterling's at 1.26, it dropped about half a cent since yesterday's close"
+    },
+    {
+      "confidence": 0.9,
+      "end": 32.8,
+      "segmentId": "s_006",
+      "speaker": "SPEAKER_01",
+      "start": 28.94,
+      "text": "hm. honestly the pound's been a disaster all year"
+    },
+    {
+      "confidence": 0.86,
+      "end": 38.3,
+      "segmentId": "s_007",
+      "speaker": "SPEAKER_00",
+      "start": 33.15,
+      "text": "our rate for you today would be 1.355 with no transfer fee"
+    },
+    {
+      "confidence": 0.92,
+      "end": 45.67,
+      "segmentId": "s_008",
+      "speaker": "SPEAKER_01",
+      "start": 38.8,
+      "text": "and is gold still above 2,000 dollars an ounce? my brother keeps going on about it"
+    },
+    {
+      "confidence": 0.79,
+      "end": 51.9,
+      "segmentId": "s_009",
+      "speaker": "SPEAKER_00",
+      "start": 46.32,
+      "text": "yeah gold's well above that, it's about 2,350 an ounce at the moment"
+    },
+    {
+      "confidence": 0.96,
+      "end": 56.82,
+      "segmentId": "s_010",
+      "speaker": "SPEAKER_00",
+      "start": 52.1,
+      "text": "I reckon it'll pass 2,500 before the end of the year"
+    },
+    {
+      "confidence": 0.89,
+      "end": 61.46,
+      "segmentId": "s_011",
+      "speaker": "SPEAKER_01",
+      "start": 57.17,
+      "text": "my brother bought some gold coins at 1,900 last spring"
+    },
+    {
+      "confidence": 0.97,
+      "end": 66.25,
+      "segmentId": "s_012",
+      "speaker": "SPEAKER_01",
+      "start": 61.96,
+      "text": "and the euro, is that still under the dollar or"
+    },
+    {
+      "confidence": 0.91,
+      "end": 70.76,
+      "segmentId": "s_013",
+      "speaker": "SPEAKER_00",
+      "start": 66.9,
+      "text": "no no the euro's above the dollar, about 1.09"
+    },
+    {
+      "confidence": 0.88,
+      "end": 76.97,
+      "segmentId": "s_014",
+      "speaker": "SPEAKER_00",
+      "start": 70.96,
+      "text": "if I were you I'd fix the Canadian rate this week rather than wait"
+    },
+    {
+      "confidence": 0.94,
+      "end": 81.61,
+      "segmentId": "s_015",
+      "speaker": "SPEAKER_01",
+      "start": 77.32,
+      "text": "okay can you email me the quote by four o'clock"
+    },
+    {
+      "confidence": 0.83,
+      "end": 85.54,
+      "segmentId": "s_016",
+      "speaker": "SPEAKER_00",
+      "start": 82.11,
+      "text": "will do, the quote's valid for 24 hours"
+    },
+    {
+      "confidence": 0.95,
+      "end": 87.48,
+      "segmentId": "s_017",
+      "speaker": "SPEAKER_01",
+      "start": 86.19,
+      "text": "great thanks bye"
+    }
+  ],
+  "sourceId": "dev_01"
+}

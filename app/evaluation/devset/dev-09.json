@@ -1,0 +1,610 @@
+{
+  "expected": {
+    "claims": [
+      [
+        "dev_01:s_003"
+      ],
+      [
+        "dev_01:s_005"
+      ],
+      [
+        "dev_01:s_009"
+      ],
+      [
+        "dev_01:s_013"
+      ],
+      [
+        "dev_02:s_006"
+      ],
+      [
+        "dev_02:s_007"
+      ],
+      [
+        "dev_02:s_010"
+      ],
+      [
+        "dev_03:s_002"
+      ],
+      [
+        "dev_03:s_003"
+      ],
+      [
+        "dev_03:s_004"
+      ],
+      [
+        "dev_03:s_007",
+        "dev_03:s_008"
+      ],
+      [
+        "dev_03:s_009"
+      ],
+      [
+        "dev_03:s_011"
+      ]
+    ],
+    "nonCheckable": [
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "dev_01:s_002"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "dev_01:s_004"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "dev_01:s_006"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_01:s_007"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "dev_01:s_008"
+        ]
+      },
+      {
+        "reasonKind": "prediction",
+        "segmentIds": [
+          "dev_01:s_010"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_01:s_011"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "dev_01:s_012"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "dev_01:s_014"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "dev_01:s_015"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_01:s_016"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "dev_02:s_001"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_02:s_002"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_02:s_003"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "dev_02:s_004"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_02:s_005"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "dev_02:s_008"
+        ]
+      },
+      {
+        "reasonKind": "vague",
+        "segmentIds": [
+          "dev_02:s_009"
+        ]
+      },
+      {
+        "reasonKind": "prediction",
+        "segmentIds": [
+          "dev_02:s_011"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_02:s_012"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "dev_02:s_013"
+        ]
+      },
+      {
+        "reasonKind": "prediction",
+        "segmentIds": [
+          "dev_03:s_005"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_03:s_006"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "dev_03:s_010"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "dev_03:s_012"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_03:s_013"
+        ]
+      },
+      {
+        "reasonKind": "vague",
+        "segmentIds": [
+          "dev_03:s_014"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "dev_03:s_015"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "dev_03:s_016"
+        ]
+      }
+    ]
+  },
+  "notes": "Cap-style session joining dev_01, dev_02 and dev_03 in that order. segmentId is re-keyed <source_id>:<segment_id> and speaker <source_id>:<speaker>; start times restart at 0.0 at each joined conversation. Checks that the model cites re-keyed ids exactly (never a bare s_00n), keeps the three conversations' speakers apart, and keeps the split claim dev_03:s_007 + dev_03:s_008 together.",
+  "segments": [
+    {
+      "confidence": 0.91,
+      "end": 3.86,
+      "segmentId": "dev_01:s_001",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 0.0,
+      "text": "Good morning, foreign exchange desk, how can I help"
+    },
+    {
+      "confidence": 0.88,
+      "end": 10.93,
+      "segmentId": "dev_01:s_002",
+      "speaker": "dev_01:SPEAKER_01",
+      "start": 4.06,
+      "text": "hi yeah I need to send about 12,000 dollars to a supplier in Canada next week"
+    },
+    {
+      "confidence": 0.94,
+      "end": 18.58,
+      "segmentId": "dev_01:s_003",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 11.28,
+      "text": "okay sure. so the Canadian dollar is trading at around 1.37 to the US dollar right now"
+    },
+    {
+      "confidence": 0.83,
+      "end": 22.94,
+      "segmentId": "dev_01:s_004",
+      "speaker": "dev_01:SPEAKER_01",
+      "start": 19.08,
+      "text": "right and what's sterling doing against the dollar today"
+    },
+    {
+      "confidence": 0.95,
+      "end": 28.74,
+      "segmentId": "dev_01:s_005",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 23.59,
+      "text": "sterling's at 1.26, it dropped about half a cent since yesterday's close"
+    },
+    {
+      "confidence": 0.9,
+      "end": 32.8,
+      "segmentId": "dev_01:s_006",
+      "speaker": "dev_01:SPEAKER_01",
+      "start": 28.94,
+      "text": "hm. honestly the pound's been a disaster all year"
+    },
+    {
+      "confidence": 0.86,
+      "end": 38.3,
+      "segmentId": "dev_01:s_007",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 33.15,
+      "text": "our rate for you today would be 1.355 with no transfer fee"
+    },
+    {
+      "confidence": 0.92,
+      "end": 45.67,
+      "segmentId": "dev_01:s_008",
+      "speaker": "dev_01:SPEAKER_01",
+      "start": 38.8,
+      "text": "and is gold still above 2,000 dollars an ounce? my brother keeps going on about it"
+    },
+    {
+      "confidence": 0.79,
+      "end": 51.9,
+      "segmentId": "dev_01:s_009",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 46.32,
+      "text": "yeah gold's well above that, it's about 2,350 an ounce at the moment"
+    },
+    {
+      "confidence": 0.96,
+      "end": 56.82,
+      "segmentId": "dev_01:s_010",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 52.1,
+      "text": "I reckon it'll pass 2,500 before the end of the year"
+    },
+    {
+      "confidence": 0.89,
+      "end": 61.46,
+      "segmentId": "dev_01:s_011",
+      "speaker": "dev_01:SPEAKER_01",
+      "start": 57.17,
+      "text": "my brother bought some gold coins at 1,900 last spring"
+    },
+    {
+      "confidence": 0.97,
+      "end": 66.25,
+      "segmentId": "dev_01:s_012",
+      "speaker": "dev_01:SPEAKER_01",
+      "start": 61.96,
+      "text": "and the euro, is that still under the dollar or"
+    },
+    {
+      "confidence": 0.91,
+      "end": 70.76,
+      "segmentId": "dev_01:s_013",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 66.9,
+      "text": "no no the euro's above the dollar, about 1.09"
+    },
+    {
+      "confidence": 0.88,
+      "end": 76.97,
+      "segmentId": "dev_01:s_014",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 70.96,
+      "text": "if I were you I'd fix the Canadian rate this week rather than wait"
+    },
+    {
+      "confidence": 0.94,
+      "end": 81.61,
+      "segmentId": "dev_01:s_015",
+      "speaker": "dev_01:SPEAKER_01",
+      "start": 77.32,
+      "text": "okay can you email me the quote by four o'clock"
+    },
+    {
+      "confidence": 0.83,
+      "end": 85.54,
+      "segmentId": "dev_01:s_016",
+      "speaker": "dev_01:SPEAKER_00",
+      "start": 82.11,
+      "text": "will do, the quote's valid for 24 hours"
+    },
+    {
+      "confidence": 0.95,
+      "end": 87.48,
+      "segmentId": "dev_01:s_017",
+      "speaker": "dev_01:SPEAKER_01",
+      "start": 86.19,
+      "text": "great thanks bye"
+    },
+    {
+      "confidence": 0.88,
+      "end": 4.72,
+      "segmentId": "dev_02:s_001",
+      "speaker": "dev_02:SPEAKER_00",
+      "start": 0.0,
+      "text": "so did you sort out your pension thing in the end"
+    },
+    {
+      "confidence": 0.94,
+      "end": 10.5,
+      "segmentId": "dev_02:s_002",
+      "speaker": "dev_02:SPEAKER_01",
+      "start": 4.92,
+      "text": "yeah I moved it, um, the new provider charges 0.45 percent a year"
+    },
+    {
+      "confidence": 0.83,
+      "end": 17.29,
+      "segmentId": "dev_02:s_003",
+      "speaker": "dev_02:SPEAKER_00",
+      "start": 10.85,
+      "text": "nice. the personal allowance for income tax is 12,570 pounds, it's been frozen for ages"
+    },
+    {
+      "confidence": 0.95,
+      "end": 21.22,
+      "segmentId": "dev_02:s_004",
+      "speaker": "dev_02:SPEAKER_01",
+      "start": 17.79,
+      "text": "mortgage rates are a joke right now honestly"
+    },
+    {
+      "confidence": 0.9,
+      "end": 26.59,
+      "segmentId": "dev_02:s_005",
+      "speaker": "dev_02:SPEAKER_00",
+      "start": 21.87,
+      "text": "my sister's fixed deal ends in March and she's dreading it"
+    },
+    {
+      "confidence": 0.86,
+      "end": 31.51,
+      "segmentId": "dev_02:s_006",
+      "speaker": "dev_02:SPEAKER_01",
+      "start": 26.79,
+      "text": "did you see the FTSE 100 closed above 8,000 on Friday"
+    },
+    {
+      "confidence": 0.92,
+      "end": 36.58,
+      "segmentId": "dev_02:s_007",
+      "speaker": "dev_02:SPEAKER_00",
+      "start": 31.86,
+      "text": "yeah it did. and the S&P 500's around 5,000 as well"
+    },
+    {
+      "confidence": 0.79,
+      "end": 42.23,
+      "segmentId": "dev_02:s_008",
+      "speaker": "dev_02:SPEAKER_01",
+      "start": 37.08,
+      "text": "you'd want proper advice before moving savings into a fund like that"
+    },
+    {
+      "confidence": 0.96,
+      "end": 44.6,
+      "segmentId": "dev_02:s_009",
+      "speaker": "dev_02:SPEAKER_00",
+      "start": 42.88,
+      "text": "bitcoin's gone crazy lately"
+    },
+    {
+      "confidence": 0.71,
+      "end": 49.09,
+      "segmentId": "dev_02:s_010",
+      "speaker": "dev_02:SPEAKER_01",
+      "start": 44.8,
+      "text": "ethereum's trading at about 3,000 dollars, I checked this morning"
+    },
+    {
+      "confidence": 0.97,
+      "end": 52.02,
+      "segmentId": "dev_02:s_011",
+      "speaker": "dev_02:SPEAKER_00",
+      "start": 49.44,
+      "text": "it'll crash again, it always does"
+    },
+    {
+      "confidence": 0.91,
+      "end": 59.39,
+      "segmentId": "dev_02:s_012",
+      "speaker": "dev_02:SPEAKER_01",
+      "start": 52.52,
+      "text": "anyway the Bank of England base rate is 4.5 percent, they cut it two weeks ago"
+    },
+    {
+      "confidence": 0.88,
+      "end": 64.76,
+      "segmentId": "dev_02:s_013",
+      "speaker": "dev_02:SPEAKER_00",
+      "start": 60.04,
+      "text": "can you send me the link to that pension comparison site"
+    },
+    {
+      "confidence": 0.94,
+      "end": 66.25,
+      "segmentId": "dev_02:s_014",
+      "speaker": "dev_02:SPEAKER_01",
+      "start": 64.96,
+      "text": "sure, speak soon"
+    },
+    {
+      "confidence": 0.94,
+      "end": 2.15,
+      "segmentId": "dev_03:s_001",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 0.0,
+      "text": "morning, how was the trip"
+    },
+    {
+      "confidence": 0.83,
+      "end": 8.36,
+      "segmentId": "dev_03:s_002",
+      "speaker": "dev_03:SPEAKER_01",
+      "start": 2.35,
+      "text": "good, um, Lisbon was lovely, it was 24 degrees C and sunny there yesterday"
+    },
+    {
+      "confidence": 0.95,
+      "end": 13.0,
+      "segmentId": "dev_03:s_003",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 8.71,
+      "text": "here it's been miserable, it's raining in Manchester right now"
+    },
+    {
+      "confidence": 0.9,
+      "end": 16.93,
+      "segmentId": "dev_03:s_004",
+      "speaker": "dev_03:SPEAKER_01",
+      "start": 13.5,
+      "text": "the forecast says snow in Edinburgh on Thursday"
+    },
+    {
+      "confidence": 0.86,
+      "end": 22.3,
+      "segmentId": "dev_03:s_005",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 17.58,
+      "text": "they reckon this winter's going to be the coldest in years"
+    },
+    {
+      "confidence": 0.92,
+      "end": 27.65,
+      "segmentId": "dev_03:s_006",
+      "speaker": "dev_03:SPEAKER_01",
+      "start": 22.5,
+      "text": "did you hear the dockworkers' strike ended on Tuesday after three days"
+    },
+    {
+      "confidence": 0.79,
+      "end": 33.58,
+      "segmentId": "dev_03:s_007",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 28.0,
+      "text": "yeah. oh I was reading that the longest river in Africa is the"
+    },
+    {
+      "confidence": 0.96,
+      "end": 36.23,
+      "segmentId": "dev_03:s_008",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 34.08,
+      "text": "Nile, at about 6,650 kilometres"
+    },
+    {
+      "confidence": 0.89,
+      "end": 41.17,
+      "segmentId": "dev_03:s_009",
+      "speaker": "dev_03:SPEAKER_01",
+      "start": 36.88,
+      "text": "huh, and the Amazon is longer than that isn't it"
+    },
+    {
+      "confidence": 0.97,
+      "end": 43.95,
+      "segmentId": "dev_03:s_010",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 41.37,
+      "text": "honestly the Nile's more interesting anyway"
+    },
+    {
+      "confidence": 0.91,
+      "end": 49.02,
+      "segmentId": "dev_03:s_011",
+      "speaker": "dev_03:SPEAKER_01",
+      "start": 44.3,
+      "text": "the Eiffel Tower was finished in 1889, for the world fair"
+    },
+    {
+      "confidence": 0.88,
+      "end": 53.38,
+      "segmentId": "dev_03:s_012",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 49.52,
+      "text": "Paris is the best city in Europe, no contest"
+    },
+    {
+      "confidence": 0.94,
+      "end": 58.32,
+      "segmentId": "dev_03:s_013",
+      "speaker": "dev_03:SPEAKER_01",
+      "start": 54.03,
+      "text": "petrol's 1.45 a litre at the garage by my house"
+    },
+    {
+      "confidence": 0.83,
+      "end": 60.67,
+      "segmentId": "dev_03:s_014",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 58.52,
+      "text": "prices are going up everywhere"
+    },
+    {
+      "confidence": 0.95,
+      "end": 65.31,
+      "segmentId": "dev_03:s_015",
+      "speaker": "dev_03:SPEAKER_01",
+      "start": 61.02,
+      "text": "can you remind me what time the team call is"
+    },
+    {
+      "confidence": 0.9,
+      "end": 67.53,
+      "segmentId": "dev_03:s_016",
+      "speaker": "dev_03:SPEAKER_00",
+      "start": 65.81,
+      "text": "it's at half two"
+    },
+    {
+      "confidence": 0.86,
+      "end": 68.98,
+      "segmentId": "dev_03:s_017",
+      "speaker": "dev_03:SPEAKER_01",
+      "start": 68.18,
+      "text": "cheers"
+    }
+  ],
+  "sourceId": "devcap_1"
+}

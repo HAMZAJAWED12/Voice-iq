@@ -1,14 +1,17 @@
-Last verified: 2026-11-28, bec15ec
+Last verified: 2026-11-28, a67178a
 # Architecture
 
-This document describes the code structure of VoiceIQ at commit `bec15ec`
-(`main` after pull request #14, which merged H5a's code, the
-claim-fidelity metrics, a first part of H5b and the fact-check demo, all
-under `app/evaluation/`, beside milestones H1 to H4b of the D6 bake-off
-harness). Outside `app/evaluation/`, `app/` is the same as at `631e658`,
-after pull request #13. It shows how the packages fit together, how data
-moves between them, where faults are contained, what is stored, and how
-to extend the system without breaking it.
+This document describes the code structure of VoiceIQ at commit `a67178a`
+on `sprint7/phase1-harness`, which adds H5a's frozen inputs and a
+synthetic dev set, with no code, to `main` at `d81e697` (after pull
+request #15, which merged docs only). Pull request #14 (`bec15ec`) merged
+H5a's code, the claim-fidelity metrics, a first part of H5b and the
+fact-check demo, all under `app/evaluation/`, beside milestones H1 to H4b
+of the D6 bake-off harness. Outside `app/evaluation/`, `app/` is the same
+as at `631e658`, after pull request #13. This document shows how the
+packages fit together, how data moves between them, where faults are
+contained, what is stored, and how to extend the system without breaking
+it.
 
 [02-architecture.md](02-architecture.md) is the historical Sprint 1–4 view.
 It was written before the fact-check engine, the Agent Brain and the
@@ -132,12 +135,21 @@ Four parts sit outside the request path:
   `launch.LaunchedServer` and asks it only for token counts, counting
   each request in both forms (`ef8b556`). The `report` command reads
   each timed and contended attempt's machine evidence through
-  `machine.load_evidence`, so gate M is measured. No model, server or
-  `nvidia-smi` has run through the H4a or H4b code, and no bake-off has
-  run. The frozen inputs, the prompt text among them, are to live in
-  `app/evaluation/frozen/`, which `frozen` reads; that folder is not in
-  the repository yet, so the repository holds none of the frozen prompt
-  wording (the tests use synthetic stand-ins).
+  `machine.load_evidence`, so gate M is measured. When the H4a and H4b
+  code was committed (`ad6b79e`, `7f91130`), no model, server or
+  `nvidia-smi` had run through it, and no bake-off has run. The frozen
+  inputs that need no gold data are in `app/evaluation/frozen/`
+  (`a67178a`): five prompt files under `prompts/` (the extraction prompt
+  set, the reasoning-probe prompt and the retry wording), `probe.json`,
+  `warmup.json`, their hash file `INPUTS.sha256` and a README that is not
+  hashed. `frozen` checks the hash file, over LF bytes, before it parses
+  any file. The package's code holds no prompt text, and the tests use
+  synthetic stand-ins, except one hygiene test that verifies the
+  committed files. `app/evaluation/devset/` holds the synthetic dev set
+  the extraction prompt and the retry wording were developed on
+  (`dev-01.json` to `dev-12.json` and a README); no module or test reads
+  it. The cap-session list and `EXPECTED-FREEZE.json`, which depend on
+  gold v1.0, come with the freeze on gold (H5b).
   `gold` loads any gold-set version directory, such as those in
   `app/evaluation/gold/` (`v0.1` to `v0.4`, each with `conversations.jsonl`,
   `items.csv`, `items.jsonl` and a `MANIFEST.sha256`), but `inputs` builds
@@ -659,10 +671,12 @@ silent, and missing tables are created.
 ## 9. Sprint 7 fact-check agent — planned, not built
 
 **Everything in this section is planned, not built.** No code of the
-fact-check agent exists at `bec15ec`. A search of `app/` at `efb1f03` found
+fact-check agent exists at `a67178a`. A search of `app/` at `efb1f03` found
 no `/v2` route, no `fact_check_report` key and no `factcheck_agent_*` table;
 since then only `app/evaluation/` has changed, and its `bakeoff/` and `demo/`
-hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s.
+hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s. `a67178a`
+adds only data files under `app/`, in `app/evaluation/frozen/` and
+`app/evaluation/devset/`.
 The Phase 1 bake-off harness and the demo (section 2) are evaluation
 tooling, and the Sprint 7 diarization fixes (`9887e0b`, `670b4de`) change
 an existing service; none of them is part of the agent.

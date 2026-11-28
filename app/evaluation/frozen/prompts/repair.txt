@@ -1,0 +1,3 @@
+Your last output failed validation with these errors:
+<<VALIDATION_ERRORS>>
+Write the whole JSON object again with every error fixed, in the shape and key order the instructions ask for. Copy each id exactly from the input. If the output was cut off at the token cap, make the text fields shorter. Reply with the JSON object only: no code fence and no other text.

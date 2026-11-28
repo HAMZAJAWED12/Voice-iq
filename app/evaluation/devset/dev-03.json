@@ -1,0 +1,215 @@
+{
+  "expected": {
+    "claims": [
+      [
+        "s_002"
+      ],
+      [
+        "s_003"
+      ],
+      [
+        "s_004"
+      ],
+      [
+        "s_007",
+        "s_008"
+      ],
+      [
+        "s_009"
+      ],
+      [
+        "s_011"
+      ]
+    ],
+    "nonCheckable": [
+      {
+        "reasonKind": "prediction",
+        "segmentIds": [
+          "s_005"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_006"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "s_010"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "s_012"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_013"
+        ]
+      },
+      {
+        "reasonKind": "vague",
+        "segmentIds": [
+          "s_014"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_015"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_016"
+        ]
+      }
+    ]
+  },
+  "notes": "Colleagues chatting before a meeting: weather readings and a published forecast (in scope), one claim spread over two segments (s_007 and s_008, same speaker), a tag question, a strike placed in the last week (NEWS, outOfScope), a retail price (OTHER, outOfScope), a meeting time (OWN_COMPANY, outOfScope), opinions, a prediction attributed to 'they' and a vague line.",
+  "segments": [
+    {
+      "confidence": 0.94,
+      "end": 2.15,
+      "segmentId": "s_001",
+      "speaker": "SPEAKER_00",
+      "start": 0.0,
+      "text": "morning, how was the trip"
+    },
+    {
+      "confidence": 0.83,
+      "end": 8.36,
+      "segmentId": "s_002",
+      "speaker": "SPEAKER_01",
+      "start": 2.35,
+      "text": "good, um, Lisbon was lovely, it was 24 degrees C and sunny there yesterday"
+    },
+    {
+      "confidence": 0.95,
+      "end": 13.0,
+      "segmentId": "s_003",
+      "speaker": "SPEAKER_00",
+      "start": 8.71,
+      "text": "here it's been miserable, it's raining in Manchester right now"
+    },
+    {
+      "confidence": 0.9,
+      "end": 16.93,
+      "segmentId": "s_004",
+      "speaker": "SPEAKER_01",
+      "start": 13.5,
+      "text": "the forecast says snow in Edinburgh on Thursday"
+    },
+    {
+      "confidence": 0.86,
+      "end": 22.3,
+      "segmentId": "s_005",
+      "speaker": "SPEAKER_00",
+      "start": 17.58,
+      "text": "they reckon this winter's going to be the coldest in years"
+    },
+    {
+      "confidence": 0.92,
+      "end": 27.65,
+      "segmentId": "s_006",
+      "speaker": "SPEAKER_01",
+      "start": 22.5,
+      "text": "did you hear the dockworkers' strike ended on Tuesday after three days"
+    },
+    {
+      "confidence": 0.79,
+      "end": 33.58,
+      "segmentId": "s_007",
+      "speaker": "SPEAKER_00",
+      "start": 28.0,
+      "text": "yeah. oh I was reading that the longest river in Africa is the"
+    },
+    {
+      "confidence": 0.96,
+      "end": 36.23,
+      "segmentId": "s_008",
+      "speaker": "SPEAKER_00",
+      "start": 34.08,
+      "text": "Nile, at about 6,650 kilometres"
+    },
+    {
+      "confidence": 0.89,
+      "end": 41.17,
+      "segmentId": "s_009",
+      "speaker": "SPEAKER_01",
+      "start": 36.88,
+      "text": "huh, and the Amazon is longer than that isn't it"
+    },
+    {
+      "confidence": 0.97,
+      "end": 43.95,
+      "segmentId": "s_010",
+      "speaker": "SPEAKER_00",
+      "start": 41.37,
+      "text": "honestly the Nile's more interesting anyway"
+    },
+    {
+      "confidence": 0.91,
+      "end": 49.02,
+      "segmentId": "s_011",
+      "speaker": "SPEAKER_01",
+      "start": 44.3,
+      "text": "the Eiffel Tower was finished in 1889, for the world fair"
+    },
+    {
+      "confidence": 0.88,
+      "end": 53.38,
+      "segmentId": "s_012",
+      "speaker": "SPEAKER_00",
+      "start": 49.52,
+      "text": "Paris is the best city in Europe, no contest"
+    },
+    {
+      "confidence": 0.94,
+      "end": 58.32,
+      "segmentId": "s_013",
+      "speaker": "SPEAKER_01",
+      "start": 54.03,
+      "text": "petrol's 1.45 a litre at the garage by my house"
+    },
+    {
+      "confidence": 0.83,
+      "end": 60.67,
+      "segmentId": "s_014",
+      "speaker": "SPEAKER_00",
+      "start": 58.52,
+      "text": "prices are going up everywhere"
+    },
+    {
+      "confidence": 0.95,
+      "end": 65.31,
+      "segmentId": "s_015",
+      "speaker": "SPEAKER_01",
+      "start": 61.02,
+      "text": "can you remind me what time the team call is"
+    },
+    {
+      "confidence": 0.9,
+      "end": 67.53,
+      "segmentId": "s_016",
+      "speaker": "SPEAKER_00",
+      "start": 65.81,
+      "text": "it's at half two"
+    },
+    {
+      "confidence": 0.86,
+      "end": 68.98,
+      "segmentId": "s_017",
+      "speaker": "SPEAKER_01",
+      "start": 68.18,
+      "text": "cheers"
+    }
+  ],
+  "sourceId": "dev_03"
+}

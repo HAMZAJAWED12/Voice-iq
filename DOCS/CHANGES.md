@@ -1,4 +1,4 @@
-Last verified: 2026-11-28, bec15ec
+Last verified: 2026-11-28, a67178a
 # Changelog
 
 What changed in VoiceIQ, backfilled from git history. Newest first, grouped
@@ -22,10 +22,10 @@ Taken from git at write time.
 
 | Measure | Value | Command |
 |---|---|---|
-| Commits reachable from HEAD (`bec15ec`) | 266 | `git rev-list --count HEAD` |
-| Non-merge commits | 250 | `git rev-list --count --no-merges HEAD` |
-| Merge commits | 16 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`) | `git rev-list --count --merges HEAD` |
-| Commits on `origin/main` (`bec15ec`) | 266 | `git rev-list --count origin/main` |
+| Commits reachable from HEAD (`a67178a`) | 269 | `git rev-list --count HEAD` |
+| Non-merge commits | 252 | `git rev-list --count --no-merges HEAD` |
+| Merge commits | 17 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`) | `git rev-list --count --merges HEAD` |
+| Commits on `origin/main` (`d81e697`) | 268 | `git rev-list --count origin/main` |
 | Commits merged from `sprint7/doc-sync` by pull request #1 | 72 | `git rev-list --count 8fd3972..aa453f0` |
 | Commits merged from `sprint7/phase0-decisions` by pull request #2 | 2 | `git rev-list --count 49063bb..415dd88` |
 | Commits merged from `sprint7/diarization-fix` by pull request #3 | 2 | `git rev-list --count 6e92898..378d748` |
@@ -40,9 +40,10 @@ Taken from git at write time.
 | Commits merged from `sprint7/phase1-harness` by pull request #12 | 2 | `git rev-list --count b7ec04f..8c0fd31` |
 | Commits merged from `sprint7/phase1-harness` by pull request #13 | 1 | `git rev-list --count efb1f03..144fd66` |
 | Commits merged from `sprint7/demo` by pull request #14 | 8 | `git rev-list --count 631e658..913c714` |
+| Commits merged from `sprint7/demo-accepted` by pull request #15 | 1 | `git rev-list --count bec15ec..4d2650d` |
 | First commit | `f21300a`, 2026-02-10 | `git log --reverse --format="%h %ad" --date=short` |
 
-Each of the 266 commits reachable from HEAD is listed in exactly one row
+Each of the 269 commits reachable from HEAD is listed in exactly one row
 below; a few hashes also appear elsewhere as cross-references. Small
 commits of the same kind (wave-completion notes, a batch of stage
 extractions) share a row. Sections are ordered by their most recent
@@ -50,8 +51,8 @@ commit. Dates are author dates.
 
 | Section | Dates | Commits |
 |---|---|---|
-| [Fact-check demo on `sprint7/demo`](#fact-check-demo-on-sprint7demo) | 2026-11-27 | 3 |
-| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-11-22 | 30 |
+| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-11-28 | 31 |
+| [Fact-check demo on `sprint7/demo`](#fact-check-demo-on-sprint7demo) | 2026-11-27 to 2026-11-28 | 5 |
 | [Diarization login removal on `sprint7/diarization-no-login`](#diarization-login-removal-on-sprint7diarization-no-login) | 2026-10-24 to 2026-11-09 | 3 |
 | [Bake-off model-weight record on `sprint7/phase1-bakeoff-weights`](#bake-off-model-weight-record-on-sprint7phase1-bakeoff-weights) | 2026-10-30 to 2026-11-09 | 2 |
 | [D5 run deadline and D6 criteria note on `sprint7/phase1-d5-deadline`](#d5-run-deadline-and-d6-criteria-note-on-sprint7phase1-d5-deadline) | 2026-10-28 to 2026-11-09 | 3 |
@@ -72,51 +73,38 @@ commit. Dates are author dates.
 | [Sprint 5: fact-check engine](#sprint-5-fact-check-engine) | 2026-05-03 | 2 |
 | [Initial code and Sprints 1 to 4](#initial-code-and-sprints-1-to-4) | 2026-02-10 to 2026-04-25 | 9 |
 
-## Fact-check demo on `sprint7/demo`
-
-3 commits, 2026-11-27: the demo and the docs that record it, on a branch
-cut from `sprint7/phase1-harness` at `ef8b556`, and the merge commit of
-pull request #14 (`bec15ec`), which merged the branch into `main` on
-2026-11-27 with the 6 harness commits after `631e658` (next section).
-The demo is evaluation tooling in `app/evaluation/demo/`, with
-its tests in `app/evaluation/tests/`, outside CI's pytest and mypy paths
-and linted by CI's ruff, like the harness. It is not the bake-off: its
-model is not pinned and its verdicts are not measured.
-
-| Date | Change | Commit |
-|---|---|---|
-| 2026-11-27 | A demo of claims, then verdicts that cite fixture sources, on Qwen/Qwen3-4B, shown as not pinned. `pipeline.py` loads three synthetic transcripts and nine fictional source bundles, and the prompts through the H5a loader, which checks `INPUTS.sha256` before any parse. Each transcript gets one extraction call through the harness client, with at most one repair; a claim on an out-of-scope segment is marked leaked, a claim that no bundle anchors has no evidence fixture, and neither sends anything; every other claim gets one reasoning-probe call with its bundle's sources, and a failed call shows its fault kind, never a verdict. `render.py` builds one self-contained HTML page, with every text escaped, a banner (synthetic data, fictional sources, verdict quality not measured, no D6 standing, not advice) and the label "no bake-off, no pin", and one JSON record of the run. `__main__.py` is the command line (`python -m app.evaluation.demo`): it starts the model server only through `launch.LaunchedServer`, and creates the page, the record and the server log new, outside OneDrive and `/mnt`. The tests use `httpx.MockTransport`, with sockets and process starts refused, and a byte-identical golden page and record: 165 new tests, and the existing check that no test file names a gold path gains one case per new Python file in `app/evaluation/tests` (5); 6183 pass and 4 skip. mypy (`--python-version 3.10`) and ruff are clean on `app/evaluation/demo`. | `1f6d793` |
-| 2026-11-27 | The docs record the demo, the harness work after H4b and the plan's fallback, re-verified at `1f6d793`. The status doc gains the demo and its first live page under Completed, with the harness commits `feee39a` to `ef8b556`; H5a stays under way, as its frozen inputs are not committed; the fallback chosen on 2026-11-27 (by 2026-11-30 the demo alone, not pinned, "no bake-off, no pin") is under Next milestone, and the percentage stays 4.17 %. This file gains rows for the nine commits reachable from HEAD that it did not list, with counts at `1f6d793`. ARCHITECTURE.md describes the demo package and its I/O boundaries; CONTEXT.md, SYSTEM.md and WORKFLOW.md are brought up to date. Docs only. | `913c714` |
-| 2026-11-27 | Pull request #14 merges `sprint7/demo` into `main` (merge commit; the tree equals `913c714`), bringing the 8 commits `e85c273` to `913c714`. | `bec15ec` |
-
 ## D6 bake-off harness on `sprint7/phase1-harness`
 
-30 commits, 2026-11-04 to 2026-11-22, in five groups: 10 from a branch
+31 commits, 2026-11-04 to 2026-11-28, in six groups: 10 from a branch
 cut from `main` at `c021e03` (three harness milestones, a merge of
 `main` into the branch, three docs commits and three commits that
 correct stale notes); the merge commit of pull request #8 (`6534094`),
 which merged them into `main` on 2026-11-09; 6 later commits, 4 from
 the branch plus the merge commits of pull requests #9 (`b2f32d1`) and
 #10 (`0bd99d0`); 5 more, 3 from the branch plus the merge commits
-of pull requests #11 (`b7ec04f`) and #12 (`efb1f03`); and 8 more, the
+of pull requests #11 (`b7ec04f`) and #12 (`efb1f03`); 8 more, the
 docs commit `144fd66` and the merge commit of pull request #13
 (`631e658`), which merged it into `main` on 2026-11-14, then 6 commits
 from the branch, which pull request #14 merged into `main` on 2026-11-27
 by way of `sprint7/demo` (its merge commit `bec15ec` is listed in the
-demo section). Pull request #9
-merged the first of the 4, a docs commit, into `main` on 2026-11-09.
-Pull request #10 merged the other 3 on 2026-11-10: harness milestone
-H4a, a docs commit and a commit that makes the harness messages cite
-the signed D6 note. Of the 3 branch commits in the fourth group, the
-first, a docs commit, was merged
-into `main` by pull request #11 on 2026-11-10. Pull request #12 merged
+demo section); and 1 on the branch after `d81e697`, not yet merged.
+Pull request #9 merged the first of the 4, a docs commit, into `main`
+on 2026-11-09. Pull request #10 merged the other 3 on 2026-11-10:
+harness milestone H4a, a docs commit and a commit that makes the
+harness messages cite the signed D6 note. Of the 3 branch commits in
+the fourth group, the first, a docs commit, was merged into `main` by
+pull request #11 on 2026-11-10. Pull request #12 merged
 the other 2 on 2026-11-14: harness milestone H4b and a docs commit.
-The last 6 are a docs commit that records the plan to the
-first run, harness milestone H5a's code, the claim-fidelity metrics
-(AMB-4), a commit that closes the markers the project owner ruled on,
-the signed D6 criteria note S3 and a fix to the command line's context
-check. The harness is Phase 1 evaluation tooling in
-`app/evaluation/bakeoff/`, with its tests in `app/evaluation/tests/`,
+The 6 merged by pull request #14 are a docs commit that records the
+plan to the first run, harness milestone H5a's code, the claim-fidelity
+metrics (AMB-4), a commit that closes the markers the project owner
+ruled on, the signed D6 criteria note S3 and a fix to the command
+line's context check. The last commit, after `d81e697`, is the second
+half of harness milestone H5a: its frozen inputs, their hash file and
+the synthetic dev set. The harness is Phase 1 evaluation tooling in
+`app/evaluation/bakeoff/`, with its frozen inputs in
+`app/evaluation/frozen/`, a synthetic dev set in
+`app/evaluation/devset/` and its tests in `app/evaluation/tests/`,
 outside CI's pytest and mypy paths and linted by CI's ruff
 ([D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 item 9).
 
@@ -152,6 +140,30 @@ outside CI's pytest and mypy paths and linted by CI's ruff
 | 2026-11-22 | The project owner ruled 17 open readings as implemented on 2026-11-21 (AMB-1 to AMB-3, AMB-30, AMB-66, AMB-69, AMB-106, AMB-108, AMB-116, AMB-129, AMB-130, AMB-134 to AMB-137, AMB-139 and AMB-140), and AMB-26 to AMB-28 through the prompt review. Their 26 NEEDS-OWNER markers become plain AMB comments with the same text, and `report.OPEN_RULINGS` keeps AMB-29 alone. No behaviour change. 13 marker tests go; 6011 pass, plus the same 4 skips. | `903124d` |
 | 2026-11-22 | [D6-CRITERIA-NOTE-S3.md](D6-CRITERIA-NOTE-S3.md) is S2 with sections 3.5, 5.2 and 10 and section 12 row 5 changed: the KV cache is q8_0 for K and V for every candidate, in place of f16; section 5.2 states the definitions of claim fidelity and per-proposition recall; section 10's re-opening trigger also covers the production KV type. PHASE-0 §1 and §8 point to S3, and the status doc names it. DECISIONS #56. Docs only. | `0ed28b3` |
 | 2026-11-22 | The command line's `context` check counts each frozen request in both forms, constrained and unconstrained, each with its repair bound, as the runner's pre-run check does (S2 section 3.5); a misfit in either form exits 3. The wrapper's output grammar is unchanged. 2 more passing tests; 6013 pass, plus the same 4 skips. | `ef8b556` |
+| 2026-11-28 | Harness H5a's frozen inputs, their hash file and the synthetic dev set. `app/evaluation/frozen/` holds five prompt files under `prompts/` (the extraction prompt set, the reasoning-probe prompt and the retry wording), `probe.json` (the reasoning probe: 20 claims, each with 5 sources), `warmup.json` (the discarded warm-up conversation), their hash file `INPUTS.sha256`, one line per file with each hash over the file's LF bytes, which the loader checks before any parse, and a README that is not hashed. The SHA-256 of `INPUTS.sha256` as stored in git is `24ab0d354a42c2bc9d2c9a9a566ba31d05108100117f458cf290bce1da36ee1a`. `app/evaluation/devset/` holds the synthetic dev set the extraction prompt and the retry wording were developed on, with one candidate, Qwen3-4B: twelve files (eight invented conversations and four cap-style sessions joined from them) and a README. Its labels are the drafter's, not owner-approved; it is not hashed, and no module or test reads it. Everything is synthetic and written fresh, with no gold text and no verdict label. The project owner reviewed and approved the prompts, the retry wording, the probe and the warm-up before the freeze; the dev set is committed on the project owner's go. Two `.gitattributes` lines keep LF line ends in both folders. No code or test changes: the hygiene test that checks the committed inputs against their hash file, skipped until now, runs; 6184 pass, plus 3 skips. | `a67178a` |
+
+## Fact-check demo on `sprint7/demo`
+
+5 commits, 2026-11-27 to 2026-11-28: the demo and the docs that record
+it, on a branch cut from `sprint7/phase1-harness` at `ef8b556`, and the
+merge commit of pull request #14 (`bec15ec`), which merged the branch
+into `main` on 2026-11-27 with the 6 harness commits after `631e658`
+(see the harness section); then the docs that record pull request #14
+and the demo's acceptance, on `sprint7/demo-accepted`, cut from `main`
+at `bec15ec`, and the merge commit of pull request #15 (`d81e697`),
+which merged that branch into `main` on 2026-11-28.
+The demo is evaluation tooling in `app/evaluation/demo/`, with
+its tests in `app/evaluation/tests/`, outside CI's pytest and mypy paths
+and linted by CI's ruff, like the harness. It is not the bake-off: its
+model is not pinned and its verdicts are not measured.
+
+| Date | Change | Commit |
+|---|---|---|
+| 2026-11-27 | A demo of claims, then verdicts that cite fixture sources, on Qwen/Qwen3-4B, shown as not pinned. `pipeline.py` loads three synthetic transcripts and nine fictional source bundles, and the prompts through the H5a loader, which checks `INPUTS.sha256` before any parse. Each transcript gets one extraction call through the harness client, with at most one repair; a claim on an out-of-scope segment is marked leaked, a claim that no bundle anchors has no evidence fixture, and neither sends anything; every other claim gets one reasoning-probe call with its bundle's sources, and a failed call shows its fault kind, never a verdict. `render.py` builds one self-contained HTML page, with every text escaped, a banner (synthetic data, fictional sources, verdict quality not measured, no D6 standing, not advice) and the label "no bake-off, no pin", and one JSON record of the run. `__main__.py` is the command line (`python -m app.evaluation.demo`): it starts the model server only through `launch.LaunchedServer`, and creates the page, the record and the server log new, outside OneDrive and `/mnt`. The tests use `httpx.MockTransport`, with sockets and process starts refused, and a byte-identical golden page and record: 165 new tests, and the existing check that no test file names a gold path gains one case per new Python file in `app/evaluation/tests` (5); 6183 pass and 4 skip. mypy (`--python-version 3.10`) and ruff are clean on `app/evaluation/demo`. | `1f6d793` |
+| 2026-11-27 | The docs record the demo, the harness work after H4b and the plan's fallback, re-verified at `1f6d793`. The status doc gains the demo and its first live page under Completed, with the harness commits `feee39a` to `ef8b556`; H5a stays under way, as its frozen inputs are not committed; the fallback chosen on 2026-11-27 (by 2026-11-30 the demo alone, not pinned, "no bake-off, no pin") is under Next milestone, and the percentage stays 4.17 %. This file gains rows for the nine commits reachable from HEAD that it did not list, with counts at `1f6d793`. ARCHITECTURE.md describes the demo package and its I/O boundaries; CONTEXT.md, SYSTEM.md and WORKFLOW.md are brought up to date. Docs only. | `913c714` |
+| 2026-11-27 | Pull request #14 merges `sprint7/demo` into `main` (merge commit; the tree equals `913c714`), bringing the 8 commits `e85c273` to `913c714`. | `bec15ec` |
+| 2026-11-28 | The docs record pull request #14 on `main` and the demo's acceptance: the project owner accepted the demo on 2026-11-28, which meets the plan's fallback deliverable for 2026-11-30; no bake-off has run. The status doc names `main` at `bec15ec`, lists the demo and the harness work after H4b as merged by pull request #14 and records the acceptance, and In progress and Next milestone say where things stand. This file gains rows for `913c714` and `bec15ec` and a counts row for pull request #14, with every count re-measured at `bec15ec`. CLAUDE.md's sprint status, and the branch, push and `main` statements in ARCHITECTURE.md, CONTEXT.md and WORKFLOW.md, are brought up to date. Docs only. | `4d2650d` |
+| 2026-11-28 | Pull request #15 merges `sprint7/demo-accepted` into `main` (merge commit; the tree equals `4d2650d`), bringing the one commit `4d2650d`. | `d81e697` |
 
 ## Diarization login removal on `sprint7/diarization-no-login`
 
