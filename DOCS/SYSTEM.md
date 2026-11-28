@@ -1,4 +1,4 @@
-Last verified: 2026-11-28, 9aabbff
+Last verified: 2026-11-28, fd6f127
 # System: Runtime View
 
 This page covers how VoiceIQ runs: the two entrypoints, the Docker image, configuration, where data is stored, which outside services it calls, logging and CI. It does not cover:
@@ -60,7 +60,7 @@ The module docstring in `app/insight_main.py:11-15` still says port 8000, includ
 | Python packages | `requirements-insight.txt` plus `uvicorn[standard]==0.32.1` and `python-dotenv>=1.0.0` | `:45-49, :69-74` |
 | User | Non-root system user and group `app`, home `/app` | `:63, :82` |
 | Environment | `PYTHONDONTWRITEBYTECODE=1`, `PYTHONUNBUFFERED=1`, `PIP_NO_CACHE_DIR=1`, `PIP_DISABLE_PIP_VERSION_CHECK=1`, `VOICEIQ_ENVIRONMENT=production`, `VOICEIQ_DATABASE_URL=sqlite:////app/data/insights.db` | `:56-61` |
-| Contents | `requirements-insight.txt` (for the install step), `app/` and `.env.example`. `.dockerignore` keeps out `.env`, `data/`, tests, `DOCS/`, media and PDFs. Its patterns do not exclude `app/evaluation/`, so the image also carries the D6 bake-off harness (`app/evaluation/bakeoff/`), the fact-check demo with its synthetic fixtures (`app/evaluation/demo/`), the harness's frozen inputs and synthetic dev set (`app/evaluation/frozen/`, `app/evaluation/devset/`) and the gold-set versions in `app/evaluation/gold/`, which the service never imports. This was not checked with a Docker build | `:69, :76-77`; `.dockerignore` |
+| Contents | `requirements-insight.txt` (for the install step), `app/` and `.env.example`. `.dockerignore` keeps out `.env`, `data/`, tests, `DOCS/`, media and PDFs, and also `app/evaluation/` (`.dockerignore:77-78`): the D6 bake-off harness (`app/evaluation/bakeoff/`), the fact-check demo with its synthetic fixtures (`app/evaluation/demo/`), the harness's frozen inputs and synthetic dev set (`app/evaluation/frozen/`, `app/evaluation/devset/`) and the gold-set versions in `app/evaluation/gold/`, which the service never imports. This was not checked with a Docker build | `:69, :76-77`; `.dockerignore` |
 | Volume | `/app/data`, owned by `app` | `:79-80` |
 | Healthcheck | Python `urllib` GET of `http://127.0.0.1:8888/healthz`, expects 200. Runs every 30 s, timeout 5 s, start period 10 s, 3 retries | `:85-87` |
 | Command | `uvicorn app.insight_main:app --host 0.0.0.0 --port 8888` | `:89` |
