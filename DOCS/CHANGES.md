@@ -1,4 +1,4 @@
-Last verified: 2026-11-28, 0138099
+Last verified: 2026-11-28, 9aabbff
 # Changelog
 
 What changed in VoiceIQ, backfilled from git history. Newest first, grouped
@@ -22,10 +22,10 @@ Taken from git at write time.
 
 | Measure | Value | Command |
 |---|---|---|
-| Commits reachable from HEAD (`0138099`) | 271 | `git rev-list --count HEAD` |
-| Non-merge commits | 253 | `git rev-list --count --no-merges HEAD` |
-| Merge commits | 18 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`) | `git rev-list --count --merges HEAD` |
-| Commits on `origin/main` (`0138099`) | 271 | `git rev-list --count origin/main` |
+| Commits reachable from HEAD (`9aabbff`) | 273 | `git rev-list --count HEAD` |
+| Non-merge commits | 254 | `git rev-list --count --no-merges HEAD` |
+| Merge commits | 19 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`) | `git rev-list --count --merges HEAD` |
+| Commits on `origin/main` (`9aabbff`) | 273 | `git rev-list --count origin/main` |
 | Commits merged from `sprint7/doc-sync` by pull request #1 | 72 | `git rev-list --count 8fd3972..aa453f0` |
 | Commits merged from `sprint7/phase0-decisions` by pull request #2 | 2 | `git rev-list --count 49063bb..415dd88` |
 | Commits merged from `sprint7/diarization-fix` by pull request #3 | 2 | `git rev-list --count 6e92898..378d748` |
@@ -42,9 +42,10 @@ Taken from git at write time.
 | Commits merged from `sprint7/demo` by pull request #14 | 8 | `git rev-list --count 631e658..913c714` |
 | Commits merged from `sprint7/demo-accepted` by pull request #15 | 1 | `git rev-list --count bec15ec..4d2650d` |
 | Commits merged from `sprint7/phase1-harness` by pull request #16 | 2 | `git rev-list --count d81e697..ecd20ab` |
+| Commits merged from `sprint7/h5a-merged` by pull request #17 | 1 | `git rev-list --count 0138099..a292b07` |
 | First commit | `f21300a`, 2026-02-10 | `git log --reverse --format="%h %ad" --date=short` |
 
-Each of the 271 commits reachable from HEAD is listed in exactly one row
+Each of the 273 commits reachable from HEAD is listed in exactly one row
 below; a few hashes also appear elsewhere as cross-references. Small
 commits of the same kind (wave-completion notes, a batch of stage
 extractions) share a row. Sections are ordered by their most recent
@@ -52,7 +53,7 @@ commit. Dates are author dates.
 
 | Section | Dates | Commits |
 |---|---|---|
-| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-11-28 | 33 |
+| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-11-28 | 35 |
 | [Fact-check demo on `sprint7/demo`](#fact-check-demo-on-sprint7demo) | 2026-11-27 to 2026-11-28 | 5 |
 | [Diarization login removal on `sprint7/diarization-no-login`](#diarization-login-removal-on-sprint7diarization-no-login) | 2026-10-24 to 2026-11-09 | 3 |
 | [Bake-off model-weight record on `sprint7/phase1-bakeoff-weights`](#bake-off-model-weight-record-on-sprint7phase1-bakeoff-weights) | 2026-10-30 to 2026-11-09 | 2 |
@@ -76,7 +77,7 @@ commit. Dates are author dates.
 
 ## D6 bake-off harness on `sprint7/phase1-harness`
 
-33 commits, 2026-11-04 to 2026-11-28, in six groups: 10 from a branch
+35 commits, 2026-11-04 to 2026-11-28, in seven groups: 10 from a branch
 cut from `main` at `c021e03` (three harness milestones, a merge of
 `main` into the branch, three docs commits and three commits that
 correct stale notes); the merge commit of pull request #8 (`6534094`),
@@ -88,9 +89,12 @@ docs commit `144fd66` and the merge commit of pull request #13
 (`631e658`), which merged it into `main` on 2026-11-14, then 6 commits
 from the branch, which pull request #14 merged into `main` on 2026-11-27
 by way of `sprint7/demo` (its merge commit `bec15ec` is listed in the
-demo section); and 3 more, the 2 branch commits after `d81e697` and
+demo section); 3 more, the 2 branch commits after `d81e697` and
 the merge commit of pull request #16 (`0138099`), which merged them
-into `main` on 2026-11-28.
+into `main` on 2026-11-28; and 2 more, the docs commit `a292b07` on
+`sprint7/h5a-merged`, cut from `main` at `0138099`, and the merge
+commit of pull request #17 (`9aabbff`), which merged it into `main` on
+2026-11-28.
 Pull request #9 merged the first of the 4, a docs commit, into `main`
 on 2026-11-09. Pull request #10 merged the other 3 on 2026-11-10:
 harness milestone H4a, a docs commit and a commit that makes the
@@ -105,6 +109,8 @@ ruled on, the signed D6 criteria note S3 and a fix to the command
 line's context check. The 2 after `d81e697` are the second half of
 harness milestone H5a (its frozen inputs, their hash file and the
 synthetic dev set) and the docs that record it and pull request #15.
+The docs commit `a292b07` records pull request #16 on `main` and H5a
+complete.
 The harness is Phase 1 evaluation tooling in
 `app/evaluation/bakeoff/`, with its frozen inputs in
 `app/evaluation/frozen/`, a synthetic dev set in
@@ -147,6 +153,8 @@ outside CI's pytest and mypy paths and linted by CI's ruff
 | 2026-11-28 | Harness H5a's frozen inputs, their hash file and the synthetic dev set. `app/evaluation/frozen/` holds five prompt files under `prompts/` (the extraction prompt set, the reasoning-probe prompt and the retry wording), `probe.json` (the reasoning probe: 20 claims, each with 5 sources), `warmup.json` (the discarded warm-up conversation), their hash file `INPUTS.sha256`, one line per file with each hash over the file's LF bytes, which the loader checks before any parse, and a README that is not hashed. The SHA-256 of `INPUTS.sha256` as stored in git is `24ab0d354a42c2bc9d2c9a9a566ba31d05108100117f458cf290bce1da36ee1a`. `app/evaluation/devset/` holds the synthetic dev set the extraction prompt and the retry wording were developed on, with one candidate, Qwen3-4B: twelve files (eight invented conversations and four cap-style sessions joined from them) and a README. Its labels are the drafter's, not owner-approved; it is not hashed, and no module or test reads it. Everything is synthetic and written fresh, with no gold text and no verdict label. The project owner reviewed and approved the prompts, the retry wording, the probe and the warm-up before the freeze; the dev set is committed on the project owner's go. Two `.gitattributes` lines keep LF line ends in both folders. No code or test changes: the hygiene test that checks the committed inputs against their hash file, skipped until now, runs; 6184 pass, plus 3 skips. | `a67178a` |
 | 2026-11-28 | The docs record harness H5a's frozen inputs (`a67178a`) and pull request #15 on `main` at `d81e697`. The status doc's branch and phase rows name `a67178a`, then not yet merged; Completed gains a group for `a67178a` with its test evidence (6184 passed and 3 skipped on the local `.venv`, 6180 passed and 7 skipped on WSL, and 1797 passed in the main suite); H5a is committed and H5b, the freeze on gold, is next, with the size of H5a by git's count; and earlier sentences that said a model had not run are restated as facts about their commits. This file gains rows for `4d2650d`, `d81e697` and `a67178a` and a counts row for pull request #15, with the counts at `a67178a`, and the harness section moves above the demo section. CLAUDE.md's sprint status, and WORKFLOW.md, ARCHITECTURE.md, SYSTEM.md and CONTEXT.md, say the frozen inputs and the dev set are in the repository and bring the branch, push and test statements up to date. Docs only. | `ecd20ab` |
 | 2026-11-28 | Pull request #16 merges `sprint7/phase1-harness` into `main` (merge commit; the tree equals `ecd20ab`), bringing the 2 commits `a67178a` and `ecd20ab`. With it, all of harness milestone H5a is on `main`. | `0138099` |
+| 2026-11-28 | The docs record pull request #16 on `main` at `0138099` and H5a complete. The status doc's branch row names `main` at `0138099` and pull request #16, and `sprint7/h5a-merged`, cut from `main` at `0138099`, for the docs commit that records it, then not yet merged; the phase row, Completed, In progress and Next milestone say H5a is complete and all of it is on `main`; Completed adds that a security review of the range before pull request #16 found nothing and that its three CI checks passed; and Acceptance evidence says each entry holds at `0138099`, which differs from `a67178a` only in docs files. This file gains rows for `ecd20ab` and `0138099` and a counts row for pull request #16, with the counts at `0138099`. CLAUDE.md's sprint status says H5a is complete, and WORKFLOW.md, ARCHITECTURE.md, SYSTEM.md and CONTEXT.md bring the branch, push and merge statements up to date. Docs only. | `a292b07` |
+| 2026-11-28 | Pull request #17 merges `sprint7/h5a-merged` into `main` (merge commit; the tree equals `a292b07`), bringing the one commit `a292b07`. | `9aabbff` |
 
 ## Fact-check demo on `sprint7/demo`
 
