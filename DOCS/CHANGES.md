@@ -1,4 +1,4 @@
-Last verified: 2026-11-28, 9aabbff
+Last verified: 2026-11-28, fd6f127
 # Changelog
 
 What changed in VoiceIQ, backfilled from git history. Newest first, grouped
@@ -22,10 +22,10 @@ Taken from git at write time.
 
 | Measure | Value | Command |
 |---|---|---|
-| Commits reachable from HEAD (`9aabbff`) | 273 | `git rev-list --count HEAD` |
-| Non-merge commits | 254 | `git rev-list --count --no-merges HEAD` |
-| Merge commits | 19 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`) | `git rev-list --count --merges HEAD` |
-| Commits on `origin/main` (`9aabbff`) | 273 | `git rev-list --count origin/main` |
+| Commits reachable from HEAD (`fd6f127`) | 276 | `git rev-list --count HEAD` |
+| Non-merge commits | 256 | `git rev-list --count --no-merges HEAD` |
+| Merge commits | 20 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`) | `git rev-list --count --merges HEAD` |
+| Commits on `origin/main` (`e2ef1ba`) | 275 | `git rev-list --count origin/main` |
 | Commits merged from `sprint7/doc-sync` by pull request #1 | 72 | `git rev-list --count 8fd3972..aa453f0` |
 | Commits merged from `sprint7/phase0-decisions` by pull request #2 | 2 | `git rev-list --count 49063bb..415dd88` |
 | Commits merged from `sprint7/diarization-fix` by pull request #3 | 2 | `git rev-list --count 6e92898..378d748` |
@@ -43,9 +43,10 @@ Taken from git at write time.
 | Commits merged from `sprint7/demo-accepted` by pull request #15 | 1 | `git rev-list --count bec15ec..4d2650d` |
 | Commits merged from `sprint7/phase1-harness` by pull request #16 | 2 | `git rev-list --count d81e697..ecd20ab` |
 | Commits merged from `sprint7/h5a-merged` by pull request #17 | 1 | `git rev-list --count 0138099..a292b07` |
+| Commits merged from `sprint7/security-wrapper` by pull request #18 | 1 | `git rev-list --count 9aabbff..85a0b12` |
 | First commit | `f21300a`, 2026-02-10 | `git log --reverse --format="%h %ad" --date=short` |
 
-Each of the 273 commits reachable from HEAD is listed in exactly one row
+Each of the 276 commits reachable from HEAD is listed in exactly one row
 below; a few hashes also appear elsewhere as cross-references. Small
 commits of the same kind (wave-completion notes, a batch of stage
 extractions) share a row. Sections are ordered by their most recent
@@ -53,7 +54,8 @@ commit. Dates are author dates.
 
 | Section | Dates | Commits |
 |---|---|---|
-| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-11-28 | 35 |
+| [Docker image without the evaluation tooling on `sprint7/image-no-evaluation`](#docker-image-without-the-evaluation-tooling-on-sprint7image-no-evaluation) | 2026-11-28 | 1 |
+| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-11-28 | 37 |
 | [Fact-check demo on `sprint7/demo`](#fact-check-demo-on-sprint7demo) | 2026-11-27 to 2026-11-28 | 5 |
 | [Diarization login removal on `sprint7/diarization-no-login`](#diarization-login-removal-on-sprint7diarization-no-login) | 2026-10-24 to 2026-11-09 | 3 |
 | [Bake-off model-weight record on `sprint7/phase1-bakeoff-weights`](#bake-off-model-weight-record-on-sprint7phase1-bakeoff-weights) | 2026-10-30 to 2026-11-09 | 2 |
@@ -75,9 +77,22 @@ commit. Dates are author dates.
 | [Sprint 5: fact-check engine](#sprint-5-fact-check-engine) | 2026-05-03 | 2 |
 | [Initial code and Sprints 1 to 4](#initial-code-and-sprints-1-to-4) | 2026-02-10 to 2026-04-25 | 9 |
 
+## Docker image without the evaluation tooling on `sprint7/image-no-evaluation`
+
+1 commit, 2026-11-28, on `sprint7/image-no-evaluation`, cut from `main`
+at `e2ef1ba` (the merge commit of pull request #18) with `--no-track` on
+2026-11-28. The Docker image copies all of `app/` (`Dockerfile:76`), so
+before this commit it also held the evaluation tooling and its data
+under `app/evaluation/` (all but its tests), which the service never
+imports.
+
+| Date | Change | Commit |
+|---|---|---|
+| 2026-11-28 | `.dockerignore` leaves `app/evaluation/` out of the Docker image, which no longer carries the D6 bake-off harness, the fact-check demo, the harness's frozen inputs and synthetic dev set, or the gold-set versions; their tests were already left out by `**/tests/`. The service never imports them: the only importer is `run_eval_dev.py` at the repository root, which the image never holds (`.dockerignore` leaves out `run_*.py`), and `docker-compose.yml` mounts only the data volume. The three new lines (a blank line, a comment and `app/evaluation/`, lines 76-78) go at the end of the file, so the earlier lines, among them those that SECURITY.md cites, keep their numbers. No Docker build checked the result: CI builds no image, and none ran locally. | `fd6f127` |
+
 ## D6 bake-off harness on `sprint7/phase1-harness`
 
-35 commits, 2026-11-04 to 2026-11-28, in seven groups: 10 from a branch
+37 commits, 2026-11-04 to 2026-11-28, in eight groups: 10 from a branch
 cut from `main` at `c021e03` (three harness milestones, a merge of
 `main` into the branch, three docs commits and three commits that
 correct stale notes); the merge commit of pull request #8 (`6534094`),
@@ -91,9 +106,12 @@ from the branch, which pull request #14 merged into `main` on 2026-11-27
 by way of `sprint7/demo` (its merge commit `bec15ec` is listed in the
 demo section); 3 more, the 2 branch commits after `d81e697` and
 the merge commit of pull request #16 (`0138099`), which merged them
-into `main` on 2026-11-28; and 2 more, the docs commit `a292b07` on
+into `main` on 2026-11-28; 2 more, the docs commit `a292b07` on
 `sprint7/h5a-merged`, cut from `main` at `0138099`, and the merge
 commit of pull request #17 (`9aabbff`), which merged it into `main` on
+2026-11-28; and 2 more, the docs commit `85a0b12` on
+`sprint7/security-wrapper`, cut from `main` at `9aabbff`, and the merge
+commit of pull request #18 (`e2ef1ba`), which merged it into `main` on
 2026-11-28.
 Pull request #9 merged the first of the 4, a docs commit, into `main`
 on 2026-11-09. Pull request #10 merged the other 3 on 2026-11-10:
@@ -110,7 +128,9 @@ line's context check. The 2 after `d81e697` are the second half of
 harness milestone H5a (its frozen inputs, their hash file and the
 synthetic dev set) and the docs that record it and pull request #15.
 The docs commit `a292b07` records pull request #16 on `main` and H5a
-complete.
+complete. The docs commit `85a0b12` re-verifies
+[SECURITY.md](SECURITY.md) at `9aabbff`, with a new control 18 for the
+bake-off harness output, and records pull request #17.
 The harness is Phase 1 evaluation tooling in
 `app/evaluation/bakeoff/`, with its frozen inputs in
 `app/evaluation/frozen/`, a synthetic dev set in
@@ -155,6 +175,8 @@ outside CI's pytest and mypy paths and linted by CI's ruff
 | 2026-11-28 | Pull request #16 merges `sprint7/phase1-harness` into `main` (merge commit; the tree equals `ecd20ab`), bringing the 2 commits `a67178a` and `ecd20ab`. With it, all of harness milestone H5a is on `main`. | `0138099` |
 | 2026-11-28 | The docs record pull request #16 on `main` at `0138099` and H5a complete. The status doc's branch row names `main` at `0138099` and pull request #16, and `sprint7/h5a-merged`, cut from `main` at `0138099`, for the docs commit that records it, then not yet merged; the phase row, Completed, In progress and Next milestone say H5a is complete and all of it is on `main`; Completed adds that a security review of the range before pull request #16 found nothing and that its three CI checks passed; and Acceptance evidence says each entry holds at `0138099`, which differs from `a67178a` only in docs files. This file gains rows for `ecd20ab` and `0138099` and a counts row for pull request #16, with the counts at `0138099`. CLAUDE.md's sprint status says H5a is complete, and WORKFLOW.md, ARCHITECTURE.md, SYSTEM.md and CONTEXT.md bring the branch, push and merge statements up to date. Docs only. | `a292b07` |
 | 2026-11-28 | Pull request #17 merges `sprint7/h5a-merged` into `main` (merge commit; the tree equals `a292b07`), bringing the one commit `a292b07`. | `9aabbff` |
+| 2026-11-28 | [SECURITY.md](SECURITY.md) is re-verified in full against code, tests and git at `9aabbff`, and the docs record pull request #17 on `main` at `9aabbff`. One statement was wrong: control 9 said the callback is https only, but the client also sends plain http to a local host, as the control's own text says; its table row and heading now say so. A new control 18 describes the bake-off harness wrapper, which keeps the output of every step that reads the gold set or a run directory in a log on the host and lets only checked `key: value` fields reach the console, and the opening sentence names it as one control in the evaluation tooling. The status doc's branch row names `main` at `9aabbff` and pull request #17, and `sprint7/security-wrapper`, cut from `main` at `9aabbff` with `--no-track`, for the docs commit; its Verified line and Acceptance evidence name `9aabbff`. This file gains rows for `a292b07` and `9aabbff` and a counts row for pull request #17, with the counts at `9aabbff`. WORKFLOW.md, ARCHITECTURE.md, SYSTEM.md and CONTEXT.md bring the branch, push and merge statements up to date. Docs only. | `85a0b12` |
+| 2026-11-28 | Pull request #18 merges `sprint7/security-wrapper` into `main` (merge commit; the tree equals `85a0b12`), bringing the one commit `85a0b12`. | `e2ef1ba` |
 
 ## Fact-check demo on `sprint7/demo`
 

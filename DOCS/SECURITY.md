@@ -1,4 +1,4 @@
-Last verified: 2026-11-28, 9aabbff
+Last verified: 2026-11-28, fd6f127
 # Security
 
 This page covers the security controls in the VoiceIQ service, and one
@@ -446,6 +446,9 @@ locally, outside CI ([WORKFLOW.md](WORKFLOW.md#the-bake-off-harness-tests)).
   `app/insights/repository/factcheck_repository.py:158-211`). The only
   literal SQL is the readiness probe's fixed `SELECT 1`
   (`app/utils/readiness.py`).
+- The image leaves out `app/evaluation/`, the evaluation tooling and its
+  data, gold set included, which the service never imports
+  (`.dockerignore:77-78`). No Docker build has checked this.
 
 ---
 

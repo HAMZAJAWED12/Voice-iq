@@ -73,3 +73,6 @@ samples/
 # Compose / Dockerfile artefacts (don't recurse self-references into context)
 docker-compose*.yml
 Dockerfile*
+
+# Evaluation tooling and its data, gold set included (the service never imports them)
+app/evaluation/
