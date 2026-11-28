@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+app/evaluation/frozen/** text eol=lf
+app/evaluation/devset/** text eol=lf

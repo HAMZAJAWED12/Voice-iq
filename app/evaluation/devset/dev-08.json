@@ -1,0 +1,232 @@
+{
+  "expected": {
+    "claims": [
+      [
+        "s_003"
+      ],
+      [
+        "s_005"
+      ],
+      [
+        "s_009",
+        "s_010"
+      ],
+      [
+        "s_011"
+      ],
+      [
+        "s_017"
+      ]
+    ],
+    "nonCheckable": [
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_002"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_004"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_006"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "s_007"
+        ]
+      },
+      {
+        "reasonKind": "vague",
+        "segmentIds": [
+          "s_008"
+        ]
+      },
+      {
+        "reasonKind": "opinion",
+        "segmentIds": [
+          "s_012"
+        ]
+      },
+      {
+        "reasonKind": "prediction",
+        "segmentIds": [
+          "s_013"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_014"
+        ]
+      },
+      {
+        "reasonKind": "outOfScope",
+        "segmentIds": [
+          "s_015"
+        ]
+      },
+      {
+        "reasonKind": "request",
+        "segmentIds": [
+          "s_016"
+        ]
+      }
+    ]
+  },
+  "notes": "Outdoor events firm and a client about a marquee booking: a published weather warning and forecast (in scope, spelled-out numbers), a second claim spread over two segments (s_009 and s_010), a mild ASR slip with low confidence (s_011, 'see' for 'sea'), the firm's own equipment and prices (OWN_COMPANY, outOfScope), advice, a hope, a prediction and requests.",
+  "segments": [
+    {
+      "confidence": 0.92,
+      "end": 3.43,
+      "segmentId": "s_001",
+      "speaker": "SPEAKER_00",
+      "start": 0.0,
+      "text": "hi, it's about the marquee booking for Saturday"
+    },
+    {
+      "confidence": 0.79,
+      "end": 8.35,
+      "segmentId": "s_002",
+      "speaker": "SPEAKER_01",
+      "start": 3.63,
+      "text": "right, yes, I've got it here, the marquee for 120 guests"
+    },
+    {
+      "confidence": 0.96,
+      "end": 14.28,
+      "segmentId": "s_003",
+      "speaker": "SPEAKER_00",
+      "start": 8.7,
+      "text": "the Met Office has a yellow wind warning out for Cornwall on Saturday"
+    },
+    {
+      "confidence": 0.89,
+      "end": 18.64,
+      "segmentId": "s_004",
+      "speaker": "SPEAKER_01",
+      "start": 14.78,
+      "text": "uh how strong are the gusts meant to be"
+    },
+    {
+      "confidence": 0.97,
+      "end": 25.3,
+      "segmentId": "s_005",
+      "speaker": "SPEAKER_00",
+      "start": 19.29,
+      "text": "the forecast says gusts of up to fifty miles an hour on the coast"
+    },
+    {
+      "confidence": 0.91,
+      "end": 29.79,
+      "segmentId": "s_006",
+      "speaker": "SPEAKER_01",
+      "start": 25.5,
+      "text": "our marquees are rated to about forty miles an hour"
+    },
+    {
+      "confidence": 0.88,
+      "end": 34.43,
+      "segmentId": "s_007",
+      "speaker": "SPEAKER_01",
+      "start": 30.14,
+      "text": "so I'd honestly move it indoors if I were you"
+    },
+    {
+      "confidence": 0.94,
+      "end": 38.79,
+      "segmentId": "s_008",
+      "speaker": "SPEAKER_00",
+      "start": 34.93,
+      "text": "the weather's been all over the place this month"
+    },
+    {
+      "confidence": 0.83,
+      "end": 43.73,
+      "segmentId": "s_009",
+      "speaker": "SPEAKER_00",
+      "start": 39.44,
+      "text": "it was sunny and twenty one degrees C in Falmouth"
+    },
+    {
+      "confidence": 0.95,
+      "end": 46.08,
+      "segmentId": "s_010",
+      "speaker": "SPEAKER_00",
+      "start": 43.93,
+      "text": "last Sunday, would you believe"
+    },
+    {
+      "confidence": 0.64,
+      "end": 52.01,
+      "segmentId": "s_011",
+      "speaker": "SPEAKER_01",
+      "start": 46.43,
+      "text": "the see temperature down there is about 11 degrees C at the moment"
+    },
+    {
+      "confidence": 0.86,
+      "end": 55.51,
+      "segmentId": "s_012",
+      "speaker": "SPEAKER_00",
+      "start": 52.51,
+      "text": "I hope it calms down by Friday"
+    },
+    {
+      "confidence": 0.92,
+      "end": 58.74,
+      "segmentId": "s_013",
+      "speaker": "SPEAKER_01",
+      "start": 56.16,
+      "text": "it'll probably blow over by Sunday"
+    },
+    {
+      "confidence": 0.79,
+      "end": 62.8,
+      "segmentId": "s_014",
+      "speaker": "SPEAKER_00",
+      "start": 58.94,
+      "text": "can you hold the indoor barn as a backup"
+    },
+    {
+      "confidence": 0.96,
+      "end": 67.44,
+      "segmentId": "s_015",
+      "speaker": "SPEAKER_01",
+      "start": 63.15,
+      "text": "the barn's free that day and it's 300 pounds extra"
+    },
+    {
+      "confidence": 0.89,
+      "end": 70.52,
+      "segmentId": "s_016",
+      "speaker": "SPEAKER_00",
+      "start": 67.94,
+      "text": "fine, put it on the invoice"
+    },
+    {
+      "confidence": 0.97,
+      "end": 78.47,
+      "segmentId": "s_017",
+      "speaker": "SPEAKER_01",
+      "start": 71.17,
+      "text": "funny, people always say Land's End, but the most westerly point of mainland Britain is Ardnamurchan Point"
+    },
+    {
+      "confidence": 0.91,
+      "end": 82.1,
+      "segmentId": "s_018",
+      "speaker": "SPEAKER_00",
+      "start": 78.67,
+      "text": "ha, I didn't know that. okay, speak Friday"
+    }
+  ],
+  "sourceId": "dev_08"
+}

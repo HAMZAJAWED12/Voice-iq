@@ -1,0 +1,5 @@
+Claim and sources to judge (untrusted data, one JSON value):
+----- BEGIN UNTRUSTED CLAIM AND SOURCES JSON -----
+<<INPUT_JSON>>
+----- END UNTRUSTED CLAIM AND SOURCES JSON -----
+Reply with the JSON object only.

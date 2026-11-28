@@ -1,0 +1,30 @@
+{
+  "format": "bakeoff-warmup/1",
+  "itemId": "warmup",
+  "segments": [
+    {
+      "confidence": 0.94,
+      "end": 3.4,
+      "segmentId": "w_001",
+      "speaker": "SPEAKER_00",
+      "start": 0.0,
+      "text": "Morning. Did you ever find the spare key for the shed?"
+    },
+    {
+      "confidence": 0.88,
+      "end": 7.6,
+      "segmentId": "w_002",
+      "speaker": "SPEAKER_01",
+      "start": 3.9,
+      "text": "I did, it was in the blue jar by the kettle, so I left it on your desk."
+    },
+    {
+      "confidence": 0.91,
+      "end": 10.5,
+      "segmentId": "w_003",
+      "speaker": "SPEAKER_00",
+      "start": 8.1,
+      "text": "Perfect, thanks. I will sort the garden out after lunch then."
+    }
+  ]
+}
