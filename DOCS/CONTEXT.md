@@ -1,4 +1,4 @@
-Last verified: 2026-11-28, bec15ec
+Last verified: 2026-11-28, a67178a
 # Project Context
 
 Background for people joining, reviewing or sponsoring VoiceIQ: what the
@@ -111,6 +111,7 @@ are commit dates; some ranges overlap.
 | 2026-09-04 to 10-19 | Sprint 7, Phase 0: contract and decision register, gold-set scoping brief, documentation sync, prerequisite fixes M1-M6, security and reliability fixes, the fixes the owner decided on 2026-10-17, the tech-debt milestone M7, the pull-request review fix round, the merge into `main` (pull request #1) and the Phase 0 sign-off. | `c6284b6`, `8fd3972`, `ace45e4` to `e4398b1` |
 | 2026-10-20 to 11-14 | Sprint 7 after the Phase 0 sign-off: its merge into `main` (pull request #2); the diarization fix and the removal of its Hugging Face login (#3, #7); and Phase 1 so far: the gold set v0.1 to v0.4 with its labelling guide (#4), D5's run deadline and the signed D6 criteria note S1 and S2 (#5), the record of the bake-off model-weight downloads (#6), the scoring, model-server client and runner of the bake-off harness (#8) and the docs that record them (#9), the harness's gates, decision and report (#10) and the docs that record them (#11), and the harness's machine sampler and schedule entry point, with the docs that record them (#12). | `415dd88` to `efb1f03` |
 | 2026-11-14 to 11-27 | The docs that record pull request #12 (#13); the plan to the first bake-off run; the harness's frozen-input loader, run command line and wrapper (H5a's code), its claim-fidelity metrics and a fix to its context check; the signed D6 criteria note S3; and a demo on synthetic transcripts, on a model that is not pinned. Pull request #14 (`bec15ec`) merged everything after pull request #13, including the docs that record the demo (`913c714`), into `main`. | `144fd66` to `bec15ec` |
+| 2026-11-28 | The docs that record pull request #14 and the demo's acceptance, merged into `main` by pull request #15 (`d81e697`); and the frozen inputs of harness milestone H5a that need no gold data, with the hash file that pins them, and the synthetic dev set the prompts were developed on (on `sprint7/phase1-harness`, not yet merged). | `4d2650d` to `a67178a` |
 
 Sprint and tier labels come from commit subjects and from the sprint table
 that CLAUDE.md held until `0ea4ddd`. The historical Sprint 1-4 view is
@@ -175,16 +176,23 @@ the machine evidence that gate M needs and can start a schedule from Python
 (`7f91130`, merged by pull request #12). Pull request #14 (`bec15ec`)
 merged the loader for the frozen inputs, the run command line and a
 wrapper that keeps gold data on the host (`feee39a`, the code of milestone
-H5a, whose frozen inputs are not committed yet), the claim-fidelity
-metrics (`b69e580`) and the signed D6 criteria note S3 (`0ed28b3`). No
-model or server has yet run through the report code (`ad6b79e`) or the
-machine code (`7f91130`), and no bake-off has run. Gold v1.0 was not
+H5a), the claim-fidelity metrics (`b69e580`) and the signed D6 criteria
+note S3 (`0ed28b3`). H5a's frozen inputs that need no gold data (the
+prompts, the retry wording, the reasoning probe and the warm-up
+conversation, with the hash file that pins them) and the synthetic dev
+set the prompts were developed on followed in `a67178a`, on
+`sprint7/phase1-harness`, not yet merged; with them all of H5a is
+committed. When the report code (`ad6b79e`) and the machine code
+(`7f91130`) were committed, no model or server had run through them, and
+no bake-off has run. Gold v1.0 was not
 frozen in time for 2026-11-30, so the project owner chose the plan's
 fallback on 2026-11-27: the deliverable for that date is a demo alone,
 on synthetic transcripts and fictional sources, on a model that is not
 pinned and labelled "no bake-off, no pin"
 (`1f6d793`, also evaluation tooling, merged by pull request #14). The
-project owner accepted the demo on 2026-11-28. The first bake-off run
+project owner accepted the demo on 2026-11-28. The next harness
+milestone, H5b, the freeze on gold with the cap-session list and the
+expected freeze hashes, waits for gold v1.0. The first bake-off run
 has no date yet ([FACT-CHECK-AGENT-STATUS.md](FACT-CHECK-AGENT-STATUS.md),
 *Next milestone*). Some values are still open
 ([FACTCHECK-AGENT-PHASE-0.md §8](FACTCHECK-AGENT-PHASE-0.md#8-exit-checklist)).
