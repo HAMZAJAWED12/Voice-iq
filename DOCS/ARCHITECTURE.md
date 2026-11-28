@@ -1,17 +1,18 @@
-Last verified: 2026-11-28, a67178a
+Last verified: 2026-11-28, 0138099
 # Architecture
 
-This document describes the code structure of VoiceIQ at commit `a67178a`
-on `sprint7/phase1-harness`, which adds H5a's frozen inputs and a
-synthetic dev set, with no code, to `main` at `d81e697` (after pull
-request #15, which merged docs only). Pull request #14 (`bec15ec`) merged
-H5a's code, the claim-fidelity metrics, a first part of H5b and the
-fact-check demo, all under `app/evaluation/`, beside milestones H1 to H4b
-of the D6 bake-off harness. Outside `app/evaluation/`, `app/` is the same
-as at `631e658`, after pull request #13. This document shows how the
-packages fit together, how data moves between them, where faults are
-contained, what is stored, and how to extend the system without breaking
-it.
+This document describes the code structure of VoiceIQ at commit `0138099`
+on `main`, the merge commit of pull request #16, which added H5a's frozen
+inputs and a synthetic dev set, with no code (`a67178a`), and the docs
+that record them (`ecd20ab`) to `main` at `d81e697` (after pull
+request #15, which merged docs only); its `app/` equals `a67178a`'s.
+Pull request #14 (`bec15ec`) merged H5a's code, the claim-fidelity
+metrics, a first part of H5b and the fact-check demo, all under
+`app/evaluation/`, beside milestones H1 to H4b of the D6 bake-off
+harness. Outside `app/evaluation/`, `app/` is the same as at `631e658`,
+after pull request #13. This document shows how the packages fit
+together, how data moves between them, where faults are contained, what
+is stored, and how to extend the system without breaking it.
 
 [02-architecture.md](02-architecture.md) is the historical Sprint 1–4 view.
 It was written before the fact-check engine, the Agent Brain and the
@@ -671,12 +672,13 @@ silent, and missing tables are created.
 ## 9. Sprint 7 fact-check agent — planned, not built
 
 **Everything in this section is planned, not built.** No code of the
-fact-check agent exists at `a67178a`. A search of `app/` at `efb1f03` found
+fact-check agent exists at `0138099`. A search of `app/` at `efb1f03` found
 no `/v2` route, no `fact_check_report` key and no `factcheck_agent_*` table;
 since then only `app/evaluation/` has changed, and its `bakeoff/` and `demo/`
-hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s. `a67178a`
-adds only data files under `app/`, in `app/evaluation/frozen/` and
-`app/evaluation/devset/`.
+hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s. `a67178a`,
+merged by pull request #16, adds only data files under `app/`, in
+`app/evaluation/frozen/` and `app/evaluation/devset/`, and `app/` at
+`0138099` equals `a67178a`'s.
 The Phase 1 bake-off harness and the demo (section 2) are evaluation
 tooling, and the Sprint 7 diarization fixes (`9887e0b`, `670b4de`) change
 an existing service; none of them is part of the agent.
