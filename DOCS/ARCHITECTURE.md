@@ -1,9 +1,11 @@
-Last verified: 2026-12-02, e8b76ca
+Last verified: 2026-12-02, 3605f7a
 # Architecture
 
 This document describes the code structure of VoiceIQ at commit
-`e8b76ca`, on `sprint7/phase1-harness`, two commits after `626dca4`,
-the merge commit of pull request #21, which merged one docs commit
+`3605f7a`, the merge commit of pull request #22, which merged
+`b261ed4`, `e8b76ca` and their docs (`f4d9758`) into `main` at
+`626dca4`, the merge commit of pull request #21, which merged one
+docs commit
 (`1b62449`) into `main` at `29775cd`, the merge commit of pull request
 #20, which merged the gold
 set v1.0 (`6f6e3ad`) and its docs (`408c2ea`) into `main` at `f7bc409`,
@@ -23,10 +25,10 @@ docs only). `b261ed4` closes AMB-29 in the harness: `report.py`'s
 `OPEN_RULINGS` is now empty, `client.py`'s NEEDS-OWNER(AMB-29) marker
 becomes a plain comment, and two tests change. `e8b76ca` adds the gold
 freeze files `cap-sessions.json` and `EXPECTED-FREEZE.json` to
-`app/evaluation/frozen/` and changes its README. Neither is on `main`
-yet. Outside `app/evaluation/gold/v1.0/`, the gold README, the four
-files `b261ed4` changes and the three `e8b76ca` changes, `app/` at
-`e8b76ca` equals `a67178a`'s.
+`app/evaluation/frozen/` and changes its README. Outside
+`app/evaluation/gold/v1.0/`, the gold README, the four files `b261ed4`
+changes and the three `e8b76ca` changes, `app/` at `3605f7a` equals
+`a67178a`'s.
 Pull request #14 (`bec15ec`) merged H5a's code, the claim-fidelity
 metrics, a first part of H5b and the fact-check demo, all under
 `app/evaluation/`, beside milestones H1 to H4b of the D6 bake-off
@@ -708,19 +710,19 @@ silent, and missing tables are created.
 ## 9. Sprint 7 fact-check agent — planned, not built
 
 **Everything in this section is planned, not built.** No code of the
-fact-check agent exists at `e8b76ca`. A search of `app/` at `efb1f03` found
+fact-check agent exists at `3605f7a`. A search of `app/` at `efb1f03` found
 no `/v2` route, no `fact_check_report` key and no `factcheck_agent_*` table;
 since then only `app/evaluation/` has changed, and its `bakeoff/` and `demo/`
 hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s. `a67178a`,
 merged by pull request #16, adds only data files under `app/`, in
 `app/evaluation/frozen/` and `app/evaluation/devset/`; `6f6e3ad`, merged
 by pull request #20 (`29775cd`), adds only the gold set v1.0 in
-`app/evaluation/gold/v1.0/` and changes the gold README; `b261ed4`
-changes only a constant and comments in two harness modules
-(`report.py` and `client.py`) and two of their tests; and `e8b76ca`
-adds only the two gold freeze files in `app/evaluation/frozen/` and
-changes its README. Outside them, `app/` at `e8b76ca` equals
-`a67178a`'s.
+`app/evaluation/gold/v1.0/` and changes the gold README; `b261ed4`,
+merged by pull request #22 (`3605f7a`), changes only a constant and
+comments in two harness modules (`report.py` and `client.py`) and two
+of their tests; and `e8b76ca`, merged by the same pull request, adds
+only the two gold freeze files in `app/evaluation/frozen/` and changes
+its README. Outside them, `app/` at `3605f7a` equals `a67178a`'s.
 The Phase 1 bake-off harness and the demo (section 2) are evaluation
 tooling, and the Sprint 7 diarization fixes (`9887e0b`, `670b4de`) change
 an existing service; none of them is part of the agent.
