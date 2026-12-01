@@ -1009,7 +1009,7 @@ class ModelServerClient:
             raise TypeError(f"request must be a ChatRequest, not {type(request).__name__}")
         if not isinstance(template, RepairTemplate):
             raise TypeError(f"template must be a RepairTemplate, not {type(template).__name__}")
-        # NEEDS-OWNER(AMB-29): the repair size after a cut-off; H3 stops before any run when it does not fit
+        # AMB-29: the repair size after a cut-off; H3 stops before any run when it does not fit
         repair = repair_request(request, invalid_output="", error_text=CUT_OFF_TEXT, template=template)
         return self._count(repair, label="repair_bound", reserved_tokens=request.max_tokens)
 

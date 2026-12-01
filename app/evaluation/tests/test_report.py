@@ -230,9 +230,9 @@ def test_a_scored_report_holds_every_key_but_the_markdown_hash(clean: dict[str, 
     assert (clean["schedule_end"], clean["stop_reason"], clean["run_conditions_met"]) == ("complete", None, True)
     assert clean["caveats"] == list(CAVEATS)
     assert clean["open_rulings"] == list(OPEN_RULINGS)
-    # AMB-4 was ruled on 2026-11-18 and the other open readings except AMB-29 on 2026-11-21, so only AMB-29 stays
-    # open, and the "pending" key stays, empty.
-    assert clean["open_rulings"] == [29]
+    # AMB-4 was ruled on 2026-11-18, the other open readings except AMB-29 on 2026-11-21, and AMB-29 was ruled on
+    # 2026-12-01, so none stays open; the "open_rulings" and "pending" keys stay, empty.
+    assert clean["open_rulings"] == []
     assert clean["pending"] == {}
     assert [entry["candidate_id"] for entry in clean["candidates"]] == list(CANDIDATE_IDS)
     assert "stamp" not in set(keys_of(clean))
