@@ -1454,10 +1454,11 @@ def test_the_core_runs_with_the_network_switched_off(monkeypatch: pytest.MonkeyP
     assert result.observed_difference == 1 - default.f1
 
 
-# The NEEDS-OWNER numbers with a marked site: AMB-29 is the one open reading with a marker. The readings ruled on
-# 2026-11-18 and 2026-11-21 left with their markers, and the AMB-133 marker still comes after 2026-11-30 (AMB-153).
-OWNER_MARKERS = (29,)
-RULED_MARKERS = (1, 2, 3, 4, 26, 27, 28, 30, 52, 66, 69, 106, 108, 116, 129, 130, 134, 135, 136, 137, 139, 140)
+# The NEEDS-OWNER numbers with a marked site. None is open now: the readings ruled on 2026-11-18, 2026-11-21 and
+# 2026-12-01 (AMB-29) left with their markers, and AMB-133, an approved reading deferred with the audio-measurement
+# code the harness does not have (AMB-153), gets no marker.
+OWNER_MARKERS: tuple[int, ...] = ()
+RULED_MARKERS = (1, 2, 3, 4, 26, 27, 28, 29, 30, 52, 66, 69, 106, 108, 116, 129, 130, 134, 135, 136, 137, 139, 140)
 
 
 def test_owner_markers_are_in_the_sources() -> None:
@@ -1474,30 +1475,36 @@ def test_decimal_is_allowed_for_fidelity_alone() -> None:
     assert "decimal" in _imports(_source("fidelity"))
 
 
-# The module that holds each open marker, with its count there.
-OWNER_MARKER_SITES = MappingProxyType({29: (("client", 1),)})
+# The module that holds each open marker, with its count there. None is open now, so the table is empty; a new marker
+# is listed here with its site. One test walks the table, so an empty table adds no skipped case.
+OWNER_MARKER_SITES: MappingProxyType[int, tuple[tuple[str, int], ...]] = MappingProxyType({})
 
 
-@pytest.mark.parametrize("number", sorted(OWNER_MARKER_SITES))
-def test_each_h4_owner_marker_sits_in_its_listed_module(number: int) -> None:
-    for module, count in OWNER_MARKER_SITES[number]:
-        assert _source(module).count(f"NEEDS-OWNER(AMB-{number})") == count, (number, module)
-    assert number in OWNER_MARKERS
+def test_each_h4_owner_marker_sits_in_its_listed_module() -> None:
+    assert set(OWNER_MARKER_SITES) == set(OWNER_MARKERS)
+    for number, sites in OWNER_MARKER_SITES.items():
+        for module, count in sites:
+            assert _source(module).count(f"NEEDS-OWNER(AMB-{number})") == count, (number, module)
 
 
 def test_a_moved_owner_marker_is_caught() -> None:
-    moved = _source("client").replace("NEEDS-OWNER(AMB-29)", "NEEDS-OWNER(AMB-999)")
-    assert moved.count("NEEDS-OWNER(AMB-29)") != dict(OWNER_MARKER_SITES[29])["client"]
+    # The ruled AMB-29 comment in client, turned back into a marker: the site count and the listing check both see it.
+    marker = _source("client").replace("# AMB-29: ", "# NEEDS-OWNER(AMB-29): ")
+    assert marker.count("NEEDS-OWNER(AMB-29)") == 1
+    assert _owner_marker_problems(marker) == ["AMB-29 is not listed"]
+    moved = marker.replace("NEEDS-OWNER(AMB-29)", "NEEDS-OWNER(AMB-999)")
+    assert moved.count("NEEDS-OWNER(AMB-29)") != 1
 
 
 _OWNER_MARKER = re.compile(r"NEEDS-OWNER\(AMB-(\d+)\)")
 _OWNER_MARKER_LINE = re.compile(r"# NEEDS-OWNER\(AMB-\d+\): \S")
 
 
-def _owner_marker_problems(sources: str) -> list[str]:
-    """Every marker in a source is listed in OWNER_MARKERS, and each has the form `# NEEDS-OWNER(AMB-n): <text>`."""
+def _owner_marker_problems(sources: str, listed: tuple[int, ...] = OWNER_MARKERS) -> list[str]:
+    """Every marker in a source is listed in `listed` (OWNER_MARKERS by default), and each has the form
+    `# NEEDS-OWNER(AMB-n): <text>`."""
     found = _OWNER_MARKER.findall(sources)
-    problems = [f"AMB-{number} is not listed" for number in sorted({int(n) for n in found} - set(OWNER_MARKERS))]
+    problems = [f"AMB-{number} is not listed" for number in sorted({int(n) for n in found} - set(listed))]
     if len(_OWNER_MARKER_LINE.findall(sources)) != len(found):
         problems.append("a marker is not in the form '# NEEDS-OWNER(AMB-n): <text>'")
     return problems
@@ -1517,7 +1524,8 @@ def test_every_owner_marker_is_listed_and_well_formed() -> None:
 )
 def test_the_owner_marker_check_catches_each_problem(line: str, problem: str) -> None:
     assert problem in _owner_marker_problems(f"{line}\n")
-    assert _owner_marker_problems("# NEEDS-OWNER(AMB-29): the repair size after a cut-off\n") == []
+    assert _owner_marker_problems("# NEEDS-OWNER(AMB-29): the repair size after a cut-off\n", listed=(29,)) == []
+    assert _owner_marker_problems("# AMB-29: the repair size after a cut-off\n") == []
 
 
 def test_the_report_lists_every_open_ruling_that_has_a_site() -> None:

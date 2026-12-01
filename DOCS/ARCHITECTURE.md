@@ -1,8 +1,11 @@
-Last verified: 2026-12-01, 29775cd
+Last verified: 2026-12-02, e8b76ca
 # Architecture
 
 This document describes the code structure of VoiceIQ at commit
-`29775cd`, the merge commit of pull request #20, which merged the gold
+`e8b76ca`, on `sprint7/phase1-harness`, two commits after `626dca4`,
+the merge commit of pull request #21, which merged one docs commit
+(`1b62449`) into `main` at `29775cd`, the merge commit of pull request
+#20, which merged the gold
 set v1.0 (`6f6e3ad`) and its docs (`408c2ea`) into `main` at `f7bc409`,
 the merge commit of pull request #19, which merged `fd6f127` and its
 docs (`76f3c0a`) into `main` at `e2ef1ba`. `6f6e3ad` adds only data,
@@ -16,8 +19,14 @@ merge commit of pull request #17, which merged one docs commit
 request #16. Pull request #16 added H5a's frozen inputs and a synthetic
 dev set, with no code (`a67178a`), and the docs that record them
 (`ecd20ab`) to `main` at `d81e697` (after pull request #15, which merged
-docs only). Outside `app/evaluation/gold/v1.0/` and the gold README,
-`app/` at `29775cd` equals `a67178a`'s.
+docs only). `b261ed4` closes AMB-29 in the harness: `report.py`'s
+`OPEN_RULINGS` is now empty, `client.py`'s NEEDS-OWNER(AMB-29) marker
+becomes a plain comment, and two tests change. `e8b76ca` adds the gold
+freeze files `cap-sessions.json` and `EXPECTED-FREEZE.json` to
+`app/evaluation/frozen/` and changes its README. Neither is on `main`
+yet. Outside `app/evaluation/gold/v1.0/`, the gold README, the four
+files `b261ed4` changes and the three `e8b76ca` changes, `app/` at
+`e8b76ca` equals `a67178a`'s.
 Pull request #14 (`bec15ec`) merged H5a's code, the claim-fidelity
 metrics, a first part of H5b and the fact-check demo, all under
 `app/evaluation/`, beside milestones H1 to H4b of the D6 bake-off
@@ -148,7 +157,10 @@ Four parts sit outside the request path:
   `launch.LaunchedServer` and asks it only for token counts, counting
   each request in both forms (`ef8b556`). The `report` command reads
   each timed and contended attempt's machine evidence through
-  `machine.load_evidence`, so gate M is measured. When the H4a and H4b
+  `machine.load_evidence`, so gate M is measured. The report's
+  `open_rulings` list is empty: the project owner has ruled on every
+  reading the harness marked NEEDS-OWNER, the last, AMB-29, on
+  2026-12-01 (`b261ed4`), and no such marker remains. When the H4a and H4b
   code was committed (`ad6b79e`, `7f91130`), no model, server or
   `nvidia-smi` had run through it, and no bake-off has run. The frozen
   inputs that need no gold data are in `app/evaluation/frozen/`
@@ -156,13 +168,23 @@ Four parts sit outside the request path:
   set, the reasoning-probe prompt and the retry wording), `probe.json`,
   `warmup.json`, their hash file `INPUTS.sha256` and a README that is not
   hashed. `frozen` checks the hash file, over LF bytes, before it parses
-  any file. The package's code holds no prompt text, and the tests use
-  synthetic stand-ins, except one hygiene test that verifies the
-  committed files. `app/evaluation/devset/` holds the synthetic dev set
+  any file. Beside them, the freeze on gold, part of H5b (`e8b76ca`),
+  adds `cap-sessions.json`, the four cap sessions of gold v1.0, and
+  `EXPECTED-FREEZE.json`, the gold version, the gold manifest and every
+  freeze hash. `freeze gold` built both from gold v1.0 and the inputs,
+  and `freeze gold --check-only` rebuilds them and compares them byte
+  for byte; they hold ids, file names, format and version tags and
+  hashes only, with no conversation text and no label, and
+  `INPUTS.sha256` does not cover them. On the real gold set, `run` and
+  `freeze gold --check-only` take both only from this folder, and `run`
+  compares the freeze with the gold set and the frozen inputs before any
+  directory exists. The package's code holds no prompt text, and the
+  tests use synthetic stand-ins, except one hygiene test that verifies
+  the committed input files against `INPUTS.sha256`; no test reads the
+  two freeze files. `app/evaluation/devset/` holds the synthetic dev set
   the extraction prompt and the retry wording were developed on
   (`dev-01.json` to `dev-12.json` and a README); no module or test reads
-  it. The cap-session list and `EXPECTED-FREEZE.json`, which depend on
-  gold v1.0, come with the freeze on gold (H5b), which is next.
+  it.
   `gold` loads any gold-set version directory, such as those in
   `app/evaluation/gold/` (`v0.1` to `v0.4` and `v1.0`, each with
   `conversations.jsonl`, `items.csv`, `items.jsonl` and a
@@ -686,15 +708,19 @@ silent, and missing tables are created.
 ## 9. Sprint 7 fact-check agent — planned, not built
 
 **Everything in this section is planned, not built.** No code of the
-fact-check agent exists at `29775cd`. A search of `app/` at `efb1f03` found
+fact-check agent exists at `e8b76ca`. A search of `app/` at `efb1f03` found
 no `/v2` route, no `fact_check_report` key and no `factcheck_agent_*` table;
 since then only `app/evaluation/` has changed, and its `bakeoff/` and `demo/`
 hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s. `a67178a`,
 merged by pull request #16, adds only data files under `app/`, in
 `app/evaluation/frozen/` and `app/evaluation/devset/`; `6f6e3ad`, merged
 by pull request #20 (`29775cd`), adds only the gold set v1.0 in
-`app/evaluation/gold/v1.0/` and changes the gold README, and outside them
-`app/` at `29775cd` equals `a67178a`'s.
+`app/evaluation/gold/v1.0/` and changes the gold README; `b261ed4`
+changes only a constant and comments in two harness modules
+(`report.py` and `client.py`) and two of their tests; and `e8b76ca`
+adds only the two gold freeze files in `app/evaluation/frozen/` and
+changes its README. Outside them, `app/` at `e8b76ca` equals
+`a67178a`'s.
 The Phase 1 bake-off harness and the demo (section 2) are evaluation
 tooling, and the Sprint 7 diarization fixes (`9887e0b`, `670b4de`) change
 an existing service; none of them is part of the agent.

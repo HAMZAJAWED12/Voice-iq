@@ -1,0 +1,79 @@
+{
+  "format": "bakeoff-cap-sessions/1",
+  "goldVersion": "v1.0",
+  "orderRule": "ascending-source-id-greedy-wrap/1",
+  "sessions": [
+    {
+      "sessionId": "cap_1",
+      "sourceIds": [
+        "syn_001",
+        "syn_002",
+        "syn_003",
+        "syn_004",
+        "syn_005",
+        "syn_006",
+        "syn_007",
+        "syn_008",
+        "syn_009",
+        "syn_011",
+        "syn_012",
+        "syn_013",
+        "syn_014",
+        "syn_015"
+      ]
+    },
+    {
+      "sessionId": "cap_2",
+      "sourceIds": [
+        "syn_016",
+        "syn_017",
+        "syn_018",
+        "syn_019",
+        "syn_020",
+        "syn_021",
+        "syn_022",
+        "syn_023",
+        "syn_024",
+        "syn_025"
+      ]
+    },
+    {
+      "sessionId": "cap_3",
+      "sourceIds": [
+        "syn_026",
+        "syn_027",
+        "syn_028",
+        "syn_029",
+        "syn_030",
+        "syn_031",
+        "syn_032",
+        "syn_033",
+        "syn_034",
+        "syn_035",
+        "syn_036",
+        "syn_037",
+        "syn_038"
+      ]
+    },
+    {
+      "sessionId": "cap_4",
+      "sourceIds": [
+        "syn_039",
+        "syn_040",
+        "syn_041",
+        "syn_042",
+        "syn_043",
+        "syn_044",
+        "syn_045",
+        "syn_046",
+        "syn_047",
+        "syn_048",
+        "syn_049",
+        "syn_050",
+        "syn_051",
+        "syn_052",
+        "syn_053"
+      ]
+    }
+  ]
+}

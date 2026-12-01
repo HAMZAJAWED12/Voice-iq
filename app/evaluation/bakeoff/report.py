@@ -102,11 +102,11 @@ CAVEATS: tuple[str, ...] = (
     "Nothing here bears on the safety of regulated domains.",
     "In a few approved rows, a market professional states a false value (the guide's realism note).",
 )
-# The NEEDS-OWNER readings the harness implements and the owner has still to rule (H1 to H4 specs, section 7). AMB-29
-# stays open until the real freeze. AMB-4 was ruled on 2026-11-18, and AMB-1 to AMB-3, AMB-26 to AMB-28, AMB-30,
-# AMB-66, AMB-69, AMB-106, AMB-108, AMB-116, AMB-129, AMB-130, AMB-134 to AMB-137, AMB-139 and AMB-140 were ruled as
-# implemented on 2026-11-21, so they are no longer listed.
-OPEN_RULINGS = (29,)
+# The NEEDS-OWNER readings the harness implements and the owner has still to rule (H1 to H4 specs, section 7). None
+# is open now. AMB-4 was ruled on 2026-11-18, AMB-1 to AMB-3, AMB-26 to AMB-28, AMB-30, AMB-66, AMB-69, AMB-106,
+# AMB-108, AMB-116, AMB-129, AMB-130, AMB-134 to AMB-137, AMB-139 and AMB-140 were ruled as implemented on 2026-11-21,
+# and AMB-29 was ruled on 2026-12-01 (the run's context is set from the real v1.0 requests), so none is listed.
+OPEN_RULINGS: tuple[int, ...] = ()
 BOOTSTRAP_METHOD = "paired percentile bootstrap over conversations, nearest-rank lower bound (H1 AMB-3)"
 # The ruled definitions of S2 §5.2 claim fidelity and per-proposition recall, with their leniencies (AMB-4).
 FIDELITY_METHOD = (
