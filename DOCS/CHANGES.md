@@ -1,4 +1,4 @@
-Last verified: 2026-12-01, 6f6e3ad
+Last verified: 2026-12-01, 29775cd
 # Changelog
 
 What changed in VoiceIQ, backfilled from git history. Newest first, grouped
@@ -22,10 +22,10 @@ Taken from git at write time.
 
 | Measure | Value | Command |
 |---|---|---|
-| Commits reachable from HEAD (`6f6e3ad`) | 279 | `git rev-list --count HEAD` |
-| Non-merge commits | 258 | `git rev-list --count --no-merges HEAD` |
-| Merge commits | 21 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`, `f7bc409`) | `git rev-list --count --merges HEAD` |
-| Commits on `origin/main` (`f7bc409`) | 278 | `git rev-list --count origin/main` |
+| Commits reachable from HEAD (`29775cd`) | 281 | `git rev-list --count HEAD` |
+| Non-merge commits | 259 | `git rev-list --count --no-merges HEAD` |
+| Merge commits | 22 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`, `f7bc409`, `29775cd`) | `git rev-list --count --merges HEAD` |
+| Commits on `origin/main` (`29775cd`) | 281 | `git rev-list --count origin/main` |
 | Commits merged from `sprint7/doc-sync` by pull request #1 | 72 | `git rev-list --count 8fd3972..aa453f0` |
 | Commits merged from `sprint7/phase0-decisions` by pull request #2 | 2 | `git rev-list --count 49063bb..415dd88` |
 | Commits merged from `sprint7/diarization-fix` by pull request #3 | 2 | `git rev-list --count 6e92898..378d748` |
@@ -45,9 +45,10 @@ Taken from git at write time.
 | Commits merged from `sprint7/h5a-merged` by pull request #17 | 1 | `git rev-list --count 0138099..a292b07` |
 | Commits merged from `sprint7/security-wrapper` by pull request #18 | 1 | `git rev-list --count 9aabbff..85a0b12` |
 | Commits merged from `sprint7/image-no-evaluation` by pull request #19 | 2 | `git rev-list --count e2ef1ba..76f3c0a` |
+| Commits merged from `sprint7/phase1-harness` by pull request #20 | 2 | `git rev-list --count f7bc409..408c2ea` |
 | First commit | `f21300a`, 2026-02-10 | `git log --reverse --format="%h %ad" --date=short` |
 
-Each of the 279 commits reachable from HEAD is listed in exactly one row
+Each of the 281 commits reachable from HEAD is listed in exactly one row
 below; a few hashes also appear elsewhere as cross-references. Small
 commits of the same kind (wave-completion notes, a batch of stage
 extractions) share a row. Sections are ordered by their most recent
@@ -55,7 +56,7 @@ commit. Dates are author dates.
 
 | Section | Dates | Commits |
 |---|---|---|
-| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-12-01 | 38 |
+| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-12-01 | 40 |
 | [Docker image without the evaluation tooling on `sprint7/image-no-evaluation`](#docker-image-without-the-evaluation-tooling-on-sprint7image-no-evaluation) | 2026-11-28 | 3 |
 | [Fact-check demo on `sprint7/demo`](#fact-check-demo-on-sprint7demo) | 2026-11-27 to 2026-11-28 | 5 |
 | [Diarization login removal on `sprint7/diarization-no-login`](#diarization-login-removal-on-sprint7diarization-no-login) | 2026-10-24 to 2026-11-09 | 3 |
@@ -80,7 +81,7 @@ commit. Dates are author dates.
 
 ## D6 bake-off harness on `sprint7/phase1-harness`
 
-38 commits, 2026-11-04 to 2026-12-01, in nine groups: 10 from a branch
+40 commits, 2026-11-04 to 2026-12-01, in nine groups: 10 from a branch
 cut from `main` at `c021e03` (three harness milestones, a merge of
 `main` into the branch, three docs commits and three commits that
 correct stale notes); the merge commit of pull request #8 (`6534094`),
@@ -100,9 +101,10 @@ commit of pull request #17 (`9aabbff`), which merged it into `main` on
 2026-11-28; 2 more, the docs commit `85a0b12` on
 `sprint7/security-wrapper`, cut from `main` at `9aabbff`, and the merge
 commit of pull request #18 (`e2ef1ba`), which merged it into `main` on
-2026-11-28; and 1 more, on the branch after it was fast-forwarded
-from `ecd20ab` to `f7bc409` on 2026-12-01: the gold set frozen as v1.0
-(`6f6e3ad`), not yet merged.
+2026-11-28; and 3 more, the 2 commits on the branch after it was
+fast-forwarded from `ecd20ab` to `f7bc409` on 2026-12-01 and the merge
+commit of pull request #20 (`29775cd`), which merged them into `main`
+on 2026-12-01.
 Pull request #9 merged the first of the 4, a docs commit, into `main`
 on 2026-11-09. Pull request #10 merged the other 3 on 2026-11-10:
 harness milestone H4a, a docs commit and a commit that makes the
@@ -120,7 +122,9 @@ synthetic dev set) and the docs that record it and pull request #15.
 The docs commit `a292b07` records pull request #16 on `main` and H5a
 complete. The docs commit `85a0b12` re-verifies
 [SECURITY.md](SECURITY.md) at `9aabbff`, with a new control 18 for the
-bake-off harness output, and records pull request #17.
+bake-off harness output, and records pull request #17. The 2 after
+`f7bc409` are the gold set frozen as v1.0 (`6f6e3ad`) and the docs that
+record it and pull request #19 (`408c2ea`).
 The harness is Phase 1 evaluation tooling in
 `app/evaluation/bakeoff/`, with its frozen inputs in
 `app/evaluation/frozen/`, a synthetic dev set in
@@ -168,6 +172,8 @@ outside CI's pytest and mypy paths and linted by CI's ruff
 | 2026-11-28 | [SECURITY.md](SECURITY.md) is re-verified in full against code, tests and git at `9aabbff`, and the docs record pull request #17 on `main` at `9aabbff`. One statement was wrong: control 9 said the callback is https only, but the client also sends plain http to a local host, as the control's own text says; its table row and heading now say so. A new control 18 describes the bake-off harness wrapper, which keeps the output of every step that reads the gold set or a run directory in a log on the host and lets only checked `key: value` fields reach the console, and the opening sentence names it as one control in the evaluation tooling. The status doc's branch row names `main` at `9aabbff` and pull request #17, and `sprint7/security-wrapper`, cut from `main` at `9aabbff` with `--no-track`, for the docs commit; its Verified line and Acceptance evidence name `9aabbff`. This file gains rows for `a292b07` and `9aabbff` and a counts row for pull request #17, with the counts at `9aabbff`. WORKFLOW.md, ARCHITECTURE.md, SYSTEM.md and CONTEXT.md bring the branch, push and merge statements up to date. Docs only. | `85a0b12` |
 | 2026-11-28 | Pull request #18 merges `sprint7/security-wrapper` into `main` (merge commit; the tree equals `85a0b12`), bringing the one commit `85a0b12`. | `e2ef1ba` |
 | 2026-12-01 | The gold set frozen as v1.0 before any bake-off run, on the branch after its fast-forward to `f7bc409`. `app/evaluation/gold/v1.0/` holds 63 synthetic conversations and 200 items (`gs_0001` to `gs_0200`) in `conversations.jsonl`, `items.csv` and `items.jsonl`, and `MANIFEST.sha256`, the SHA-256 of each of the three over its LF bytes; v0.1 to v0.4 are unchanged. No item changed from v0.4, and every item stays as re-checked under guide v0.7. The project owner's blind re-label of a stratified sample of 40 items (guide section 13), drawn on 2026-10-25 and re-labelled on 2026-12-01, gave kappa 1.0 on `checkability` (bootstrap 95% interval 1.0 to 1.0; the bar is 0.6), and no label was corrected. The gold README gains the v1.0 row and the re-label figures (also `domain`, `time_sensitive` and the two rare fields), and its hash-check example, its numbers table and its closing lines move to v1.0. Data and the gold README only; no code or test changes. Before the commit, with `app/evaluation/gold/v1.0/` present at `f7bc409`, the harness tests gave 6184 passed and 3 skipped (`.venv`) and the main suite 1797 passed. | `6f6e3ad` |
+| 2026-12-01 | The docs record the gold set v1.0 (`6f6e3ad`) and pull request #19 on `main` at `f7bc409`. The status doc's branch row names `main` at `f7bc409` and pull request #19, and `sprint7/phase1-harness`, fast-forwarded locally from `ecd20ab` to `f7bc409`, for `6f6e3ad` and its docs, then neither pushed nor merged; its Verified line and Acceptance evidence name `6f6e3ad`. Completed gains a group for `6f6e3ad` with the re-label figures and its test evidence (6184 passed and 3 skipped on the local `.venv`, no WSL run, and 1797 passed in the main suite), and the phase row, In progress, Remaining and Next milestone say gold v1.0 is frozen, then not yet merged, and H5b is next. The percentage stays 4.17 % until the project owner confirms that gold v1.0 meets the first item of the Phase 1 list in Acceptance evidence. This file gains rows for `76f3c0a`, `f7bc409` and `6f6e3ad` and a counts row for pull request #19, with the counts at `6f6e3ad`. CLAUDE.md's sprint status, and WORKFLOW.md, ARCHITECTURE.md, CONTEXT.md and EXPLANATION.md, say gold v1.0 is frozen and bring the branch, push and test statements up to date. Docs only. | `408c2ea` |
+| 2026-12-01 | Pull request #20 merges `sprint7/phase1-harness` into `main` (merge commit; the tree equals `408c2ea`), bringing the 2 commits `6f6e3ad` and `408c2ea`. With it, the gold set v1.0 is on `main`. | `29775cd` |
 
 ## Docker image without the evaluation tooling on `sprint7/image-no-evaluation`
 

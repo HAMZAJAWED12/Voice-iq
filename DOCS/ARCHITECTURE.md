@@ -1,11 +1,13 @@
-Last verified: 2026-12-01, 6f6e3ad
+Last verified: 2026-12-01, 29775cd
 # Architecture
 
-This document describes the code structure of VoiceIQ at commit `6f6e3ad`
-on `sprint7/phase1-harness`, after `f7bc409`, the merge commit of pull
-request #19, which merged `fd6f127` and its docs (`76f3c0a`) into `main`
-at `e2ef1ba`. `6f6e3ad` adds only data, the gold set v1.0 under
-`app/evaluation/gold/v1.0/`, and the gold README's v1.0 changes;
+This document describes the code structure of VoiceIQ at commit
+`29775cd`, the merge commit of pull request #20, which merged the gold
+set v1.0 (`6f6e3ad`) and its docs (`408c2ea`) into `main` at `f7bc409`,
+the merge commit of pull request #19, which merged `fd6f127` and its
+docs (`76f3c0a`) into `main` at `e2ef1ba`. `6f6e3ad` adds only data,
+the gold set v1.0 under `app/evaluation/gold/v1.0/`, and the gold
+README's v1.0 changes;
 `fd6f127` changes only `.dockerignore`, which leaves `app/evaluation/`
 out of the Docker image. `e2ef1ba` is the merge commit of pull request #18,
 which merged one docs commit (`85a0b12`) into `main` at `9aabbff`, the
@@ -15,7 +17,7 @@ request #16. Pull request #16 added H5a's frozen inputs and a synthetic
 dev set, with no code (`a67178a`), and the docs that record them
 (`ecd20ab`) to `main` at `d81e697` (after pull request #15, which merged
 docs only). Outside `app/evaluation/gold/v1.0/` and the gold README,
-`app/` at `6f6e3ad` equals `a67178a`'s.
+`app/` at `29775cd` equals `a67178a`'s.
 Pull request #14 (`bec15ec`) merged H5a's code, the claim-fidelity
 metrics, a first part of H5b and the fact-check demo, all under
 `app/evaluation/`, beside milestones H1 to H4b of the D6 bake-off
@@ -165,7 +167,8 @@ Four parts sit outside the request path:
   `app/evaluation/gold/` (`v0.1` to `v0.4` and `v1.0`, each with
   `conversations.jsonl`, `items.csv`, `items.jsonl` and a
   `MANIFEST.sha256`), and `inputs` builds a run's requests only from
-  v1.0, the frozen set (`6f6e3ad`, not yet merged into `main`).
+  v1.0, the frozen set (`6f6e3ad`, merged into `main` by pull request
+  #20, `29775cd`).
 - `app/evaluation/demo/` is the fact-check demo (`1f6d793`), also
   evaluation tooling outside CI's pytest and mypy paths. It shows
   claims, then verdicts that cite synthetic fixture sources, on three
@@ -683,14 +686,15 @@ silent, and missing tables are created.
 ## 9. Sprint 7 fact-check agent — planned, not built
 
 **Everything in this section is planned, not built.** No code of the
-fact-check agent exists at `6f6e3ad`. A search of `app/` at `efb1f03` found
+fact-check agent exists at `29775cd`. A search of `app/` at `efb1f03` found
 no `/v2` route, no `fact_check_report` key and no `factcheck_agent_*` table;
 since then only `app/evaluation/` has changed, and its `bakeoff/` and `demo/`
 hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s. `a67178a`,
 merged by pull request #16, adds only data files under `app/`, in
-`app/evaluation/frozen/` and `app/evaluation/devset/`; `6f6e3ad` adds
-only the gold set v1.0 in `app/evaluation/gold/v1.0/` and changes the
-gold README, and outside them `app/` at `6f6e3ad` equals `a67178a`'s.
+`app/evaluation/frozen/` and `app/evaluation/devset/`; `6f6e3ad`, merged
+by pull request #20 (`29775cd`), adds only the gold set v1.0 in
+`app/evaluation/gold/v1.0/` and changes the gold README, and outside them
+`app/` at `29775cd` equals `a67178a`'s.
 The Phase 1 bake-off harness and the demo (section 2) are evaluation
 tooling, and the Sprint 7 diarization fixes (`9887e0b`, `670b4de`) change
 an existing service; none of them is part of the agent.
