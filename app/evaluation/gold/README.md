@@ -26,6 +26,7 @@ edited afterwards; a correction makes a new version.
 | `v0.2` | Batches 01 and 02: 35 conversations, 116 items (`gs_0001`-`gs_0116`) | batch 02 labelled under v0.4; both re-checked under v0.5 |
 | `v0.3` | Batches 01 to 03: 53 conversations, 166 items (`gs_0001`-`gs_0166`) | batch 03 labelled under v0.5; all re-checked under v0.6 |
 | `v0.4` | Batches 01 to 04: 63 conversations, 200 items (`gs_0001`-`gs_0200`) | batch 04 labelled under v0.6; all re-checked under v0.7 |
+| `v1.0` | The frozen set, `v0.4` unchanged: 63 conversations, 200 items (`gs_0001`-`gs_0200`) | all re-checked under v0.7, as `v0.4`; frozen after the blind re-label of 2026-12-01 |
 
 From `v0.1` to `v0.2`, three deliberately false values in batch 01 moved closer to their range, following ruling G22
 (a false value lies outside the range but within half its width): silver USD 12 to 20 (`gs_0020`), USD/JPY 110 to
@@ -50,6 +51,19 @@ each call date, and every row the record contradicted was corrected:
 Ruling G38 (a rule that differs by jurisdiction needs the jurisdiction in the conversation) added "UK" to `gs_0152`.
 Every conversation's `guide_version` moved to v0.7.
 
+From `v0.4` to `v1.0` no item changed: `v1.0` is `v0.4` frozen, after the blind consistency check of guide section 13.
+The project owner re-labelled a stratified sample of 40 items on 2026-12-01, 37 days after the sample was drawn, from
+a sheet that showed only the conversation and the utterance, with every label blank. Against the `v0.4` labels,
+`checkability` agreed on all 40 (Cohen's kappa 1.0, bootstrap 95% interval 1.0 to 1.0; the bar is 0.6), and so did
+`CHECKABLE` versus not (kappa 1.0, interval 1.0 to 1.0). `domain` agreed on 31 (raw agreement 0.775, kappa 0.70,
+interval 0.54 to 0.86); the largest group of differences, 4 of 9, was `MARKET_FINANCE` in `v0.4` against
+`PERSONAL_FINANCE` in the re-label. `time_sensitive` agreed on 35 (raw agreement 0.875, kappa 0.75, interval 0.54 to
+0.95). For the two rare fields, raw agreement and the positive agreements: `private_individual` agreed on 39 (0.975)
+and was `yes` in both labellings for 5 items, in the re-label only for 1 and in `v0.4` only for none; `is_compound`
+agreed on 39 (0.975) and was `yes` in both for 4, in the re-label only for 1 and in `v0.4` only for none. No label was
+corrected. The agreement with the AI drafts, and the share of rows the owner fixed from those drafts, were not
+computed. The sample was stratified, so these figures describe it, not the whole set.
+
 ## Files
 
 | File | What it is |
@@ -60,10 +74,10 @@ Every conversation's `guide_version` moved to v0.7.
 | `MANIFEST.sha256` | SHA-256 of the three files above. |
 
 The hashes are of the files as stored in git, with LF line endings. Check them from a clone with
-`git show HEAD:app/evaluation/gold/v0.4/items.csv | sha256sum`, or run `sha256sum -c MANIFEST.sha256` in a checkout
+`git show HEAD:app/evaluation/gold/v1.0/items.csv | sha256sum`, or run `sha256sum -c MANIFEST.sha256` in a checkout
 that keeps LF endings. A Windows checkout with `core.autocrlf=true` writes CRLF and will not match.
 
-## v0.4 in numbers
+## v1.0 in numbers
 
 | Slice | Items |
 |---|---|
@@ -72,9 +86,9 @@ that keeps LF endings. A Windows checkout with `core.autocrlf=true` writes CRLF 
 | Out of scope | 45. `CHECKABLE` 40: `OWN_COMPANY` 8, `NEWS` 6 (one about a private individual), `PERSONAL_FINANCE` 6, `HEALTH` 6, `LEGAL` 6, `OTHER` 4, and four claims about a private individual (three `MARKET_FINANCE`, one `GENERAL`). Not checkable 5: two own-company requests, an own-company prediction, a personal-finance opinion and a vague remark about third-party accommodation |
 | `confidence_in_label` `low` | 27 |
 
-The set has reached 200 items and every minimum in guide section 12. The guide's checks on `v0.4` find no phrase on
-three or more in-scope `CHECKABLE` rows that are all deliberately false or all not (ruling G31, also with numbers
-normalised). Within each domain, no temperature band, past-dated reading, tag question or compound pattern is all one
-way (G32). The reference levels of the weather rows re-checked under G36 come from public airport observations and a
-reanalysis, and are kept with the private review sheets. Next: a stratified blind re-label of 40 items, at least seven days after this approval, then the freeze
-as `v1.0`.
+The set has 200 items and meets every minimum in guide section 12. `v1.0` repeats `v0.4` row for row, so the
+guide's checks on `v0.4` hold for it: no phrase on three or more in-scope `CHECKABLE` rows that are all
+deliberately false or all not (ruling G31, also with numbers normalised), and within each domain no temperature band,
+past-dated reading, tag question or compound pattern that is all one way (G32). The reference levels of the weather
+rows re-checked under G36 come from public airport observations and a reanalysis, and are kept with the private
+review sheets. `v1.0` is the frozen set: it is never edited, and a correction makes `v1.1`.
