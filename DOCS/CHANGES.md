@@ -1,4 +1,4 @@
-Last verified: 2026-11-28, fd6f127
+Last verified: 2026-12-01, 6f6e3ad
 # Changelog
 
 What changed in VoiceIQ, backfilled from git history. Newest first, grouped
@@ -22,10 +22,10 @@ Taken from git at write time.
 
 | Measure | Value | Command |
 |---|---|---|
-| Commits reachable from HEAD (`fd6f127`) | 276 | `git rev-list --count HEAD` |
-| Non-merge commits | 256 | `git rev-list --count --no-merges HEAD` |
-| Merge commits | 20 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`) | `git rev-list --count --merges HEAD` |
-| Commits on `origin/main` (`e2ef1ba`) | 275 | `git rev-list --count origin/main` |
+| Commits reachable from HEAD (`6f6e3ad`) | 279 | `git rev-list --count HEAD` |
+| Non-merge commits | 258 | `git rev-list --count --no-merges HEAD` |
+| Merge commits | 21 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`, `f7bc409`) | `git rev-list --count --merges HEAD` |
+| Commits on `origin/main` (`f7bc409`) | 278 | `git rev-list --count origin/main` |
 | Commits merged from `sprint7/doc-sync` by pull request #1 | 72 | `git rev-list --count 8fd3972..aa453f0` |
 | Commits merged from `sprint7/phase0-decisions` by pull request #2 | 2 | `git rev-list --count 49063bb..415dd88` |
 | Commits merged from `sprint7/diarization-fix` by pull request #3 | 2 | `git rev-list --count 6e92898..378d748` |
@@ -44,9 +44,10 @@ Taken from git at write time.
 | Commits merged from `sprint7/phase1-harness` by pull request #16 | 2 | `git rev-list --count d81e697..ecd20ab` |
 | Commits merged from `sprint7/h5a-merged` by pull request #17 | 1 | `git rev-list --count 0138099..a292b07` |
 | Commits merged from `sprint7/security-wrapper` by pull request #18 | 1 | `git rev-list --count 9aabbff..85a0b12` |
+| Commits merged from `sprint7/image-no-evaluation` by pull request #19 | 2 | `git rev-list --count e2ef1ba..76f3c0a` |
 | First commit | `f21300a`, 2026-02-10 | `git log --reverse --format="%h %ad" --date=short` |
 
-Each of the 276 commits reachable from HEAD is listed in exactly one row
+Each of the 279 commits reachable from HEAD is listed in exactly one row
 below; a few hashes also appear elsewhere as cross-references. Small
 commits of the same kind (wave-completion notes, a batch of stage
 extractions) share a row. Sections are ordered by their most recent
@@ -54,8 +55,8 @@ commit. Dates are author dates.
 
 | Section | Dates | Commits |
 |---|---|---|
-| [Docker image without the evaluation tooling on `sprint7/image-no-evaluation`](#docker-image-without-the-evaluation-tooling-on-sprint7image-no-evaluation) | 2026-11-28 | 1 |
-| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-11-28 | 37 |
+| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-12-01 | 38 |
+| [Docker image without the evaluation tooling on `sprint7/image-no-evaluation`](#docker-image-without-the-evaluation-tooling-on-sprint7image-no-evaluation) | 2026-11-28 | 3 |
 | [Fact-check demo on `sprint7/demo`](#fact-check-demo-on-sprint7demo) | 2026-11-27 to 2026-11-28 | 5 |
 | [Diarization login removal on `sprint7/diarization-no-login`](#diarization-login-removal-on-sprint7diarization-no-login) | 2026-10-24 to 2026-11-09 | 3 |
 | [Bake-off model-weight record on `sprint7/phase1-bakeoff-weights`](#bake-off-model-weight-record-on-sprint7phase1-bakeoff-weights) | 2026-10-30 to 2026-11-09 | 2 |
@@ -77,22 +78,9 @@ commit. Dates are author dates.
 | [Sprint 5: fact-check engine](#sprint-5-fact-check-engine) | 2026-05-03 | 2 |
 | [Initial code and Sprints 1 to 4](#initial-code-and-sprints-1-to-4) | 2026-02-10 to 2026-04-25 | 9 |
 
-## Docker image without the evaluation tooling on `sprint7/image-no-evaluation`
-
-1 commit, 2026-11-28, on `sprint7/image-no-evaluation`, cut from `main`
-at `e2ef1ba` (the merge commit of pull request #18) with `--no-track` on
-2026-11-28. The Docker image copies all of `app/` (`Dockerfile:76`), so
-before this commit it also held the evaluation tooling and its data
-under `app/evaluation/` (all but its tests), which the service never
-imports.
-
-| Date | Change | Commit |
-|---|---|---|
-| 2026-11-28 | `.dockerignore` leaves `app/evaluation/` out of the Docker image, which no longer carries the D6 bake-off harness, the fact-check demo, the harness's frozen inputs and synthetic dev set, or the gold-set versions; their tests were already left out by `**/tests/`. The service never imports them: the only importer is `run_eval_dev.py` at the repository root, which the image never holds (`.dockerignore` leaves out `run_*.py`), and `docker-compose.yml` mounts only the data volume. The three new lines (a blank line, a comment and `app/evaluation/`, lines 76-78) go at the end of the file, so the earlier lines, among them those that SECURITY.md cites, keep their numbers. No Docker build checked the result: CI builds no image, and none ran locally. | `fd6f127` |
-
 ## D6 bake-off harness on `sprint7/phase1-harness`
 
-37 commits, 2026-11-04 to 2026-11-28, in eight groups: 10 from a branch
+38 commits, 2026-11-04 to 2026-12-01, in nine groups: 10 from a branch
 cut from `main` at `c021e03` (three harness milestones, a merge of
 `main` into the branch, three docs commits and three commits that
 correct stale notes); the merge commit of pull request #8 (`6534094`),
@@ -109,10 +97,12 @@ the merge commit of pull request #16 (`0138099`), which merged them
 into `main` on 2026-11-28; 2 more, the docs commit `a292b07` on
 `sprint7/h5a-merged`, cut from `main` at `0138099`, and the merge
 commit of pull request #17 (`9aabbff`), which merged it into `main` on
-2026-11-28; and 2 more, the docs commit `85a0b12` on
+2026-11-28; 2 more, the docs commit `85a0b12` on
 `sprint7/security-wrapper`, cut from `main` at `9aabbff`, and the merge
 commit of pull request #18 (`e2ef1ba`), which merged it into `main` on
-2026-11-28.
+2026-11-28; and 1 more, on the branch after it was fast-forwarded
+from `ecd20ab` to `f7bc409` on 2026-12-01: the gold set frozen as v1.0
+(`6f6e3ad`), not yet merged.
 Pull request #9 merged the first of the 4, a docs commit, into `main`
 on 2026-11-09. Pull request #10 merged the other 3 on 2026-11-10:
 harness milestone H4a, a docs commit and a commit that makes the
@@ -177,6 +167,23 @@ outside CI's pytest and mypy paths and linted by CI's ruff
 | 2026-11-28 | Pull request #17 merges `sprint7/h5a-merged` into `main` (merge commit; the tree equals `a292b07`), bringing the one commit `a292b07`. | `9aabbff` |
 | 2026-11-28 | [SECURITY.md](SECURITY.md) is re-verified in full against code, tests and git at `9aabbff`, and the docs record pull request #17 on `main` at `9aabbff`. One statement was wrong: control 9 said the callback is https only, but the client also sends plain http to a local host, as the control's own text says; its table row and heading now say so. A new control 18 describes the bake-off harness wrapper, which keeps the output of every step that reads the gold set or a run directory in a log on the host and lets only checked `key: value` fields reach the console, and the opening sentence names it as one control in the evaluation tooling. The status doc's branch row names `main` at `9aabbff` and pull request #17, and `sprint7/security-wrapper`, cut from `main` at `9aabbff` with `--no-track`, for the docs commit; its Verified line and Acceptance evidence name `9aabbff`. This file gains rows for `a292b07` and `9aabbff` and a counts row for pull request #17, with the counts at `9aabbff`. WORKFLOW.md, ARCHITECTURE.md, SYSTEM.md and CONTEXT.md bring the branch, push and merge statements up to date. Docs only. | `85a0b12` |
 | 2026-11-28 | Pull request #18 merges `sprint7/security-wrapper` into `main` (merge commit; the tree equals `85a0b12`), bringing the one commit `85a0b12`. | `e2ef1ba` |
+| 2026-12-01 | The gold set frozen as v1.0 before any bake-off run, on the branch after its fast-forward to `f7bc409`. `app/evaluation/gold/v1.0/` holds 63 synthetic conversations and 200 items (`gs_0001` to `gs_0200`) in `conversations.jsonl`, `items.csv` and `items.jsonl`, and `MANIFEST.sha256`, the SHA-256 of each of the three over its LF bytes; v0.1 to v0.4 are unchanged. No item changed from v0.4, and every item stays as re-checked under guide v0.7. The project owner's blind re-label of a stratified sample of 40 items (guide section 13), drawn on 2026-10-25 and re-labelled on 2026-12-01, gave kappa 1.0 on `checkability` (bootstrap 95% interval 1.0 to 1.0; the bar is 0.6), and no label was corrected. The gold README gains the v1.0 row and the re-label figures (also `domain`, `time_sensitive` and the two rare fields), and its hash-check example, its numbers table and its closing lines move to v1.0. Data and the gold README only; no code or test changes. Before the commit, with `app/evaluation/gold/v1.0/` present at `f7bc409`, the harness tests gave 6184 passed and 3 skipped (`.venv`) and the main suite 1797 passed. | `6f6e3ad` |
+
+## Docker image without the evaluation tooling on `sprint7/image-no-evaluation`
+
+3 commits, 2026-11-28: 2 on `sprint7/image-no-evaluation`, cut from
+`main` at `e2ef1ba` (the merge commit of pull request #18) with
+`--no-track` on 2026-11-28, and the merge commit of pull request #19
+(`f7bc409`), which merged them into `main` on 2026-11-28. The Docker
+image copies all of `app/` (`Dockerfile:76`), so before `fd6f127` it
+also held the evaluation tooling and its data under `app/evaluation/`
+(all but its tests), which the service never imports.
+
+| Date | Change | Commit |
+|---|---|---|
+| 2026-11-28 | `.dockerignore` leaves `app/evaluation/` out of the Docker image, which no longer carries the D6 bake-off harness, the fact-check demo, the harness's frozen inputs and synthetic dev set, or the gold-set versions; their tests were already left out by `**/tests/`. The service never imports them: the only importer is `run_eval_dev.py` at the repository root, which the image never holds (`.dockerignore` leaves out `run_*.py`), and `docker-compose.yml` mounts only the data volume. The three new lines (a blank line, a comment and `app/evaluation/`, lines 76-78) go at the end of the file, so the earlier lines, among them those that SECURITY.md cites, keep their numbers. No Docker build checked the result: CI builds no image, and none ran locally. | `fd6f127` |
+| 2026-11-28 | The docs record the image change (`fd6f127`) and pull request #18 on `main` at `e2ef1ba`, re-verified at `fd6f127`. The status doc's branch row names `main` at `e2ef1ba` and pull request #18, and `sprint7/image-no-evaluation` for `fd6f127` and its docs, then not yet merged; its Verified line and Acceptance evidence name `fd6f127`. This file gains this section, rows for `85a0b12`, `e2ef1ba` and `fd6f127` and a counts row for pull request #18, with the counts at `fd6f127`. SECURITY.md and SYSTEM.md say the image leaves out `app/evaluation/`, and WORKFLOW.md, ARCHITECTURE.md and CONTEXT.md bring the branch, push and merge statements up to date. Docs only. | `76f3c0a` |
+| 2026-11-28 | Pull request #19 merges `sprint7/image-no-evaluation` into `main` (merge commit; the tree equals `76f3c0a`), bringing the 2 commits `fd6f127` and `76f3c0a`. With it, the Docker image change is on `main`. | `f7bc409` |
 
 ## Fact-check demo on `sprint7/demo`
 

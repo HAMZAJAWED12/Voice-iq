@@ -20,11 +20,12 @@ The Insight Service (`app/insights/`) is the current focus of active development
 ## Sprint status
 
 **Currently open:** Sprint 7 Fact-Check Agent. Phase 0 is complete (signed
-2026-10-19) and Phase 1 is in progress: the gold set is at v0.4, not yet frozen
-as v1.0, and the bake-off harness has milestones H1 to H4b on `main`, and
+2026-10-19) and Phase 1 is in progress: the gold set is frozen as v1.0
+(`6f6e3ad`, on `sprint7/phase1-harness`, not yet merged), and the bake-off
+harness has milestones H1 to H4b on `main`, and
 H5a too, now complete: its code since pull request #14, and its frozen
 inputs, their hash file and a synthetic dev set since pull request #16.
-H5b, the freeze on gold, waits for gold v1.0. The
+H5b, the freeze on gold, is next. The
 fact-check demo, the plan's fallback for 2026-11-30, is also on `main` and
 was accepted by the project owner on 2026-11-28; no bake-off has run.
 A few values are still open (PHASE-0 §8). Live status, progress
