@@ -1,4 +1,4 @@
-Last verified: 2026-12-01, 29775cd
+Last verified: 2026-12-02, e8b76ca
 # Project Context
 
 Background for people joining, reviewing or sponsoring VoiceIQ: what the
@@ -112,7 +112,8 @@ are commit dates; some ranges overlap.
 | 2026-10-20 to 11-14 | Sprint 7 after the Phase 0 sign-off: its merge into `main` (pull request #2); the diarization fix and the removal of its Hugging Face login (#3, #7); and Phase 1 so far: the gold set v0.1 to v0.4 with its labelling guide (#4), D5's run deadline and the signed D6 criteria note S1 and S2 (#5), the record of the bake-off model-weight downloads (#6), the scoring, model-server client and runner of the bake-off harness (#8) and the docs that record them (#9), the harness's gates, decision and report (#10) and the docs that record them (#11), and the harness's machine sampler and schedule entry point, with the docs that record them (#12). | `415dd88` to `efb1f03` |
 | 2026-11-14 to 11-27 | The docs that record pull request #12 (#13); the plan to the first bake-off run; the harness's frozen-input loader, run command line and wrapper (H5a's code), its claim-fidelity metrics and a fix to its context check; the signed D6 criteria note S3; and a demo on synthetic transcripts, on a model that is not pinned. Pull request #14 (`bec15ec`) merged everything after pull request #13, including the docs that record the demo (`913c714`), into `main`. | `144fd66` to `bec15ec` |
 | 2026-11-28 | The docs that record pull request #14 and the demo's acceptance, merged into `main` by pull request #15 (`d81e697`); and the frozen inputs of harness milestone H5a that need no gold data, with the hash file that pins them, and the synthetic dev set the prompts were developed on, merged into `main` with the docs that record them (`ecd20ab`) by pull request #16 (`0138099`); and the docs that record pull request #16 and H5a complete (`a292b07`), merged into `main` by pull request #17 (`9aabbff`); and the re-verified security doc and the docs that record pull request #17 (`85a0b12`), merged into `main` by pull request #18 (`e2ef1ba`); and a change that leaves the evaluation tooling and its data out of the Docker image (`fd6f127`), merged into `main` with the docs that record it (`76f3c0a`) by pull request #19 (`f7bc409`). | `4d2650d` to `f7bc409` |
-| 2026-12-01 | The gold set frozen as v1.0 (200 synthetic items), after the project owner's blind re-label of 40 of them, merged into `main` with the docs that record it and pull request #19 (`408c2ea`) by pull request #20 (`29775cd`); the project owner confirmed that it meets the first Phase 1 item in the status doc's Acceptance evidence (the gold set frozen and versioned, with its intra-rater agreement reported). | `6f6e3ad` to `29775cd` |
+| 2026-12-01 | The gold set frozen as v1.0 (200 synthetic items), after the project owner's blind re-label of 40 of them, merged into `main` with the docs that record it and pull request #19 (`408c2ea`) by pull request #20 (`29775cd`); the project owner confirmed that it meets the first Phase 1 item in the status doc's Acceptance evidence (the gold set frozen and versioned, with its intra-rater agreement reported); the docs that record pull request #20 and that confirmation (`1b62449`), merged into `main` by pull request #21 (`626dca4`); and the project owner's ruling of AMB-29, which sets the run's context at 17,408 tokens for all three candidates. | `6f6e3ad` to `626dca4` |
+| 2026-12-02 | AMB-29 closed in the harness (`b261ed4`), and the cap sessions and the expected freeze hashes frozen on gold v1.0, harness milestone H5b's freeze on gold (`e8b76ca`), on `sprint7/phase1-harness`, not yet merged. | `b261ed4` to `e8b76ca` |
 
 Sprint and tier labels come from commit subjects and from the sprint table
 that CLAUDE.md held until `0ea4ddd`. The historical Sprint 1-4 view is
@@ -198,9 +199,14 @@ fallback on 2026-11-27: the deliverable for that date is a demo alone,
 on synthetic transcripts and fictional sources, on a model that is not
 pinned and labelled "no bake-off, no pin"
 (`1f6d793`, also evaluation tooling, merged by pull request #14). The
-project owner accepted the demo on 2026-11-28. The next harness
-milestone, H5b, the freeze on gold with the cap-session list and the
-expected freeze hashes, is next and no longer waits for gold. The first
+project owner accepted the demo on 2026-11-28. Harness milestone H5b is
+under way: on 2026-12-01 the project owner ruled AMB-29, setting the
+run's context for all three candidates at 17,408 tokens from the real
+v1.0 requests; S3's q8_0 KV cache stands at that context, and no new
+signed note is needed. The cap-session list and the expected freeze
+hashes are frozen on gold v1.0 (`e8b76ca`, not yet merged), checked
+byte for byte and approved by the project owner. The run's entry
+config, the pre-run checklist and the run night are left. The first
 bake-off run
 has no date yet ([FACT-CHECK-AGENT-STATUS.md](FACT-CHECK-AGENT-STATUS.md),
 *Next milestone*). Some values are still open
