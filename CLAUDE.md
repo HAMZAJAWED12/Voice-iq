@@ -36,7 +36,8 @@ rule 5, and on 2026-12-06 the senior sponsor chose to revisit D6 by a
 new signed decision, with no runtime pin
 ([DECISIONS #57](DOCS/DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)).
 On 2026-12-07 the senior sponsor took that decision
-([DECISIONS #58](DOCS/DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)):
+([DECISIONS #58](DOCS/DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4),
+on `main` since pull request #25):
 nothing pinned now, and a second bake-off run with Qwen3-4B and
 Qwen3.5-4B only (Qwen3-8B dropped), on prompts redeveloped on non-gold
 synthetic material only and gated on a fresh sealed held-out set in
