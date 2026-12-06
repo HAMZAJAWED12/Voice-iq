@@ -1,4 +1,4 @@
-Last verified: 2026-12-06, 2128cd3
+Last verified: 2026-12-07, 78baf22
 # Changelog
 
 What changed in VoiceIQ, backfilled from git history. Newest first, grouped
@@ -22,10 +22,10 @@ Taken from git at write time.
 
 | Measure | Value | Command |
 |---|---|---|
-| Commits reachable from HEAD (`2128cd3`) | 289 | `git rev-list --count HEAD` |
-| Non-merge commits | 264 | `git rev-list --count --no-merges HEAD` |
-| Merge commits | 25 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`, `f7bc409`, `29775cd`, `626dca4`, `3605f7a`, `2128cd3`) | `git rev-list --count --merges HEAD` |
-| Commits on `origin/main` (`2128cd3`) | 289 | `git rev-list --count origin/main` |
+| Commits reachable from HEAD (`78baf22`) | 293 | `git rev-list --count HEAD` |
+| Non-merge commits | 267 | `git rev-list --count --no-merges HEAD` |
+| Merge commits | 26 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`, `f7bc409`, `29775cd`, `626dca4`, `3605f7a`, `2128cd3`, `78baf22`) | `git rev-list --count --merges HEAD` |
+| Commits on `origin/main` (`78baf22`) | 293 | `git rev-list --count origin/main` |
 | Commits merged from `sprint7/doc-sync` by pull request #1 | 72 | `git rev-list --count 8fd3972..aa453f0` |
 | Commits merged from `sprint7/phase0-decisions` by pull request #2 | 2 | `git rev-list --count 49063bb..415dd88` |
 | Commits merged from `sprint7/diarization-fix` by pull request #3 | 2 | `git rev-list --count 6e92898..378d748` |
@@ -49,9 +49,10 @@ Taken from git at write time.
 | Commits merged from `sprint7/phase1-harness` by pull request #21 | 1 | `git rev-list --count 29775cd..1b62449` |
 | Commits merged from `sprint7/phase1-harness` by pull request #22 | 3 | `git rev-list --count 626dca4..f4d9758` |
 | Commits merged from `sprint7/phase1-harness` by pull request #23 | 1 | `git rev-list --count 3605f7a..d6f1093` |
+| Commits merged from `sprint7/run1-result` by pull request #24 | 3 | `git rev-list --count 2128cd3..fa4f1b1` |
 | First commit | `f21300a`, 2026-02-10 | `git log --reverse --format="%h %ad" --date=short` |
 
-Each of the 289 commits reachable from HEAD is listed in exactly one row
+Each of the 293 commits reachable from HEAD is listed in exactly one row
 below; a few hashes also appear elsewhere as cross-references. Small
 commits of the same kind (wave-completion notes, a batch of stage
 extractions) share a row. Sections are ordered by their most recent
@@ -59,7 +60,7 @@ commit. Dates are author dates.
 
 | Section | Dates | Commits |
 |---|---|---|
-| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-12-02 | 48 |
+| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-12-06 | 52 |
 | [Docker image without the evaluation tooling on `sprint7/image-no-evaluation`](#docker-image-without-the-evaluation-tooling-on-sprint7image-no-evaluation) | 2026-11-28 | 3 |
 | [Fact-check demo on `sprint7/demo`](#fact-check-demo-on-sprint7demo) | 2026-11-27 to 2026-11-28 | 5 |
 | [Diarization login removal on `sprint7/diarization-no-login`](#diarization-login-removal-on-sprint7diarization-no-login) | 2026-10-24 to 2026-11-09 | 3 |
@@ -84,9 +85,9 @@ commit. Dates are author dates.
 
 ## D6 bake-off harness on `sprint7/phase1-harness`
 
-48 commits, 2026-11-04 to 2026-12-02, in twelve groups: 10 from a branch
-cut from `main` at `c021e03` (three harness milestones, a merge of
-`main` into the branch, three docs commits and three commits that
+52 commits, 2026-11-04 to 2026-12-06, in thirteen groups: 10 from a
+branch cut from `main` at `c021e03` (three harness milestones, a merge
+of `main` into the branch, three docs commits and three commits that
 correct stale notes); the merge commit of pull request #8 (`6534094`),
 which merged them into `main` on 2026-11-09; 6 later commits, 4 from
 the branch plus the merge commits of pull requests #9 (`b2f32d1`) and
@@ -113,10 +114,13 @@ the merge commit of pull request #21 (`626dca4`), which merged it into
 `main` on 2026-12-01; 4 more, the 3 commits on the branch after
 it was fast-forwarded from `1b62449` to `626dca4` on 2026-12-02 and
 the merge commit of pull request #22 (`3605f7a`), which merged them
-into `main` on 2026-12-02; and 2 more, the docs commit `d6f1093` on the
+into `main` on 2026-12-02; 2 more, the docs commit `d6f1093` on the
 branch after it was fast-forwarded from `f4d9758` to `3605f7a` on
 2026-12-02, and the merge commit of pull request #23 (`2128cd3`), which
-merged it into `main` on 2026-12-02.
+merged it into `main` on 2026-12-02; and 4 more, the 3 docs commits on
+`sprint7/run1-result`, cut from `main` at `2128cd3`, and the merge
+commit of pull request #24 (`78baf22`), which merged them into `main`
+on 2026-12-06.
 Pull request #9 merged the first of the 4, a docs commit, into `main`
 on 2026-11-09. Pull request #10 merged the other 3 on 2026-11-10:
 harness milestone H4a, a docs commit and a commit that makes the
@@ -142,7 +146,12 @@ close AMB-29, which the project owner ruled on 2026-12-01 (`b261ed4`);
 freeze the cap sessions and the expected freeze hashes on gold v1.0
 (`e8b76ca`), the freeze on gold of harness milestone H5b; and record
 them and pull request #21 (`f4d9758`). The docs commit `d6f1093` records
-pull request #22 on `main`.
+pull request #22 on `main`. The 3 on `sprint7/run1-result` record the
+first bake-off run (which pinned nothing), the choice to revisit D6
+(DECISIONS #57) and pull request #23, and fill criteria note S3's
+Annex A from the pre-run record (`74c6146`); correct the harness
+section's count in this file's table (`a7f4291`); and correct a
+timeline date, the Annex A size labels and a plural (`fa4f1b1`).
 The harness is Phase 1 evaluation tooling in
 `app/evaluation/bakeoff/`, with its frozen inputs and the gold freeze
 in `app/evaluation/frozen/`, a synthetic dev set in
@@ -200,6 +209,10 @@ outside CI's pytest and mypy paths and linted by CI's ruff
 | 2026-12-02 | Pull request #22 merges `sprint7/phase1-harness` into `main` (merge commit; the tree equals `f4d9758`), bringing the 3 commits `b261ed4`, `e8b76ca` and `f4d9758`. With it, the AMB-29 closure and the gold freeze are on `main`. | `3605f7a` |
 | 2026-12-02 | The docs record pull request #22 on `main` at `3605f7a`. The status doc names `main` at `3605f7a` and records the merge in its branch and phase rows, under Completed, In progress and Next milestone; H5b stays in progress, with the run's entry config, the pre-run checklist and the run night left, and the percentage stays 6.94 %. This file gains rows for `f4d9758` and `3605f7a` and a counts row for pull request #22, with the counts at `3605f7a`. CLAUDE.md's sprint status, ARCHITECTURE.md (the baseline commit, and `b261ed4` and `e8b76ca` on `main`), CONTEXT.md and WORKFLOW.md (the branch and push rows, and the test passage) are brought up to date. Docs only. | `d6f1093` |
 | 2026-12-02 | Pull request #23 merges `sprint7/phase1-harness` into `main` (merge commit; the tree equals `d6f1093`), bringing the one commit `d6f1093`. | `2128cd3` |
+| 2026-12-06 | The docs record the first real bake-off run and pull request #23 on `main` at `2128cd3`. The run ran on the night of 2026-12-02 on gold v1.0 under S3; its report (2026-12-06) pins nothing under rule 5, as no candidate passes every gate, and on 2026-12-06 the project owner, as senior sponsor, chose option (b), to revisit D6 by a new signed decision, with no runtime pin. DECISIONS.md gains entry #57 and an Open decisions bullet for that decision, and the PHASE-0 register's D6 row records the result. Annex A of [D6-CRITERIA-NOTE-S3.md](D6-CRITERIA-NOTE-S3.md) is filled from the pre-run record, with the values the report confirms. The status doc names `main` at `2128cd3` and pull request #23 in its branch row, says H5b is complete, records the run, the report and the rule 5 choice under Completed, and points Remaining, Blockers and Next milestone to the new D6 decision; the percentage stays 6.94 %. This file gains rows for `d6f1093` and `2128cd3` and a counts row for pull request #23, with the counts at `2128cd3`. CLAUDE.md's sprint status, ARCHITECTURE.md (the baseline commit and the run), CONTEXT.md (a timeline row and *Where the project is now*), EXPLANATION.md (the Sprint 7 row) and WORKFLOW.md (the branch and push rows, and the milestone loop) are brought up to date. The commit is the senior sponsor's signature of the report. Docs only. | `74c6146` |
+| 2026-12-06 | This file's table of sections gives the harness section 48 commits, as its text says, not 46. Docs only. | `a7f4291` |
+| 2026-12-06 | Three fixes to the docs that record the first run (`74c6146`): CONTEXT.md's timeline row for `d6f1093` to `2128cd3` is dated 2026-12-02, not 2026-12-02 to 12-06; in Annex A of D6-CRITERIA-NOTE-S3.md, each model file's MiB figure is labelled as the size of its tensor data, with no value changed; and WORKFLOW.md's branch and push rows speak of the docs commits on `sprint7/run1-result`, plural. Docs only. | `fa4f1b1` |
+| 2026-12-06 | Pull request #24 merges `sprint7/run1-result` into `main` (merge commit; the tree equals `fa4f1b1`), bringing the 3 commits `74c6146`, `a7f4291` and `fa4f1b1`. With it, the record of the first bake-off run and DECISIONS #57 are on `main`. | `78baf22` |
 
 ## Docker image without the evaluation tooling on `sprint7/image-no-evaluation`
 

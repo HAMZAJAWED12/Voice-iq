@@ -35,7 +35,15 @@ the night of 2026-12-02; its report (2026-12-06) pins nothing under
 rule 5, and on 2026-12-06 the senior sponsor chose to revisit D6 by a
 new signed decision, with no runtime pin
 ([DECISIONS #57](DOCS/DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)).
-That decision is next; any later run first stops the WSL VM swapping.
+On 2026-12-07 the senior sponsor took that decision
+([DECISIONS #58](DOCS/DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)):
+nothing pinned now, and a second bake-off run with Qwen3-4B and
+Qwen3.5-4B only (Qwen3-8B dropped), on prompts redeveloped on non-gold
+synthetic material only and gated on a fresh sealed held-out set in
+place of gold v1.0; Phase 2 may proceed with Phase 1 shown as not
+complete. Still to come are those prompts, that held-out set and
+criteria note S4, which fixes them and is signed before any held-out
+row reaches a model; any later run first stops the WSL VM swapping.
 The fact-check demo, the plan's fallback for 2026-11-30, is also on `main` and
 was accepted by the project owner on 2026-11-28.
 A few values are still open (PHASE-0 §8). Live status, progress

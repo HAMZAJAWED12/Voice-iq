@@ -1,6 +1,6 @@
 # Fact-Check Agent — Live Status
 
-Owner: engineering · Status: **Phase 0 complete; Phase 1 in progress** · Created: 2026-10-11 · Updated: 2026-12-06
+Owner: engineering · Status: **Phase 0 complete; Phase 1 in progress** · Created: 2026-10-11 · Updated: 2026-12-07
 
 The one place that says where Sprint 7 stands. Update it with every
 milestone. Decision status is **not** kept here — it lives only in the
@@ -14,9 +14,9 @@ Source plan: `VoiceIQ_Fact_Check_Agent_Implementation_Plan.pdf` v1.1
 
 | | |
 |---|---|
-| Date | 2026-12-06 |
-| Branch | `main` @ `2128cd3` (as of 2026-12-06; pull request #1 merged `sprint7/doc-sync` at `49063bb`: M1 at `c1b35d9` + `cedfe96`; M2 at `9aff207`; M3 at `dc03a44`; M4 at `8e51a94`; M5 at `1dbfac7`; M6 at `dc9caf3`; M7 at `dbae452`; pull-request review fix round at `8563572`, `efdd1a9`, `ee2e15b`); the Phase 0 sign-off is recorded on `sprint7/phase0-decisions`, merged by pull request #2 (`6e92898`); the diarization fix (`9887e0b`) was merged by pull request #3 (`4025199`); the gold set v0.4 (`d7071b2`) by pull request #4 (`c021e03`); the D5 run deadline and the signed D6 criteria note S1 and S2 (`420f659`, `ed6792c`) by pull request #5 (`3a22ed2`); the bake-off model-weight record (`be42d0d`) by pull request #6 (`a16f72c`); the removal of diarization's Hugging Face login (`670b4de`, `551fc85`) by pull request #7 (`c86f0fc`); the D6 bake-off harness H1 to H3 (`fb4a5d8`, `91d8289`, `cf874ee`), with three docs commits (`911ddb1`, `86fd358`, `0ea4ddd`) and three commits that correct stale notes (`3059a59`, `962e0da`, `247d8a1`), by pull request #8 (`6534094`), from `sprint7/phase1-harness`, cut from `main` at `c021e03` with `main` at `c86f0fc` merged in (`cbc3e2f`); the docs commit that records pull request #8 (`8a62a37`) by pull request #9 (`b2f32d1`), from the same branch; harness milestone H4a (`ad6b79e`), the docs commit that records H4a and pull request #9 (`39e51d3`), and the commit that makes the harness messages cite the signed D6 criteria note (`a97679c`), by pull request #10 (`0bd99d0`), from the same branch; the docs commit that records pull request #10 and H4a (`e97e13d`) by pull request #11 (`b7ec04f`), from the same branch; harness milestone H4b (`7f91130`) and the docs commit that records H4b and pull request #11 (`8c0fd31`) by pull request #12 (`efb1f03`), from the same branch; the docs commit that records pull request #12 and H4b on `main` (`144fd66`) by pull request #13 (`631e658`), from the same branch; and the eight commits after `631e658` by pull request #14 (`bec15ec`, 2026-11-27), from `sprint7/demo` (cut from `sprint7/phase1-harness` at `ef8b556`): the six harness-branch commits `e85c273` to `ef8b556` (the docs that record the plan to the first run, H5a's code, claim fidelity (AMB-4), the closed NEEDS-OWNER markers, the signed D6 criteria note S3 and a fix to the command line's context check), the fact-check demo (`1f6d793`) and its docs (`913c714`). Its three CI checks passed (lint, types and secrets; unit tests on 3.10 and 3.11). The docs commit that records pull request #14 on `main` and the demo's acceptance (`4d2650d`) was merged by pull request #15 (`d81e697`, 2026-11-28), from `sprint7/demo-accepted`, cut from `main` at `bec15ec`; its three CI checks passed. Harness milestone H5a's frozen inputs, their hash file and the synthetic dev set (`a67178a`) and the docs commit that records them and pull request #15 (`ecd20ab`) were merged by pull request #16 (`0138099`, 2026-11-28), from `sprint7/phase1-harness`; a security review of the range before it found nothing, and its three CI checks passed. The docs commit that records pull request #16 on `main` and H5a complete (`a292b07`) was merged by pull request #17 (`9aabbff`, 2026-11-28), from `sprint7/h5a-merged`, cut from `main` at `0138099`; its three CI checks passed. The docs commit that records pull request #17 and re-verifies [SECURITY.md](SECURITY.md) at `9aabbff`, with its new control 18 for the bake-off harness output (`85a0b12`), was merged by pull request #18 (`e2ef1ba`, 2026-11-28), from `sprint7/security-wrapper`, cut from `main` at `9aabbff` with `--no-track`; its three CI checks passed. The commit that leaves `app/evaluation/` out of the Docker image through `.dockerignore` (`fd6f127`) and the docs commit that records it and pull request #18 (`76f3c0a`) were merged by pull request #19 (`f7bc409`, 2026-11-28), from `sprint7/image-no-evaluation`, cut from `main` at `e2ef1ba` with `--no-track` on 2026-11-28. The gold set v1.0 (`6f6e3ad`, 2026-12-01) and the docs commit that records it and pull request #19 (`408c2ea`) were merged by pull request #20 (`29775cd`, 2026-12-01), from `sprint7/phase1-harness`, fast-forwarded locally from `ecd20ab` to `f7bc409` on 2026-12-01 and pushed the same day; its three CI checks passed. `sprint7/phase1-harness` was then fast-forwarded locally from `408c2ea` to `29775cd` for the docs commit that records pull request #20 (`1b62449`), which was merged by pull request #21 (`626dca4`, 2026-12-01), from `sprint7/phase1-harness`; its three CI checks passed. On 2026-12-02 `sprint7/phase1-harness` was fast-forwarded locally from `1b62449` to `626dca4` (no file change) for `b261ed4`, which closes AMB-29 in the harness, `e8b76ca`, the freeze on gold v1.0 (see *Completed*), and the docs commit that records them and pull request #21 (`f4d9758`), which were merged by pull request #22 (`3605f7a`, 2026-12-02), from `sprint7/phase1-harness`; its three CI checks passed. `sprint7/phase1-harness` was then fast-forwarded locally from `f4d9758` to `3605f7a` (no file change) for the docs commit that records pull request #22 (`d6f1093`), which pull request #23 merged into `main` (`2128cd3`, 2026-12-02). The docs that record the first bake-off run are on `sprint7/run1-result`, cut from `main` at `2128cd3`. The remote branches `sprint7/demo` (`913c714`), `sprint7/demo-accepted` (`4d2650d`), `sprint7/h5a-merged` (`a292b07`), `sprint7/security-wrapper` (`85a0b12`), `sprint7/image-no-evaluation` (`76f3c0a`) and `sprint7/phase1-harness` (`d6f1093`) still exist. |
-| Current phase | **Phase 0 — Contract and scope lock: complete** (signed 2026-10-19). **Phase 1 — model bake-off: in progress.** The gold set is frozen as v1.0 (200 items, `6f6e3ad`) and on `main` since pull request #20 (`29775cd`); on 2026-12-01 the project owner confirmed that it meets the first Phase 1 item in *Acceptance evidence*, which completes Phase 1's first plan bullet (1 of 6). The bake-off harness has milestones H1 to H4b on `main` (H4b merged by pull request #12, `efb1f03`) and H5a complete and on `main` (its code since pull request #14, `bec15ec`; its frozen inputs, their hash file and the synthetic dev set, `a67178a`, since pull request #16, `0138099`), and H5b, the freeze on gold v1.0, complete: the real requests counted, AMB-29 ruled on 2026-12-01 (a context of 17,408 tokens for every candidate) and closed in the harness (`b261ed4`), and the cap sessions and expected freeze hashes frozen (`e8b76ca`, 2026-12-02; on `main` since pull request #22, `3605f7a`). The first real bake-off run ran on the night of 2026-12-02, after the run's entry config and the pre-run checklist; its report (2026-12-06) pins nothing under rule 5, and on 2026-12-06 the project owner, as senior sponsor, chose to revisit D6 by a new signed decision, with no runtime pin ([DECISIONS #57](DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)). That decision is next, and any later run first stops the WSL VM swapping. A demo on synthetic transcripts, on a model that is not pinned (`1f6d793`), is on `main` too, and the project owner accepted it on 2026-11-28. Phases 2–7 not started. No Sprint 7 application code exists: the harness and the demo are evaluation tooling under `app/evaluation/`, not application code (the harness's place is set in [D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 item 9; the demo sits beside it). |
+| Date | 2026-12-07 |
+| Branch | `main` @ `78baf22` (as of 2026-12-07; pull request #1 merged `sprint7/doc-sync` at `49063bb`: M1 at `c1b35d9` + `cedfe96`; M2 at `9aff207`; M3 at `dc03a44`; M4 at `8e51a94`; M5 at `1dbfac7`; M6 at `dc9caf3`; M7 at `dbae452`; pull-request review fix round at `8563572`, `efdd1a9`, `ee2e15b`); the Phase 0 sign-off is recorded on `sprint7/phase0-decisions`, merged by pull request #2 (`6e92898`); the diarization fix (`9887e0b`) was merged by pull request #3 (`4025199`); the gold set v0.4 (`d7071b2`) by pull request #4 (`c021e03`); the D5 run deadline and the signed D6 criteria note S1 and S2 (`420f659`, `ed6792c`) by pull request #5 (`3a22ed2`); the bake-off model-weight record (`be42d0d`) by pull request #6 (`a16f72c`); the removal of diarization's Hugging Face login (`670b4de`, `551fc85`) by pull request #7 (`c86f0fc`); the D6 bake-off harness H1 to H3 (`fb4a5d8`, `91d8289`, `cf874ee`), with three docs commits (`911ddb1`, `86fd358`, `0ea4ddd`) and three commits that correct stale notes (`3059a59`, `962e0da`, `247d8a1`), by pull request #8 (`6534094`), from `sprint7/phase1-harness`, cut from `main` at `c021e03` with `main` at `c86f0fc` merged in (`cbc3e2f`); the docs commit that records pull request #8 (`8a62a37`) by pull request #9 (`b2f32d1`), from the same branch; harness milestone H4a (`ad6b79e`), the docs commit that records H4a and pull request #9 (`39e51d3`), and the commit that makes the harness messages cite the signed D6 criteria note (`a97679c`), by pull request #10 (`0bd99d0`), from the same branch; the docs commit that records pull request #10 and H4a (`e97e13d`) by pull request #11 (`b7ec04f`), from the same branch; harness milestone H4b (`7f91130`) and the docs commit that records H4b and pull request #11 (`8c0fd31`) by pull request #12 (`efb1f03`), from the same branch; the docs commit that records pull request #12 and H4b on `main` (`144fd66`) by pull request #13 (`631e658`), from the same branch; and the eight commits after `631e658` by pull request #14 (`bec15ec`, 2026-11-27), from `sprint7/demo` (cut from `sprint7/phase1-harness` at `ef8b556`): the six harness-branch commits `e85c273` to `ef8b556` (the docs that record the plan to the first run, H5a's code, claim fidelity (AMB-4), the closed NEEDS-OWNER markers, the signed D6 criteria note S3 and a fix to the command line's context check), the fact-check demo (`1f6d793`) and its docs (`913c714`). Its three CI checks passed (lint, types and secrets; unit tests on 3.10 and 3.11). The docs commit that records pull request #14 on `main` and the demo's acceptance (`4d2650d`) was merged by pull request #15 (`d81e697`, 2026-11-28), from `sprint7/demo-accepted`, cut from `main` at `bec15ec`; its three CI checks passed. Harness milestone H5a's frozen inputs, their hash file and the synthetic dev set (`a67178a`) and the docs commit that records them and pull request #15 (`ecd20ab`) were merged by pull request #16 (`0138099`, 2026-11-28), from `sprint7/phase1-harness`; a security review of the range before it found nothing, and its three CI checks passed. The docs commit that records pull request #16 on `main` and H5a complete (`a292b07`) was merged by pull request #17 (`9aabbff`, 2026-11-28), from `sprint7/h5a-merged`, cut from `main` at `0138099`; its three CI checks passed. The docs commit that records pull request #17 and re-verifies [SECURITY.md](SECURITY.md) at `9aabbff`, with its new control 18 for the bake-off harness output (`85a0b12`), was merged by pull request #18 (`e2ef1ba`, 2026-11-28), from `sprint7/security-wrapper`, cut from `main` at `9aabbff` with `--no-track`; its three CI checks passed. The commit that leaves `app/evaluation/` out of the Docker image through `.dockerignore` (`fd6f127`) and the docs commit that records it and pull request #18 (`76f3c0a`) were merged by pull request #19 (`f7bc409`, 2026-11-28), from `sprint7/image-no-evaluation`, cut from `main` at `e2ef1ba` with `--no-track` on 2026-11-28. The gold set v1.0 (`6f6e3ad`, 2026-12-01) and the docs commit that records it and pull request #19 (`408c2ea`) were merged by pull request #20 (`29775cd`, 2026-12-01), from `sprint7/phase1-harness`, fast-forwarded locally from `ecd20ab` to `f7bc409` on 2026-12-01 and pushed the same day; its three CI checks passed. `sprint7/phase1-harness` was then fast-forwarded locally from `408c2ea` to `29775cd` for the docs commit that records pull request #20 (`1b62449`), which was merged by pull request #21 (`626dca4`, 2026-12-01), from `sprint7/phase1-harness`; its three CI checks passed. On 2026-12-02 `sprint7/phase1-harness` was fast-forwarded locally from `1b62449` to `626dca4` (no file change) for `b261ed4`, which closes AMB-29 in the harness, `e8b76ca`, the freeze on gold v1.0 (see *Completed*), and the docs commit that records them and pull request #21 (`f4d9758`), which were merged by pull request #22 (`3605f7a`, 2026-12-02), from `sprint7/phase1-harness`; its three CI checks passed. `sprint7/phase1-harness` was then fast-forwarded locally from `f4d9758` to `3605f7a` (no file change) for the docs commit that records pull request #22 (`d6f1093`), which pull request #23 merged into `main` (`2128cd3`, 2026-12-02). The three docs commits that record the first bake-off run (`74c6146` and its fix-ups `a7f4291` and `fa4f1b1`) were merged by pull request #24 (`78baf22`, 2026-12-06), from `sprint7/run1-result`, cut from `main` at `2128cd3`; its three CI checks passed. The docs that record [DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4) are on `sprint7/d6-revisited`, cut from `main` at `78baf22` with `--no-track`. The remote branches `sprint7/demo` (`913c714`), `sprint7/demo-accepted` (`4d2650d`), `sprint7/h5a-merged` (`a292b07`), `sprint7/security-wrapper` (`85a0b12`), `sprint7/image-no-evaluation` (`76f3c0a`), `sprint7/phase1-harness` (`d6f1093`) and `sprint7/run1-result` (`fa4f1b1`) still exist. |
+| Current phase | **Phase 0 — Contract and scope lock: complete** (signed 2026-10-19). **Phase 1 — model bake-off: in progress.** The gold set is frozen as v1.0 (200 items, `6f6e3ad`) and on `main` since pull request #20 (`29775cd`); on 2026-12-01 the project owner confirmed that it meets the first Phase 1 item in *Acceptance evidence*, which completes Phase 1's first plan bullet (1 of 6). The bake-off harness has milestones H1 to H4b on `main` (H4b merged by pull request #12, `efb1f03`) and H5a complete and on `main` (its code since pull request #14, `bec15ec`; its frozen inputs, their hash file and the synthetic dev set, `a67178a`, since pull request #16, `0138099`), and H5b, the freeze on gold v1.0, complete: the real requests counted, AMB-29 ruled on 2026-12-01 (a context of 17,408 tokens for every candidate) and closed in the harness (`b261ed4`), and the cap sessions and expected freeze hashes frozen (`e8b76ca`, 2026-12-02; on `main` since pull request #22, `3605f7a`). The first real bake-off run ran on the night of 2026-12-02, after the run's entry config and the pre-run checklist; its report (2026-12-06) pins nothing under rule 5, and on 2026-12-06 the project owner, as senior sponsor, chose to revisit D6 by a new signed decision, with no runtime pin ([DECISIONS #57](DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)). On 2026-12-07 the project owner, as senior sponsor, took that decision ([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)): nothing pinned now, and a second bake-off run with Qwen3-4B and Qwen3.5-4B only (Qwen3-8B dropped), on prompts redeveloped on non-gold synthetic material only, gated on a fresh sealed held-out set in place of gold v1.0. Next come criteria note S4, signed by commit before any held-out row reaches a model, with the held-out set and the prompts it fixes, and then the second run; any later run first stops the WSL VM swapping. A demo on synthetic transcripts, on a model that is not pinned (`1f6d793`), is on `main` too, and the project owner accepted it on 2026-11-28. Phases 2–7 not started. No Sprint 7 application code exists: the harness and the demo are evaluation tooling under `app/evaluation/`, not application code (the harness's place is set in [D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 item 9; the demo sits beside it). |
 | Overall progress | **6.94 %** |
 
 **How the percentage is computed** — countable plan deliverables only. Each
@@ -55,10 +55,27 @@ is not the bake-off: it pins no model and measures no verdict quality.
 
 ## Completed
 
-Verified against the repository on 2026-12-06 (`2128cd3`).
+Verified against the repository on 2026-12-07 (`78baf22`).
 
 - **Phase 1 work so far** (one Phase 1 bullet is done, by gold v1.0;
   see *How the percentage is computed*):
+  - **D6 revisited** (2026-12-07): the project owner, as senior
+    sponsor, took the new signed D6 decision that rule 5 option (b)
+    calls for
+    ([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)).
+    Nothing is pinned now, and no runtime pin is set. A second bake-off
+    run has two candidates, Qwen3-4B and Qwen3.5-4B (Qwen3-8B dropped),
+    on prompts redeveloped on non-gold synthetic material only, and is
+    gated on a fresh sealed held-out set in place of gold v1.0, which
+    stays sealed. Every gate threshold, the model share, the score and
+    the literal margin test are kept; the margin in criteria note S4
+    governs that run. S4, still to be signed by commit in the senior
+    sponsor role before any held-out row reaches a model, also fixes
+    the layer for gate S and Layer B routing: the system boundary if a
+    scope step is ruled on and frozen before then, otherwise model
+    output only. Phase 2 may proceed with Phase 1 not complete. The
+    signature is the commit that adds the entry, made in the senior
+    sponsor role.
   - **The first real bake-off run and its report** (2026-12-02 to
     2026-12-06). Neither the run nor the report is in the repository,
     so they cannot be checked from git; the report stays private, and
@@ -101,10 +118,10 @@ Verified against the repository on 2026-12-06 (`2128cd3`).
       candidates is 17,408 tokens, the largest use divided by 0.9, plus
       1,024 tokens of headroom, rounded up to a multiple of 1,024. The
       q8_0 KV cache of [D6-CRITERIA-NOTE-S3.md](D6-CRITERIA-NOTE-S3.md)
-      stands at that context, and no new signed note is needed. The
-      memory check at that context, an estimate from the dry run,
-      leaves about 540 MiB under gate M's budget of 4,489 MiB; the run
-      night measures it. AMB-133, an approved reading deferred with the
+      stood at that context, and no new signed note was needed then.
+      The memory check at that context, an estimate from the dry run,
+      left about 540 MiB under gate M's budget of 4,489 MiB; the run
+      night measured it. AMB-133, an approved reading deferred with the
       audio-measurement code the harness does not have, stays without
       an open-rulings entry or a marker (the project owner,
       2026-12-02).
@@ -675,8 +692,8 @@ Ordered backlog. Phase numbers are the plan's.
    1. Java callback fires on every Agent Brain run — needs the D10 final-pass predicate and an exactly-one test; lands with Phase 6, which adds the re-run [6].
    2. Claim-detector limits left after M5 — past prices read as current ("I bought ETH at 1200"), capitalised acronyms read as tickers, any number after a coin, ticker or commodity read as a price ("Gold is 29.99 with free shipping"); listed in [FEATURES.md §4.3](FEATURES.md#43-known-functional-limits-of-the-detector). *Wait for Phase 3* (DECISIONS #26) [3].
    3. A Unicode-capable PDF font — M6 only contains the failure (DECISIONS #31) [6].
-3. **Phase 1** — the new signed D6 decision that the senior sponsor's rule 5 choice of 2026-12-06 (option (b)) calls for, after the first run's report pinned nothing ([DECISIONS #57](DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)); before any later run, a stop to the WSL VM's swapping; H5c; the preconditions in [D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 for any later run (gold set v1.0, frozen in `6f6e3ad` and on `main` since pull request #20, `29775cd`; the Annex A checks; the GGUF model files; the local model server (U3) and its start-up checks, whose logs at 17,408 tokens have been checked; the memory measurement, made on the first run; the freeze hashes, built in `e8b76ca`); a pinned model and runtime.
-4. **Phase 2** — typed v2 models, OpenAI-compatible client, the `VOICEIQ_` settings named in PHASE-0 §7 (claim cap and run deadline renamed `FACTCHECK_AGENT_*`; no key reuses an existing name), stubbed boundary, the DB-polled runner's run model (U1).
+3. **Phase 1** — criteria note S4, which [DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4) requires, signed by commit in the senior sponsor role before any held-out row reaches a model, with the inputs it fixes: the fresh sealed held-out set in place of gold v1.0 and prompts redeveloped on non-gold synthetic material only; if a scope step is used, the product role's ruling on it, with the legal role as well where signed D9 applies; before any later run, a stop to the WSL VM's swapping; H5c; the preconditions of the second run, which criteria note S4 fixes ([D6-CRITERIA-NOTE-S3.md](D6-CRITERIA-NOTE-S3.md) section 11 lists the first run's); the second bake-off run, with Qwen3-4B and Qwen3.5-4B only (Qwen3-8B dropped); a pinned model and runtime.
+4. **Phase 2** — typed v2 models, OpenAI-compatible client, the `VOICEIQ_` settings named in PHASE-0 §7 (claim cap and run deadline renamed `FACTCHECK_AGENT_*`; no key reuses an existing name), stubbed boundary, the DB-polled runner's run model (U1). It may proceed with Phase 1 not complete ([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)): under W1, D6 gates only the end of Phase 1, and U1, which is signed, gates Phase 2. U1's lease input stays unbound: Phase 2 builds the runner but binds no fixed lease length until a pin, or uses a lease that is renewed while the worker lives, as U1 allows.
 5. **Phase 3** — claim extraction with segment/speaker/timestamp traceability, checkability gate, dedup, claim cap.
 6. **Phase 4** — retrieval interface, trusted clients first, SearXNG adapter, `url_guard` SSRF controls, frozen fixtures.
 7. **Phase 5** — evidence extraction, evidence-only verdicts, citation-ID validation, deterministic confidence, evidence cache.
@@ -696,10 +713,13 @@ holds every role ([DECISIONS #50](DECISIONS.md#50-one-owner-holds-every-phase-0-
 
 Real blockers only. None of the open values below blocked the start of
 Phase 1 or the first bake-off run, which ran on 2026-12-02 (the one
-ruling due before that run, AMB-29, was made on 2026-12-01). Any later
-run waits on the new signed D6 decision that the senior sponsor's rule 5
-choice of 2026-12-06 (option (b)) calls for
-([DECISIONS #57](DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited);
+ruling due before that run, AMB-29, was made on 2026-12-01). The second
+run waits on criteria note S4, signed before any held-out row reaches a
+model, with the inputs it fixes (the fresh sealed held-out set and the
+prompts redeveloped on non-gold synthetic material only); if a scope
+step is used, on the product role's ruling on it, with the legal role as
+well where signed D9 applies; and on a stop to the WSL VM swapping
+([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4);
 see *Next milestone*). Each open value below is listed in
 [PHASE-0 §8](FACTCHECK-AGENT-PHASE-0.md#8-exit-checklist) and must be set
 before the phase that uses it:
@@ -756,12 +776,22 @@ The first bake-off run came after 2026-11-30: it ran on the night of
 2026-12-06 the project owner, as senior sponsor, chose rule 5's option
 (b), to revisit D6 by a new signed decision, with no runtime pin
 ([DECISIONS #57](DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)).
-That decision is the next step, and any later run first stops the WSL
-VM swapping (see *Completed*). The
+On 2026-12-07 the project owner, as senior sponsor, took that decision
+([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)):
+nothing pinned now, and a second bake-off run with Qwen3-4B and
+Qwen3.5-4B only (Qwen3-8B dropped), on prompts redeveloped on non-gold
+synthetic material only, gated on a fresh sealed held-out set in place
+of gold v1.0. The next step is criteria note S4, signed by commit in
+the senior sponsor role before any held-out row reaches a model, with
+the held-out set and the prompts it fixes and, if a scope step is used,
+the product role's ruling on it, with the legal role as well where
+signed D9 applies; then the second run. Any later run first stops the
+WSL VM swapping (see *Completed*). The
 fallback moves no plan bullet;
 the percentage, now 6.94 %, moved only with gold v1.0 (see *How the
-percentage is computed*). Phases 2 to 7 come after. H5 is split in
-three:
+percentage is computed*). Phases 2 to 7 come after, though Phase 2
+may proceed with Phase 1 not complete (see *Remaining*). H5 is split
+in three:
 
 - **H5a** (complete; `feee39a` and `a67178a`, merged by pull requests
   #14 and #16; see *Completed*): the
@@ -781,7 +811,7 @@ three:
   Done: the count on the committed inputs and gold v1.0, on all three
   candidates' servers (largest use 14,141 tokens, a cap-session repair
   bound); the project owner's AMB-29 ruling of 2026-12-01, a context of
-  17,408 tokens for all three, at which S3's q8_0 KV cache stands,
+  17,408 tokens for all three, at which S3's q8_0 KV cache stood,
   closed in the harness in `b261ed4`; the count again at 17,408 (every
   request fits; limit 15,667); the start-up logs at 17,408 (all three
   start, every layer on the GPU); and the cap-session list and the
@@ -870,7 +900,13 @@ deliverables); only the first holds so far:
 - the bake-off has run on the gold set with the D6 criteria note signed
   first, and its report gives the measured baseline (extraction precision and
   recall, checkability F1, JSON validity, memory and latency on the D5
-  machine);
+  machine). The first run (2026-12-02) ran on gold v1.0 with S3 signed
+  first and pinned nothing
+  ([DECISIONS #57](DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)). Under
+  [DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4),
+  the second run's report, with criteria note S4 signed first, gives
+  that baseline on the fresh sealed held-out set that replaces
+  gold v1.0, so this item stays open;
 - a model and its serving runtime are pinned;
 - the operating limits move from provisional to binding where Phase 1
   measured them, including D5's provisional run deadline;

@@ -1,4 +1,4 @@
-Last verified: 2026-12-06, 2128cd3
+Last verified: 2026-12-07, 78baf22
 # Decisions
 
 This file lists the decisions already taken in this repository. A decision is
@@ -78,6 +78,7 @@ process is in [WORKFLOW.md](WORKFLOW.md), the change history is in
 | 55 | D6 criteria note S2: launch line | 2026-10-30 | — (owner) |
 | 56 | D6 criteria note S3: KV cache type and claim-fidelity definitions | 2026-11-22 | — (owner) |
 | 57 | First D6 bake-off run: nothing pinned; D6 to be revisited | 2026-12-06 | — (owner) |
+| 58 | D6 revisited: a second bake-off run under a new criteria note S4 | 2026-12-07 | — (owner) |
 
 ---
 
@@ -1099,6 +1100,98 @@ not repeat it.
 
 ---
 
+## Phase 1 bake-off revisited (2026-12-07)
+
+### 58. D6 revisited: a second bake-off run under a new criteria note S4
+
+- **Context:** The first bake-off run pinned nothing under S3 section 8 rule 5, and the senior
+  sponsor chose option (b), to revisit D6 by a new signed decision
+  ([#57](#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)). S3 cannot govern a
+  second run as it stands. It names gold set v1.0 only, closes the field at three candidates
+  and measures gates A and S on model output alone. After the first run, its "Fixed in advance"
+  rules let a later signed version of the note change only run conditions, bar prompt and label
+  changes made in response to gold-set results unless a fresh held-out set replaces the gold
+  set, and leave anything else to a new signed D6 decision. The signed D6 line also ties a
+  Qwen3.5-4B win to the margin in the note signed before the first run. The tech lead's options
+  memo, kept privately, put fourteen questions, each with a recommended answer.
+- **Decision:** On 2026-12-07 the project owner, in the senior sponsor role, took the new signed
+  D6 decision that rule 5 option (b) calls for, accepting the tech lead's recommended answer to
+  each of the fourteen questions. Each change made after the first run is labelled as such.
+  - Nothing is pinned now, provisionally or otherwise, and no runtime pin is set. The last
+    paragraph of S3 section 8 rule 5 stays in force for the first run's results: as #57 records,
+    a model that failed gate L or gate M is never pinned under S3. The Phase 1 exit items for a
+    pinned model and runtime and for binding operating limits stay open.
+  - Candidates (a change made after the first run): the second run has two, Qwen3-4B (the
+    default) and Qwen3.5-4B. Qwen3-8B is dropped, and no model is added.
+  - Prompts (a change made after the first run): they are redeveloped on non-gold synthetic
+    material only, with development labels that the project owner approves and that are
+    hashed, on both 4B models at a q8_0 KV cache and the run context. The models used are
+    recorded, and the prompts are then frozen and hashed.
+  - Data (a change made after the first run): a fresh, sealed held-out set replaces gold set
+    v1.0 for gating the second run. It keeps the gold-set guide's section 12 mix, holds at
+    least 200 items, has a blind re-label of 40 items at least 7 days after they are drawn,
+    with kappa of at least 0.6, and has a manifest. v1.0 stays sealed.
+  - Every gate threshold, the model share, the score (extraction F1) and the literal case-1
+    margin test are kept as signed. The D6 line's margin clause is amended (a change made
+    after the first run) so that the margin in criteria note S4, signed before the second
+    bake-off run, governs that run. For that run, the D6 line's fallback also uses S4's gates,
+    read as in S3 section 8: the two 4B models are one size class, and Qwen3.5-4B is pinned
+    only if it beats Qwen3-4B by the margin.
+  - S4 fixes the layer at which gate S and Layer B routing are measured: the system boundary
+    (model output plus a domain-scope step), at unchanged thresholds, with the model-only
+    figures reported beside them, if the scope step is ruled on and frozen before any held-out
+    row reaches a model; otherwise model-only. At the system boundary, gate S, routing and
+    margin conditions (3) and (4) are measured after the scope step: a gate change made after
+    the first run.
+  - If a scope step is used (a change made after the first run), it fails closed, is kept
+    separate from checkability, is developed off gold and is deployed with the hash that was
+    measured. The product role rules on it, with the legal role as well where signed D9
+    applies. S4 states, as a re-opening trigger modelled on S3 section 10, that changing the
+    step re-opens gates A and S.
+  - Run conditions (a change made after the first run): the WSL VM's memory and swap values and
+    the context are stated in advance. The output caps are kept unless dev-set evidence
+    gathered before the freeze supports a change; any change applies to every candidate and is
+    disclosed. S4 states them for the second run; S3's run conditions are not amended under
+    rule 5(a).
+  - No development default model is named for Phase 2-3 engineering. Qwen3-4B stays the default
+    candidate under D6, the one Qwen3.5-4B must beat; that is not a pin. Both 4B models stay
+    runnable for engineering.
+  - Phase 2 may proceed with Phase 1 shown as not complete: under W1, D6 gates only the end of
+    Phase 1, and U1, which is signed, gates Phase 2. U1's lease input stays unbound: Phase 2
+    builds the runner but binds no fixed lease length until a pin, or uses a lease that is
+    renewed while the worker lives, as U1 allows.
+  - D5 is not revisited now. If the WSL VM's swapping cannot be stopped without starving the
+    audio pipeline or Windows, D5 is revisited first, before the second run. D5 is also decided
+    before the second run if a measured scope-step time would push a session past the 62.5 s
+    model budget.
+  - Reporting (additions made after the first run): the second run's report adds 95% intervals
+    and, if a scope step is used, recall after the step, both reported and never gated. It also
+    discloses which first-run aggregates the prompt developers saw. Private-individual leaks
+    stay reported in their own row, as in the first run.
+  - If the second run also pins nothing, only limits are set now for the decision that follows:
+    it lowers no threshold of gates A, S or C, moves a gate's measurement layer only before a
+    fresh held-out set reaches a model, keeps gate M's rule that the WSL VM must not swap, and
+    moves the gate T and gate M budgets only through D5. Whether to open a D7 and D9 scope
+    discussion or a wider candidate field is left to that decision; this is a limit, not a next
+    step set in advance.
+  - Criteria note S4 is signed in the senior sponsor role, by the commit that adds it, before
+    any held-out row reaches a model. It fixes the held-out set's name, mix and minimums, its
+    re-label and kappa threshold and its manifest; the prompt and probe hashes; the cap-session
+    list rebuilt from the fresh set, with its re-keyed requests, their hashes and the context
+    derived from them; the scope-step hash, if one is used; the context value, KV type, output
+    caps, timeouts and WSL VM memory and swap values; the leak and routing definitions at the
+    chosen layer; and the re-opening triggers. How S3's other rules apply to the second run,
+    including rule 5's "never pinned" rule and the "Fixed in advance" limits, is not settled
+    here. Under this decision, S4 settles it.
+  - The signature is the commit that adds this entry, made in the senior sponsor role.
+- **Consequence:** Phase 1 stays not complete, with no pinned model. S3 stays as signed: the
+  first run's results stand as recorded in #57. Before any later run the WSL VM swapping is
+  stopped (an owner configuration step). Criteria note S4 is still to be signed; until it is
+  committed, no held-out row reaches a model.
+- **Date:** 2026-12-07 · **Commit:** — (owner)
+
+---
+
 ## Open decisions
 
 These are not settled yet. None is in force. Details are in
@@ -1124,7 +1217,9 @@ These are not settled yet. None is in force. Details are in
   most of them waiting on the partner team (tracked privately).
 - The diarization clustering threshold: keep the 0.65 set in code, or use
   the pyannote 3.1 default ([#53](#53-diarization-uses-pyannote-31-under-the-weights-only-loader)).
-- A new signed D6 decision, which rule 5 option (b) calls for now that the
-  first bake-off run has pinned nothing
-  ([#57](#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)). Any
-  later run first stops the WSL VM swapping.
+- Criteria note S4, which the new D6 decision requires before any held-out
+  row reaches a model
+  ([#58](#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)),
+  and, only if a scope step is used, the product role's ruling on it, with
+  the legal role as well where signed D9 applies. Any later run first stops
+  the WSL VM swapping.
