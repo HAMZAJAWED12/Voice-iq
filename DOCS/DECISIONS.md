@@ -1,4 +1,4 @@
-Last verified: 2026-10-24, 9887e0b
+Last verified: 2026-12-06, 2128cd3
 # Decisions
 
 This file lists the decisions already taken in this repository. A decision is
@@ -77,6 +77,7 @@ process is in [WORKFLOW.md](WORKFLOW.md), the change history is in
 | 54 | D5 run deadline set; D6 criteria note signed | 2026-10-28 | — (owner) |
 | 55 | D6 criteria note S2: launch line | 2026-10-30 | — (owner) |
 | 56 | D6 criteria note S3: KV cache type and claim-fidelity definitions | 2026-11-22 | — (owner) |
+| 57 | First D6 bake-off run: nothing pinned; D6 to be revisited | 2026-12-06 | — (owner) |
 
 ---
 
@@ -1066,6 +1067,38 @@ not repeat it.
 
 ---
 
+## Phase 1 bake-off result (2026-12-06)
+
+### 57. First D6 bake-off run: nothing pinned; D6 to be revisited
+
+- **Context:** The first real bake-off run, `d6-run1-20261202T165058Z`, ran the three candidates
+  (Qwen3-4B, Qwen3.5-4B, Qwen3-8B) under S3, at the context of 17,408 tokens ruled on 2026-12-01
+  (AMB-29), with a q8_0 KV cache, on gold set v1.0 and the prompts frozen in `a67178a`. It started on
+  2026-12-02 at 22:39:29 PKT and ended `done` at 00:23:12 PKT on 2026-12-03 (1 h 43 min 43 s). Its
+  report, written on 2026-12-06, applies section 8's rule 5 (S3): no candidate passes every gate. All
+  three fail gate M (the WSL VM swapped in every attempt; Qwen3-8B's VRAM rise is also over the
+  budget), gate A (routing accuracy 0.510, 0.665 and 0.590 against at least 0.70; Qwen3-4B's recall is
+  also below 0.75) and gate S (12, 12 and 16 high-stakes leaks against at most 2). Qwen3-4B and
+  Qwen3-8B also fail gate T on cap-session output (invalid, or cut off), and Qwen3.5-4B fails gate C.
+  Gates J and L pass for all three, and no output differs between runs (0 of 294 for each).
+- **Decision:** On 2026-12-06 the project owner, in the senior sponsor role, chose rule 5 option (b):
+  D6 is revisited by a new signed decision. Option (a), amending the run conditions within section 8's
+  "Fixed in advance" limits and re-running every candidate, was not taken: gates A and S fail for all
+  three on model or prompt output, and option (a) may change only the runtime build, the context, the
+  KV type, the timeouts or the probe length. Nothing is pinned, and no runtime pin is set. The report
+  proposes no binding value for section 7's per-call timeout or the U1 lease input (it gives measured
+  inputs only), and none is bound. The report (`report-1.json`, SHA-256
+  `c61f069390068ba98adb429a6cadc5a13802993c0b3ef06e044719b1083afb92`) stays private; synthetic outputs
+  may be kept with it (S3 section 9). The signature is the commit that adds this entry, made in the
+  senior sponsor role after the project owner checked the report against section 9 as the tech lead.
+- **Consequence:** Phase 1 has no pinned model. All three candidates failed gate M, and under rule 5
+  a model that failed gate L or gate M is never pinned under this note. The new signed D6 decision,
+  now open, sets the way forward, and the run conditions are not amended. Any later run first stops
+  the WSL VM swapping (an owner configuration step).
+- **Date:** 2026-12-06 · **Commit:** — (owner)
+
+---
+
 ## Open decisions
 
 These are not settled yet. None is in force. Details are in
@@ -1091,3 +1124,7 @@ These are not settled yet. None is in force. Details are in
   most of them waiting on the partner team (tracked privately).
 - The diarization clustering threshold: keep the 0.65 set in code, or use
   the pyannote 3.1 default ([#53](#53-diarization-uses-pyannote-31-under-the-weights-only-loader)).
+- A new signed D6 decision, which rule 5 option (b) calls for now that the
+  first bake-off run has pinned nothing
+  ([#57](#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)). Any
+  later run first stops the WSL VM swapping.

@@ -27,13 +27,17 @@ Acceptance evidence, so one of Phase 1's six plan bullets is done; the
 bake-off harness has milestones H1 to H4b on `main`, and
 H5a too, now complete: its code since pull request #14, and its frozen
 inputs, their hash file and a synthetic dev set since pull request #16.
-H5b is under way: the project owner ruled AMB-29 on 2026-12-01 (the
+H5b is complete: the project owner ruled AMB-29 on 2026-12-01 (the
 run's context is 17,408 tokens for all three candidates), and the cap
 sessions and expected freeze hashes are frozen on gold v1.0 (`e8b76ca`,
-on `main` since pull request #22); the run's entry config,
-the pre-run checklist and the run night are left. The
-fact-check demo, the plan's fallback for 2026-11-30, is also on `main` and
-was accepted by the project owner on 2026-11-28; no bake-off has run.
+on `main` since pull request #22). The first real bake-off run ran on
+the night of 2026-12-02; its report (2026-12-06) pins nothing under
+rule 5, and on 2026-12-06 the senior sponsor chose to revisit D6 by a
+new signed decision, with no runtime pin
+([DECISIONS #57](DOCS/DECISIONS.md#57-first-d6-bake-off-run-nothing-pinned-d6-to-be-revisited)).
+That decision is next; any later run first stops the WSL VM swapping.
+The fact-check demo, the plan's fallback for 2026-11-30, is also on `main` and
+was accepted by the project owner on 2026-11-28.
 A few values are still open (PHASE-0 §8). Live status, progress
 and the next milestone: [`DOCS/FACT-CHECK-AGENT-STATUS.md`](DOCS/FACT-CHECK-AGENT-STATUS.md).
 Decision status lives **only** in the register,
