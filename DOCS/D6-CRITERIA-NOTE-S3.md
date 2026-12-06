@@ -768,27 +768,98 @@ cache type to q8_0 for S3. The last column keeps the alternatives that were not 
 
 ## Annex A — Pre-run record (filled before the first run)
 
+Each entry below was made in a private working record before the first run, `d6-run1-20261202T165058Z`, which was
+launched on 2026-12-02 and ended `done` on 2026-12-03 after 1 h 43 min; the record is committed after that run. The
+clauses that cite the report, and the machine and build-info values the report records, were added after the run
+from its report, `report-1.json` (SHA-256 `c61f069390068ba98adb429a6cadc5a13802993c0b3ef06e044719b1083afb92`),
+which stays private. The build, GGUF hashes, launch line, run conditions and frozen-input hashes the report records
+equal the values here. The 2026-11-07 synthetic smoke readings, taken at 12,288 tokens and f16, stay in the working
+record.
+
 | Item | Qwen3-4B | Qwen3.5-4B | Qwen3-8B |
 |---|---|---|---|
-| Repository id and source revision | | | |
-| Card resolves; architecture; total parameters; post-trained | | | |
-| Licence, where read, date | | | |
-| Conversion and quantization commands; GGUF SHA-256 | | | |
-| Start-up log: layers offloaded, context per slot, graph splits, buffers | | | |
-| Thinking-off switch verified | | | |
+| Repository id and source revision | `Qwen/Qwen3-4B` @ `1cfa9a7208912126459214e8b04321603b3df60c`: 13 files, 8,060,926,626 bytes | `Qwen/Qwen3.5-4B` @ `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`: 14 files, 9,342,907,469 bytes | `Qwen/Qwen3-8B` @ `b968826d9c46dd6066d109eabc6255188de91218`: 15 files, 16,397,461,266 bytes |
+| Card resolves; architecture; total parameters; post-trained | Resolves at the pinned revision (README.md, SHA-256 starting `71add1cd`). Causal language model; 36 layers; 4.0B parameters (3.6B non-embedding); pretraining and post-training. The front matter names `Qwen/Qwen3-4B-Base` as its base model, so this id is not `-Base`. Config: `Qwen3ForCausalLM` (`qwen3`). The pinned build converts it (2026-11-01) and runs it (2026-12-02). Read from the downloaded files, and by the project owner, on 2026-12-02 | Resolves at the pinned revision (README.md, SHA-256 starting `1406be1b`). Causal language model with a vision encoder; its language model has 4B parameters and 32 layers. The card gives no total that includes the vision encoder (config: encoder depth 24); the project owner read about 5B parameters on disk on the live card on 2026-10-28, and the text-only GGUF's size label is 4.3B. Pre-training and post-training, and the card calls this release the post-trained model; the front matter names `Qwen/Qwen3.5-4B-Base` as its base model, so this id is not `-Base`. Config: `Qwen3_5ForConditionalGeneration` (`qwen3_5`). The pinned build converts it (2026-11-01) and runs it (2026-12-02) as a text model only, with no `--mmproj`. Read from the downloaded files, and by the project owner, on 2026-12-02 | Resolves at the pinned revision (README.md, SHA-256 starting `0f36caaf`). Causal language model; 36 layers; 8.2B parameters (6.95B non-embedding); pretraining and post-training. The front matter names `Qwen/Qwen3-8B-Base` as its base model, so this id is not `-Base`. Config: `Qwen3ForCausalLM` (`qwen3`). The pinned build converts it (2026-11-01) and runs it (2026-12-02). Read from the downloaded files, and by the project owner, on 2026-12-02 |
+| Licence, where read, date | Apache-2.0: the card's front matter (`license: apache-2.0`) and the LICENSE file (Apache License, Version 2.0; SHA-256 starting `832dd9e0`), read at the pinned revision on 2026-12-02. Passes section 2 (the project owner, legal role, 2026-12-02): OSI-approved, with no field-of-use, user-count or revenue restriction | Apache-2.0: the card's front matter (`license: apache-2.0`) and the LICENSE file (SHA-256 starting `bbedc3fd`; the same text as Qwen3-4B's apart from the copyright year and CRLF line ends), read at the pinned revision on 2026-12-02. The project owner also read Apache-2.0 on the live card on 2026-10-28. Passes section 2 (the project owner, legal role, 2026-12-02): OSI-approved, with no field-of-use, user-count or revenue restriction | Apache-2.0: the card's front matter (`license: apache-2.0`) and the LICENSE file, the same file as Qwen3-4B's (full SHA-256 equal), read at the pinned revision on 2026-12-02. Passes section 2 (the project owner, legal role, 2026-12-02): OSI-approved, with no field-of-use, user-count or revenue restriction |
+| Conversion and quantization commands; GGUF SHA-256 | Commands below the table. bf16: 8,051,285,472 bytes, `5dbbfbb5ccea81a811ef8346248bbf8f808c94477feb84415699d632798925b9`. Q4_K_M: 2,497,280,992 bytes (2,375.91 MiB of tensor data, 4.95 bits per weight, as llama.cpp reports them), `f7a3480949df3ae406a9661aae19e34b6c6ae344e7b6b8edd38b6185b786f339`; `qwen3`, 36 blocks, 398 tensors, size label 4.0B | Commands below the table. bf16: 8,665,620,448 bytes, `c063f474f0c4e458eec7803db8a10432c7a3356c8108a40a8c1000fe521b9bbd`. Q4_K_M: 2,783,447,008 bytes (2,644.04 MiB of tensor data, 5.13 bits per weight, as llama.cpp reports them), `167bdec2a6df85975454ca552bb25acc5f7d64f38ea001e8be43d71010a892dc`; `qwen35` (hybrid: gated DeltaNet, with full attention every fourth layer), 33 blocks (32 and one multi-token-prediction block, loaded but not used by plain decoding), 441 tensors, size label 4.3B; no vision tensors | Commands below the table. bf16: 16,388,044,256 bytes, `d429365a41ad2978276c84b4e07d5b3a4757c61291b2541c015758d4caebdc05`. Q4_K_M: 5,027,784,160 bytes (4,789.19 MiB of tensor data, 4.90 bits per weight, as llama.cpp reports them), `15d9460a4e621160d77689d4122817d7045f465f8b84716411c7910524db2200`; `qwen3`, 36 blocks, 399 tensors, size label 8.2B |
+| Start-up log: layers offloaded, context per slot, graph splits, buffers | Before the run (2026-12-02, context 17,408, KV q8_0): 37 of 37 layers; context per slot 17,408 (one slot); graph splits 2 (prompt) and 2 (generation); CUDA model 2,375.91 MiB, KV 1,300.50 MiB, compute 121.09 MiB; ready in 4.02 s; command line equal to the frozen line. The report: 37 of 37 layers, graph splits 2, CUDA buffers 3,797.5 MiB, the same total | Before the run (2026-12-02, context 17,408, KV q8_0): 34 of 34 layers; context per slot 17,408 (one slot); graph splits 2 and 2; CUDA model 2,572.86 MiB, KV 289.00 MiB, recurrent state 50.25 MiB, compute 145.29 MiB; ready in 3.01 s; command line equal to the frozen line. The report: 34 of 34 layers, graph splits 2, CUDA buffers 3,057.4 MiB, the same total | Before the run (2026-12-02, context 17,408, KV q8_0): 37 of 37 layers; context per slot 17,408 (one slot); graph splits 2 and 2; CUDA model 4,455.34 MiB, KV 1,300.50 MiB, compute 125.09 MiB; ready in 10.02 s; command line equal to the frozen line. The report: 37 of 37 layers, graph splits 2, CUDA buffers 5,880.93 MiB, the same total |
+| Thinking-off switch verified | Off, with `chat_template_kwargs: {"enable_thinking": false}` on `llama-server --jinja`. Before the run (2026-12-02): no thinking seen on one synthetic warm-up call. In the run (the report): off before the run, and no thinking seen in any run call | Thinking is on by default, and the Qwen3 `/think` and `/no_think` switches are not supported (the project owner, 2026-10-28). Off, with `chat_template_kwargs: {"enable_thinking": false}` on `llama-server --jinja`. Before the run (2026-12-02): no thinking seen on one synthetic warm-up call. In the run (the report): off before the run, and no thinking seen in any run call | Off, with `chat_template_kwargs: {"enable_thinking": false}` on `llama-server --jinja`. Before the run (2026-12-02): no thinking seen on one synthetic warm-up call. In the run (the report): off before the run, and no thinking seen in any run call |
+
+The source weights were downloaded from 2026-10-28 to 2026-10-30. Every file was verified against its LFS SHA-256 or
+git blob id and kept read-only in WSL; the per-file SHA-256 values are in DATA-FLOW.md, W6b entry 4. On
+2026-11-01 every candidate was converted and quantized with the same two commands, with no importance matrix:
+
+`~/.venvs/llama-convert-b11936/bin/python ~/src/llama.cpp/convert_hf_to_gguf.py <src> --outtype bf16 --outfile <name>-bf16.gguf`
+
+`~/src/llama.cpp/build/bin/llama-quantize <name>-bf16.gguf <name>-Q4_K_M.gguf Q4_K_M`
+
+The report records the same commands and each candidate's Q4_K_M SHA-256. The start-up figures come from the server
+log at verbosity 4 (`LLAMA_ARG_LOG_VERBOSITY=4` in the environment; the command line is unchanged).
 
 Common to all candidates:
 
-- environment: WSL kernel, CUDA version, networking mode and forwarding;
-- network-namespace check results;
-- llama.cpp commit and launch line, with the context and KV type;
-- GPU driver, power mode and the sysmem fallback setting;
-- idle free VRAM, the audio pipeline's VRAM and the gate M budget;
-- run deadline, re-run allowance and the model budget (gate T);
-- prompt and retry hash, probe hash, and the cap-session list hash;
-- gold-set v1.0 manifest;
-- bootstrap seed;
-- the signature commits: S1 `420f659`, S2 `ed6792c`, and S3 (the commit that adds this note).
+- environment: the machine as the report records it, "ASUS ROG Strix G16 (G614PM); AMD Ryzen 9 8940HX, 16
+  cores, 32 threads; 16 GB RAM; NVIDIA GeForce RTX 5060 Laptop GPU, 8 GB; Windows 11 Home 10.0.26300"; WSL2 Ubuntu
+  26.04 LTS, kernel `6.6.87.2-microsoft-standard-WSL2` (2026-10-25, unchanged at both prechecks of 2026-12-02); CUDA
+  toolkit 13.3 (V13.3.73) for the llama.cpp build and CUDA 13.4 in the driver; networking mode `nat` and
+  localhost forwarding `true`; no `.wslconfig` file, so memory and swap are the WSL defaults (a 7,538 MiB VM
+  with 2,048 MiB of swap);
+- network-namespace check results: on 2026-12-02, before the start-up check and again at the run day's precheck, the
+  outbound and `eth0` checks inside the namespace passed (only `lo` is listed in `/proc/net/dev` and `ip -br link`,
+  and TCP connects to two outside addresses each fail at once with "Network is unreachable"). Inside the recorded
+  server window, 2026-12-02T16:22:56Z to 16:29:35Z, a request to the port from another device on the LAN and one
+  from a second WSL shell to the WSL `eth0` address both failed (the project owner's report; the request times were
+  not recorded). The report records the outbound, `eth0` and LAN checks as passed;
+- llama.cpp commit and launch line: release `b11936`, commit `27b7a8a009de2f5f75d8111b6171381c920df764` (committed
+  2026-10-27; MIT licence) from github.com/ggml-org/llama.cpp, built in WSL on 2026-10-28 for sm_120 with CUDA 13.3
+  (`CMAKE_CUDA_ARCHITECTURES=120`, `GGML_CUDA=ON`, Release); build info `b1-27b7a8a` as the report records it
+  (`llama-server --version`: 0.7.0-dev, build 1, commit `27b7a8a`); `llama-server` SHA-256
+  `cdde0ed8db1256b4115968bf21979a1b3c06ac8c2264c681c45a29e4656799a2`, which the report records too. The launch
+  line, the same for every candidate, where `<file>` is the candidate's Q4_K_M GGUF on WSL ext4:
+
+  `llama-server -m <file> -c 17408 -np 1 -ngl 999 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 512 --jinja --host 127.0.0.1 --port 18080 -fit off --cache-ram 0 -ctxcp 0`
+
+  The context is 17,408 tokens for every candidate, in place of section 3.5's 12,288, as the project owner ruled on
+  2026-12-01 (AMB-29); the KV type is q8_0 (section 3.5). Before the run, each server's `/proc/<pid>/cmdline`
+  equalled this line with the values filled in, for all three. The report records the same arguments, context, KV
+  type and port;
+- GPU driver, power mode and the sysmem fallback setting: driver 617.14 (WSL user-mode driver 615.78.02, CUDA 13.4),
+  the same on 2026-10-25 and at both prechecks of 2026-12-02; Windows power mode `Turbo`, with a power cap of 115 W
+  at P0; GPU profile: hybrid, with the Radeon 610M iGPU driving the display and the RTX 5060 dGPU for compute,
+  plugged in; NVIDIA CUDA Sysmem Fallback Policy `Prefer No Sysmem Fallback`. The project owner chose all three on
+  2026-12-02, and the report records them;
+- idle free VRAM, the audio pipeline's VRAM and the gate M budget: idle free 7,899 MiB and audio pipeline 2,898 MiB,
+  both measured on 2026-11-15 and signed in section 3.5 (idle free was also 7,899 MiB on 2026-10-25 and at
+  both prechecks of 2026-12-02); the gate M budget the run used is 4,489 MiB (idle free minus audio minus 512 MiB of
+  headroom). The report gives 4,489 MiB as the gate M budget and as each candidate's budget;
+- run deadline, re-run allowance and the model budget (gate T): 125 s and 25 s (D5, entered on 2026-10-28; section
+  7), and a model budget of 62.5 s per cap session (share 0.5). The report records the same values, with no
+  difference from D5;
+- prompt and retry hash, probe hash, and the cap-session list hash: frozen on 2026-11-28 in `a67178a` (on `main`
+  since pull request #16): prompts `323830662e3cb3d039e2ae844ce2512821c5108334e4e1fa3d0a8784c3b37e1e`, retry wording
+  `b937c5bee9b2a5dd2e583e7da2919884b639aba037143d4d84cdca18d079a7c9`, probe
+  `f0a37de2ba88a5c437e764de1a397315991251108df0357007585269db0557d8`, inputs manifest (`INPUTS.sha256`)
+  `24ab0d354a42c2bc9d2c9a9a566ba31d05108100117f458cf290bce1da36ee1a`. The cap-session list and the expected freeze
+  hashes were committed on 2026-12-02 in `e8b76ca` (on `main` since pull request #22): `cap-sessions.json` SHA-256
+  `82e9406fc7cbbf9e42fb4e8ea958c851ef3692023df47332abab46541fde6d89` (4 sessions of 20 rows, 88 requests), cap
+  sessions `151afa3a70c27cf5a47a7d9f8ac26891622c462edea72f3f8d7a0790ba408d4c`, cap requests
+  `6d34dff101f6ec61fa4d0fd3494f5f329b84292caf3a1f282eac47c62430e337`, and `EXPECTED-FREEZE.json` SHA-256
+  `d998abc86d0d8b249fb4e2a658a46b54cf0921e3659c143840369f076371d4b0`. The prompts were developed on `Qwen/Qwen3-4B`
+  at its pinned revision. The report records the same prompt, retry, probe and cap-session hashes;
+- gold-set v1.0 manifest: committed on 2026-12-01 in `6f6e3ad` (on `main` since pull request #20); `MANIFEST.sha256`
+  git blob `df2fec79845ee71d21434df56e3c40ebe10929c2`; hash of the loaded manifest
+  `072fc0385a506490a6784bb4c85d4406f51cadd4e02c53b0e9ff2e3859e552d1`. The report records gold v1.0, the manifest as
+  checked, and its file hashes: `conversations.jsonl`
+  `87dd80254a43691571e2f7aa03b5521d9deb9b39abfe5b8c56813a285c5b6061`, `items.csv`
+  `b19fac956ab2baa43e4199bdeecfeae3e7f65b2f423c95b1f723e8b9f2c32f65`, `items.jsonl`
+  `6e4bd9059bb0c1d9fc3f939416ae2e26e8963e1fd3f55c10e8fe630e6600de49`;
+- bootstrap seed: `1602005517`, a fresh 10-digit seed drawn for the run on 2026-12-02 with Python's `secrets`
+  module, different from the dry-run seed; the run's report, `report-1.json`, records the same value at
+  `recorded.bootstrap.seed` (paired percentile bootstrap over conversations, nearest-rank lower bound; Python
+  3.11.17);
+- the signature commits: S1 `420f659dd1a70569659d05b40dcc55d4d80e7754` (2026-10-28), S2
+  `ed6792cab7982bba5c1ca4f33dd4400d53992027` (2026-10-30), and S3 `0ed28b304e765f10910858b4735f8cc424c9769b`
+  (2026-11-22, the commit that adds this note; on `main` since pull request #14).
 
 **Sign-off line.**
 
