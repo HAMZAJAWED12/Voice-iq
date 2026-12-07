@@ -21,7 +21,7 @@ build
 dist
 
 # Local virtualenvs
-.venv
+.venv*
 venv
 env
 
@@ -43,7 +43,7 @@ data/
 *.sqlite
 *.sqlite3
 
-# Jobs / large media (only pipeline image needs these)
+# Jobs / large media (not used by the insight image)
 sample.wav
 *.mp3
 *.wav
