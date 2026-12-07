@@ -1,10 +1,13 @@
-Last verified: 2026-12-06, 2128cd3
+Last verified: 2026-12-07, 71a8d74
 # Architecture
 
 This document describes the code structure of VoiceIQ at commit
-`2128cd3`, the merge commit of pull request #23, which merged one docs
-commit (`d6f1093`) into `main` at `3605f7a`, the merge commit of pull
-request #22, which merged
+`71a8d74`, the merge commit of pull request #25, which merged one docs
+commit (`8eea666`) into `main` at `78baf22`, the merge commit of pull
+request #24, which merged three docs commits (`74c6146`, `a7f4291`,
+`fa4f1b1`) into `main` at `2128cd3`, the merge commit of pull request
+#23, which merged one docs commit (`d6f1093`) into `main` at
+`3605f7a`, the merge commit of pull request #22, which merged
 `b261ed4`, `e8b76ca` and their docs (`f4d9758`) into `main` at
 `626dca4`, the merge commit of pull request #21, which merged one
 docs commit
@@ -29,7 +32,7 @@ becomes a plain comment, and two tests change. `e8b76ca` adds the gold
 freeze files `cap-sessions.json` and `EXPECTED-FREEZE.json` to
 `app/evaluation/frozen/` and changes its README. Outside
 `app/evaluation/gold/v1.0/`, the gold README, the four files `b261ed4`
-changes and the three `e8b76ca` changes, `app/` at `2128cd3` (as at
+changes and the three `e8b76ca` changes, `app/` at `71a8d74` (as at
 `3605f7a`) equals `a67178a`'s.
 Pull request #14 (`bec15ec`) merged H5a's code, the claim-fidelity
 metrics, a first part of H5b and the fact-check demo, all under
@@ -169,7 +172,12 @@ Four parts sit outside the request path:
   `nvidia-smi` had run through it. The first real bake-off run followed
   on 2026-12-02; its report (2026-12-06) pins nothing under rule 5
   ([DECISIONS.md](DECISIONS.md) #57); neither the run's records nor the
-  report is in the repository. The frozen inputs that need no gold data
+  report is in the repository. On 2026-12-07 the senior sponsor took
+  the new signed D6 decision that rule 5 option (b) calls for
+  ([DECISIONS.md](DECISIONS.md) #58): a second run, with two
+  candidates, on a fresh sealed held-out set in place of gold v1.0,
+  under criteria note S4, which is still to be signed. The frozen
+  inputs that need no gold data
   are in `app/evaluation/frozen/`
   (`a67178a`): five prompt files under `prompts/` (the extraction prompt
   set, the reasoning-probe prompt and the retry wording), `probe.json`,
@@ -715,7 +723,7 @@ silent, and missing tables are created.
 ## 9. Sprint 7 fact-check agent — planned, not built
 
 **Everything in this section is planned, not built.** No code of the
-fact-check agent exists at `2128cd3`. A search of `app/` at `efb1f03` found
+fact-check agent exists at `71a8d74`. A search of `app/` at `efb1f03` found
 no `/v2` route, no `fact_check_report` key and no `factcheck_agent_*` table;
 since then only `app/evaluation/` has changed, and its `bakeoff/` and `demo/`
 hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s. `a67178a`,
@@ -727,7 +735,7 @@ merged by pull request #22 (`3605f7a`), changes only a constant and
 comments in two harness modules (`report.py` and `client.py`) and two
 of their tests; and `e8b76ca`, merged by the same pull request, adds
 only the two gold freeze files in `app/evaluation/frozen/` and changes
-its README. Outside them, `app/` at `2128cd3` equals `a67178a`'s.
+its README. Outside them, `app/` at `71a8d74` equals `a67178a`'s.
 The Phase 1 bake-off harness and the demo (section 2) are evaluation
 tooling, and the Sprint 7 diarization fixes (`9887e0b`, `670b4de`) change
 an existing service; none of them is part of the agent.

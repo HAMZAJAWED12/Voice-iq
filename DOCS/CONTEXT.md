@@ -1,4 +1,4 @@
-Last verified: 2026-12-07, 78baf22
+Last verified: 2026-12-07, 71a8d74
 # Project Context
 
 Background for people joining, reviewing or sponsoring VoiceIQ: what the
@@ -115,7 +115,8 @@ are commit dates; some ranges overlap.
 | 2026-12-01 | The gold set frozen as v1.0 (200 synthetic items), after the project owner's blind re-label of 40 of them, merged into `main` with the docs that record it and pull request #19 (`408c2ea`) by pull request #20 (`29775cd`); the project owner confirmed that it meets the first Phase 1 item in the status doc's Acceptance evidence (the gold set frozen and versioned, with its intra-rater agreement reported); the docs that record pull request #20 and that confirmation (`1b62449`), merged into `main` by pull request #21 (`626dca4`); and the project owner's ruling of AMB-29, which sets the run's context at 17,408 tokens for all three candidates. | `6f6e3ad` to `626dca4` |
 | 2026-12-02 | AMB-29 closed in the harness (`b261ed4`), and the cap sessions and the expected freeze hashes frozen on gold v1.0, harness milestone H5b's freeze on gold (`e8b76ca`), merged into `main` with the docs that record them and pull request #21 (`f4d9758`) by pull request #22 (`3605f7a`). | `b261ed4` to `3605f7a` |
 | 2026-12-02 | The docs that record pull request #22 (`d6f1093`), merged into `main` by pull request #23 (`2128cd3`); the first real bake-off run, on the night of 2026-12-02; its report (2026-12-06), which pins nothing under rule 5; and the senior sponsor's choice, on 2026-12-06, to revisit D6 by a new signed decision, with no runtime pin. | `d6f1093` to `2128cd3` |
-| 2026-12-06 | The docs that record pull request #23, the first real bake-off run, its report and the senior sponsor's choice to revisit D6 (`74c6146`), with two fix-ups (`a7f4291`, `fa4f1b1`), merged into `main` by pull request #24 (`78baf22`); and the new signed D6 decision of 2026-12-07 ([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)): nothing pinned now, and a second bake-off run with Qwen3-4B and Qwen3.5-4B only (Qwen3-8B dropped), on prompts redeveloped on non-gold synthetic material only and gated on a fresh sealed held-out set in place of gold v1.0, under criteria note S4. | `74c6146` to `78baf22` |
+| 2026-12-06 | The docs that record pull request #23, the first real bake-off run, its report and the senior sponsor's choice to revisit D6 (`74c6146`), with two fix-ups (`a7f4291`, `fa4f1b1`), merged into `main` by pull request #24 (`78baf22`); and the new signed D6 decision of 2026-12-07 ([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)): nothing pinned now, and a second bake-off run with Qwen3-4B and Qwen3.5-4B only (Qwen3-8B dropped), on prompts redeveloped on non-gold synthetic material only and gated on a fresh sealed held-out set in place of gold v1.0, under criteria note S4, still to be signed. | `74c6146` to `78baf22` |
+| 2026-12-07 | The new signed D6 decision ([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)), with the docs that record it and pull request #24 (`8eea666`), merged into `main` by pull request #25 (`71a8d74`). | `8eea666` to `71a8d74` |
 
 Sprint and tier labels come from commit subjects and from the sprint table
 that CLAUDE.md held until `0ea4ddd`. The historical Sprint 1-4 view is
@@ -214,7 +215,8 @@ pins nothing under rule 5 of the signed D6 criteria note, and on
 2026-12-06 the senior sponsor chose to revisit D6 by a new signed
 decision, with no runtime pin ([DECISIONS.md](DECISIONS.md) #57).
 On 2026-12-07 the senior sponsor took that decision
-([DECISIONS.md](DECISIONS.md) #58): nothing pinned now, and a second
+([DECISIONS.md](DECISIONS.md) #58; `8eea666`, merged into `main` by
+pull request #25, `71a8d74`): nothing pinned now, and a second
 bake-off run with Qwen3-4B and Qwen3.5-4B only (Qwen3-8B dropped), on
 prompts redeveloped on non-gold synthetic material only and gated on a
 fresh sealed held-out set in place of gold v1.0. Phase 2 may proceed
