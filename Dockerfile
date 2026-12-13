@@ -5,20 +5,20 @@
 #   1. `builder` compiles wheels from requirements-insight.txt.
 #   2. `runtime` is a slim image carrying the wheels + app source.
 #
-# This image runs `app.insight_main:app`, exposing the insight + fact-check
-# routes plus the ops endpoints. The audio pipeline (`/v1/process-audio`)
-# requires torch / whisper / pyannote and is intentionally NOT included —
-# that ships as a separate full-pipeline image (deferred task).
+# This image runs `app.insight_main:app`: the insight, fact-check and Agent
+# Brain routes plus the ops endpoints. The audio pipeline (`/v1/process-audio`)
+# needs torch / whisper / pyannote and is intentionally NOT included; there
+# is no full-pipeline image yet (deferred task).
 #
-# Mount a host volume at /app/data to persist the SQLite file across runs.
-#
-# Build:
+# The image defaults to production: /docs, /redoc and /openapi.json are off,
+# and protected routes return 503 until VOICEIQ_API_KEYS is set.
 #   docker build -t voiceiq-insight:dev .
-#
-# Run:
-#   docker run --rm -p 8888:8888 -v "$(pwd)/data:/app/data" voiceiq-insight:dev
-#
-# Then visit http://localhost:8888/docs
+#   docker run --rm -p 127.0.0.1:8888:8888 -v voiceiq-data:/app/data -e VOICEIQ_API_KEYS=CHANGE-ME voiceiq-insight:dev
+# Replace CHANGE-ME with a long random key of your own (see Secrets handling in DOCS/SECURITY.md) and send it in the X-API-Key header
+# (/healthz, /readyz and /version need none). The named volume voiceiq-data
+# keeps the SQLite file (remove it with `docker volume rm voiceiq-data`); a host
+# folder mounted at /app/data must be writable by the non-root `app` user. For /docs,
+# use docker compose (see docker-compose.yml) or add -e VOICEIQ_ENVIRONMENT=development.
 # =============================================================================
 
 ARG PYTHON_VERSION=3.11

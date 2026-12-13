@@ -5,7 +5,7 @@ callback-content facts re-verified against the code 2026-10-11; currency
 provider changed to open.er-api.com 2026-10-17; fact-check default and
 reply encoding made precise 2026-10-19; diarization model changed to
 pyannote 3.1 2026-10-24, and its Hugging Face login removed the same
-day. Companion to
+day; the API docs pages' browser-side asset loads added 2026-12-07. Companion to
 [SECURITY-HARDENING-PLAN.md](SECURITY-HARDENING-PLAN.md).
 
 This document enumerates every point where VoiceIQ transmits data to a
@@ -23,8 +23,9 @@ the SQLite database are all processed and stored locally.
 | Java Action Layer callback | only the opt-in `/v1/process-audio` Agent Brain stage (`VOICEIQ_AGENT_BRAIN_AUTO_RUN=true`); the internal Agent Brain route never calls out | your own Java service | off unless auto-run + URL + secret set |
 | Model weights + Hugging Face checks | first load of an ML service in each process (full pipeline only) | openaipublic.azureedge.net (Whisper), huggingface.co (pyannote, Transformers, sentence-transformers) | on (weights cached; see §3) |
 | Fact-check agent model weights (Phase 1 bake-off) | manual provisioning by the operator, once per pinned revision; never by the service | huggingface.co (`Qwen/Qwen3-4B`, `Qwen/Qwen3.5-4B`, `Qwen/Qwen3-8B`) | manual; no call content (§4) |
+| API docs pages (browser side) | a person opens `/docs` or `/redoc` in a browser | the **browser**, not the service, loads the Swagger UI and ReDoc scripts and styles from `cdn.jsdelivr.net`, ReDoc's web fonts from `fonts.googleapis.com` and `fonts.gstatic.com`, and a favicon from `fastapi.tiangolo.com` (FastAPI 0.115.6 defaults); no call content | on outside production (`VOICEIQ_ENVIRONMENT=production` hides both pages) |
 
-Nothing else egresses. No telemetry, no analytics, no error reporting SaaS.
+Nothing else egresses from the service. No telemetry, no analytics, no error reporting SaaS.
 
 ---
 

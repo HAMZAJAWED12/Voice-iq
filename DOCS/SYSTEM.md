@@ -1,4 +1,4 @@
-Last verified: 2026-11-28, fd6f127
+Last verified: 2026-12-07, 25a0aab
 # System: Runtime View
 
 This page covers how VoiceIQ runs: the two entrypoints, the Docker image, configuration, where data is stored, which outside services it calls, logging and CI. It does not cover:
@@ -25,8 +25,8 @@ The repository has two FastAPI applications. They share the same settings, datab
 | `GET /healthz`, `GET /readyz`, `GET /version` (no API key needed) | `app/main.py:75-91`. `/readyz` checks the database and that `ffmpeg` is on PATH | `app/insight_main.py:86-102`. `/readyz` checks the database only |
 | `/docs`, `/redoc`, `/openapi.json` | Served unless `VOICEIQ_ENVIRONMENT=production` (`app/main.py:47-52`) | Same rule (`app/insight_main.py:58-63`) |
 | On startup (`lifespan`) | Applies the log level (`configure_logging`), creates missing tables, then runs the retention sweep once and starts the hourly one (`app/main.py:32-42`) | Same (`app/insight_main.py:45-53`) |
-| Dependencies | `requirements.txt` (torch, Whisper, pyannote, Transformers) plus `ffmpeg` on PATH (`README.md:66-69`) | `requirements-insight.txt` only |
-| `.env` loading | `load_dotenv()` is imported and called unconditionally (`app/main.py:11, :26`) | `load_dotenv()` is used only if python-dotenv is installed (`app/insight_main.py:20-40`) |
+| Dependencies | `requirements.txt` (torch, Whisper, pyannote, Transformers), the spaCy model `en_core_web_sm` (no requirements file declares it) and `ffmpeg` on PATH (`README.md:113-122`) | `requirements-insight.txt` only |
+| `.env` loading | `load_dotenv()` is imported and called unconditionally (`app/main.py:11, :26`) | `load_dotenv()` is called through a guarded import with a no-op fallback (`app/insight_main.py:20-40`); python-dotenv is present in practice, because pydantic-settings depends on it |
 
 **Request path.** For POST, PUT and PATCH requests under `/v1/insights`, `/v1/fact-check`, `/internal/v1/agent-brain` and, on `app.main`, `/v1/process-audio`, the middleware runs the API-key check and then the Content-Length check before routing and before the body reaches the app, with the same status and detail as the router dependencies. A refusal carries `Connection: close`; a request that passes has its body bytes counted, and a body longer than its declared length gets 413 (`app/security/request_guard.py:38-101`). The router dependencies then run as before. Design and order: [ARCHITECTURE.md](ARCHITECTURE.md) §3.
 
@@ -41,10 +41,10 @@ Sprint 7 parts that would add runtime pieces (for example `/v2` routes or a job 
 | How it is started | Entrypoint | Port | Source |
 |---|---|---|---|
 | Docker image / `docker compose` | `app.insight_main` | 8888 (`EXPOSE`, `CMD`, healthcheck; compose publishes `127.0.0.1:8888:8888`, loopback only) | `Dockerfile:83-89`, `docker-compose.yml:28-29` |
-| README light quick start | `app.insight_main` | 8888 | `README.md:59` |
-| README full-pipeline quick start | `app.main` | 8000 | `README.md:69-71` |
+| README light quick start | `app.insight_main` | 8888 | `README.md:70, :78` |
+| README full-pipeline quick start | `app.main` | 8000 | `README.md:124, :130` |
 
-The module docstring in `app/insight_main.py:11-15` still says port 8000, including for the Docker run. The Dockerfile actually uses 8888.
+The module docstring in `app/insight_main.py:11-15` uses the same port, 8888, for the local and the Docker run.
 
 ---
 
@@ -173,8 +173,8 @@ The light image loads no models.
 
 | Model | Where it is cached |
 |---|---|
-| Whisper `base` (`app/routes/process_audio.py:249`) | Whisper's default download folder; the code passes no `download_root` (`app/services/asr_service.py:37`). [DATA-FLOW.md](DATA-FLOW.md) §3 gives the path as `~/.cache/whisper`. Each process also keeps loaded models in memory (`asr_service.py:7`) |
-| Hugging Face models: `pyannote/speaker-diarization-3.1` (with `pyannote/segmentation-3.0` and `pyannote/wespeaker-voxceleb-resnet34-LM`), `cardiffnlp/twitter-roberta-base-sentiment-latest`, `facebook/bart-large-mnli`, `sshleifer/distilbart-cnn-12-6`, `sentence-transformers/all-MiniLM-L6-v2` | The Hugging Face libraries' default cache; pyannote keeps its models in its own cache, `~/.cache/torch/pyannote` unless `PYANNOTE_CACHE` is set. The repository sets no cache path (`diarization_service.py:77`, `sentiment_service.py:31`, `topic_service.py:34-36`, `summary_service.py:27-29`, `keyword_service.py:26`) |
+| Whisper `base` (`app/routes/process_audio.py:249`) | Whisper's default download folder; the code passes no `download_root` (`app/services/asr_service.py:37`). [DATA-FLOW.md](DATA-FLOW.md) §3 gives the path as `~/.cache/whisper`; Whisper uses `whisper` under `XDG_CACHE_HOME` instead when that is set. Each process also keeps loaded models in memory (`asr_service.py:7`) |
+| Hugging Face models: `pyannote/speaker-diarization-3.1` (with `pyannote/segmentation-3.0` and `pyannote/wespeaker-voxceleb-resnet34-LM`), `cardiffnlp/twitter-roberta-base-sentiment-latest`, `facebook/bart-large-mnli`, `sshleifer/distilbart-cnn-12-6`, `sentence-transformers/all-MiniLM-L6-v2` | The Hugging Face libraries' default cache, `~/.cache/huggingface` unless `HF_HOME` or `XDG_CACHE_HOME` is set; pyannote keeps its models in its own cache, `~/.cache/torch/pyannote` unless `PYANNOTE_CACHE` is set. The repository sets no cache path (`diarization_service.py:77`, `sentiment_service.py:31`, `topic_service.py:34-36`, `summary_service.py:27-29`, `keyword_service.py:26`) |
 | spaCy `en_core_web_sm` | Loaded with `spacy.load`, which does not download it (`app/services/keyword_service.py:20`). It must be installed separately as a Python package; no requirements file declares it |
 
 ---
@@ -188,6 +188,7 @@ There is one line per service below. [DATA-FLOW.md](DATA-FLOW.md) has the full d
 | Model hosts (Whisper's public download host, Hugging Face) | `app.main` only | Weights are fetched when a model is first loaded and is not already cached. No call content is sent. Cache and network behaviour: [DATA-FLOW.md](DATA-FLOW.md) §3 |
 | Fact-check providers (open.er-api.com, CoinGecko, OpenWeather, Alpha Vantage, Wikipedia REST) | Both entrypoints | Called by `POST /v1/fact-check`, and by `/v1/process-audio` only when fact-checking is requested (`?fact_check=true`, or `VOICEIQ_FACTCHECK_AUTO_ENRICH=true` when the query value is omitted; `app/utils/factcheck_gate.py:36-38`). Only short claim subjects are sent; at most 25 claims per run, and no new check after 20 seconds by default. OpenWeather and Alpha Vantage need keys. The currency provider, open.er-api.com (ExchangeRate-API open access), needs no key and receives only the base currency code; each base is fetched at most once an hour per client, so currency claims can be verified (`source_clients/forex_client.py`; `45a5b22`) |
 | Java Action Layer callback | `app.main` only (the Agent Brain stage of the pipeline) | Sent only when `VOICEIQ_AGENT_BRAIN_AUTO_RUN=true`, both URL and secret are set, and at least one recommendation meets `VOICEIQ_AGENT_MIN_CONFIDENCE` (`app/pipeline/orchestrator.py:828-841`). It is an HMAC-signed POST, sent outside the request path. The contract is in [JAVA-CALLBACK-V2.md](JAVA-CALLBACK-V2.md) |
+| API docs page assets (cdn.jsdelivr.net, Google Fonts, fastapi.tiangolo.com) | The reader's browser, not the service (both entrypoints serve the pages outside production) | Opening `/docs` or `/redoc` makes the browser load the Swagger UI and ReDoc scripts, styles, fonts and favicon from these hosts (FastAPI 0.115.6 defaults). No call content is sent. Detail: [DATA-FLOW.md](DATA-FLOW.md), Summary |
 
 ---
 
@@ -217,11 +218,11 @@ CI is defined in `.github/workflows/test.yml` and runs on pushes to `main` and o
 
 | Job | Python | What it runs |
 |---|---|---|
-| `lint` ("Lint, types, secrets") | 3.11 | Installs `requirements-insight.txt`, ruff 0.7.4 and mypy 1.13.0. Then runs `ruff check .` and `mypy --ignore-missing-imports --check-untyped-defs app/insights/ app/agent_brain/ app/utils/ app/security/` (`app/utils/` and `app/security/` joined the gate after `2966527`). It downloads the gitleaks 8.21.2 archive and the release's checksums file, checks the archive with `sha256sum --check` and installs it only on a match, in a step that runs with `set -euo pipefail` (`:37-48`, `c661bad`). It then runs `gitleaks dir . --no-banner --redact` (`:53-54`). Job: `:10-54` |
+| `lint` ("Lint, types, secrets") | 3.11 | Installs `requirements-insight.txt`, ruff 0.7.4 and mypy 1.13.0. Then runs `ruff check .` and `mypy --ignore-missing-imports --check-untyped-defs app/insights/ app/agent_brain/ app/utils/ app/security/` (`app/utils/` and `app/security/` joined the gate in `6aa8990`). It downloads the gitleaks 8.21.2 archive and the release's checksums file, checks the archive with `sha256sum --check` and installs it only on a match, in a step that runs with `set -euo pipefail` (`:37-48`, `c661bad`). It then runs `gitleaks dir . --no-banner --redact` (`:53-54`). Job: `:10-54` |
 | `test` ("Run Insight Service unit tests") | 3.10 and 3.11 (matrix) | Installs `requirements-insight.txt` only, then runs `pytest -v app/insights/tests/ app/agent_brain/tests/` with `PYTHONPATH=.`. On failure, the end of the output is posted as an `::error::` annotation (`:56-100`) |
 
 - **Expected test result:** 1793 passed and 2 skipped on the light stack, measured 2026-10-24 at `670b4de`. The skips are `app/insights/tests/test_model_load_concurrency.py`, a 3-test module that needs the ML libraries, and `test_the_allowlisted_names_are_the_real_classes` in `app/insights/tests/test_diarization_service.py` ([CLAUDE.md](../CLAUDE.md), "One test lane").
 - **Not in CI:** a Docker build, the heavy ML stack, the legacy top-level `tests/` folder, and the tests and a mypy run of the D6 bake-off harness and the fact-check demo in `app/evaluation/` (checked 2026-11-28 at `9aabbff`, with all of H5a and the demo on `main`), which CI's `ruff check .` does lint (test.yml's pytest and mypy paths leave them out; for the harness, [D6-CRITERIA-NOTE-S2.md](D6-CRITERIA-NOTE-S2.md) section 11 item 9; local commands in [WORKFLOW.md](WORKFLOW.md#the-bake-off-harness-tests)).
 - **Tool settings:** ruff and mypy are configured in `pyproject.toml`: line length 120, target `py310`, and the pydantic mypy plugin.
-- **Python versions in use:** Docker 3.11, CI 3.10 and 3.11, README "Python 3.10+" (`README.md:66`).
+- **Python versions in use:** Docker 3.11, CI 3.10 and 3.11. The README gives Python 3.10 to 3.14 for the lightweight service and tests and 3.10 to 3.12 for the full pipeline (`README.md:59-60`).
 - **Before a commit:** pre-commit hooks run locally: ruff, ruff-format, three hygiene hooks run through `python -m` (`7b25b3f`), and gitleaks (`.pre-commit-config.yaml`). How to use them is in [WORKFLOW.md](WORKFLOW.md).

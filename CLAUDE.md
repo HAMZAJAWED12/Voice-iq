@@ -320,7 +320,7 @@ turned out to be. Wave E was deferred from the original Tier 3 pass.
 
 ### Other candidates
 
-- Docker: harden the existing Dockerfile, add docker-compose, document local-run flow.
+- Docker: a full-pipeline image for `app.main` (the light image, compose and the README local-run steps already exist).
 - CHANGELOG: start a `CHANGELOG.md` with the Sprint 1–4 history backfilled.
 - New engine: e.g., a Trust Engine, a Persona Engine, or a Conversation Quality Engine — would follow the same pattern as `escalation_engine.py` and `inconsistency_engine.py`.
 

@@ -1,18 +1,18 @@
 """Standalone FastAPI entrypoint for the Insight Service.
 
-Mounts only the `/insights/*` routes plus the ops endpoints, so the
-container image does not need to carry the heavy audio-processing stack
-(torch, whisper, pyannote, librosa, soundfile, ...).
+Mounts the `/v1/insights`, `/v1/fact-check` and `/internal/v1/agent-brain`
+routes plus the ops endpoints, so the container image does not need the
+heavy audio-processing stack (torch, whisper, pyannote, librosa, soundfile, ...).
 
 The full pipeline lives in `app.main`, which additionally wires
-`/v1/process-audio` and friends. Use that entrypoint when you also need
-ASR / diarization in the same image.
+`/v1/process-audio`. Use that entrypoint when you also need ASR /
+diarization; there is no container image for it yet.
 
 Run locally:
-    uvicorn app.insight_main:app --reload --port 8000
+    uvicorn app.insight_main:app --reload --port 8888
 
 Run in Docker (this is what the bundled Dockerfile invokes):
-    uvicorn app.insight_main:app --host 0.0.0.0 --port 8000
+    uvicorn app.insight_main:app --host 0.0.0.0 --port 8888
 """
 
 from contextlib import asynccontextmanager
