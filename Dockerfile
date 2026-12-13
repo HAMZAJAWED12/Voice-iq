@@ -14,7 +14,7 @@
 # and protected routes return 503 until VOICEIQ_API_KEYS is set.
 #   docker build -t voiceiq-insight:dev .
 #   docker run --rm -p 127.0.0.1:8888:8888 -v voiceiq-data:/app/data -e VOICEIQ_API_KEYS=CHANGE-ME voiceiq-insight:dev
-# Replace CHANGE-ME with your own key and send it in the X-API-Key header
+# Replace CHANGE-ME with a long random key of your own (see Secrets handling in DOCS/SECURITY.md) and send it in the X-API-Key header
 # (/healthz, /readyz and /version need none). The named volume voiceiq-data
 # keeps the SQLite file (remove it with `docker volume rm voiceiq-data`); a host
 # folder mounted at /app/data must be writable by the non-root `app` user. For /docs,

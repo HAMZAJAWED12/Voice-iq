@@ -10,7 +10,7 @@
 # Requires `.env` in the repo root: `cp .env.example .env`. The template sets
 # VOICEIQ_ENVIRONMENT=development, overriding the image's production default:
 # /docs is served and API-key checks are off while VOICEIQ_API_KEYS is empty.
-# Set VOICEIQ_ENVIRONMENT=production and VOICEIQ_API_KEYS before serving anyone else. Empty fact-check keys are fine (SOURCE_UNAVAILABLE).
+# Set VOICEIQ_ENVIRONMENT=production and VOICEIQ_API_KEYS (a long random value; see Secrets handling in DOCS/SECURITY.md) before serving anyone else. Empty fact-check keys are fine (SOURCE_UNAVAILABLE).
 # =============================================================================
 
 services:
