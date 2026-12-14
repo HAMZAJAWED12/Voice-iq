@@ -1,10 +1,10 @@
-# VoiceIQ Insight Service — Developer Handoff Documentation
+# VoiceIQ Documentation
 
-> Historical snapshot — Sprint 1–4 handoff. Current state: [`CLAUDE.md`](../CLAUDE.md), [`README.md`](../README.md), [`DOCS/FACT-CHECK-AGENT-STATUS.md`](FACT-CHECK-AGENT-STATUS.md).
+> Start page of the VoiceIQ docs. The first table below lists the maintained documents; nine of them (CONTEXT, EXPLANATION, ARCHITECTURE, SYSTEM, FEATURES, SECURITY, DECISIONS, WORKFLOW and CHANGES) name, on their first line, the date and commit they were last verified against the repository. Files 01–10 are frozen Sprint 1–4 snapshots, kept for history; they are not current. Current state: [`README.md`](../README.md#project-status) (*Project status*), [`DOCS/FACT-CHECK-AGENT-STATUS.md`](FACT-CHECK-AGENT-STATUS.md), and [`CLAUDE.md`](../CLAUDE.md) for AI assistants. New to the project? See [Where to start](#where-to-start).
 
 ## Current documents (maintained)
 
-Files 01–10 below are the frozen Sprint 1–4 handoff. These are kept current:
+These documents are kept current (files 01–10, further down, are the frozen Sprint 1–4 handoff):
 
 | File | Purpose |
 |------|---------|
@@ -29,9 +29,9 @@ Files 01–10 below are the frozen Sprint 1–4 handoff. These are kept current:
 
 ## Sprint 1–4 handoff package
 
-This `DOCS/` folder is the canonical handoff package for the **VoiceIQ Insight Service**. It documents the system as it currently exists in this repository — every engine, every model, every endpoint, every persistence and configuration knob, every test, every container concern. It does **not** contain forward-looking roadmap items or speculative work; that is intentional and is left for the receiving developer to define.
+Files 01–10 were the canonical handoff package for the **VoiceIQ Insight Service** at the end of Sprint 4. They documented the system as it existed then — every engine, every model, every endpoint, every persistence and configuration knob, every test, every container concern. They did **not** contain forward-looking roadmap items or speculative work; that was intentional and was left for the receiving developer to define.
 
-The documentation is organised so it can be read top-to-bottom by a senior engineer joining the project, or used as a reference once the codebase is loaded.
+Files 01–10 were organised so they could be read top-to-bottom by a senior engineer joining the project at the end of Sprint 4, or used as a reference once the codebase was loaded. To start today, use *Where to start* below.
 
 | # | File | Purpose |
 |---|------|---------|
@@ -43,11 +43,15 @@ The documentation is organised so it can be read top-to-bottom by a senior engin
 | 06 | [`06-persistence-and-config.md`](06-persistence-and-config.md) | Settings system, environment variables, SQLAlchemy engine wiring, ORM model, repository contract, schema bootstrapping. |
 | 07 | [`07-developer-setup.md`](07-developer-setup.md) | Cloning, Python environment, dependency install, running locally with `uvicorn`, hitting the service from Postman, Swagger UI. |
 | 08 | [`08-deployment.md`](08-deployment.md) | Multi-stage Dockerfile, build and run commands, healthcheck, volume mounting, environment overrides for staging/prod. |
-| 09 | [`09-testing.md`](09-testing.md) | Test layout, fixtures, what each test asserts, how to run the suite, current pass count. |
-| 10 | [`10-current-status.md`](10-current-status.md) | Sprint-by-sprint history of what has been delivered and is currently on disk, including the most recently shipped Inconsistency Engine. |
+| 09 | [`09-testing.md`](09-testing.md) | Test layout, fixtures, what each test asserts, how to run the suite, and the pass count at the end of Sprint 4. |
+| 10 | [`10-current-status.md`](10-current-status.md) | Sprint-by-sprint history of what had been delivered by the end of Sprint 4, including the escalation and inconsistency engines added in Sprint 2. |
 
-## How to use this package
+## Where to start
 
-If you are picking up the project, start with `01-overview.md` and read sequentially. Sections 02–04 are the architectural and engine-level reference, sections 05–06 are the operational contract, sections 07–09 are the developer hand-loop, and section 10 is the current ship state.
+New to the project? Read in this order:
 
-Every claim in these documents is derived from the source files in `app/insights/` as they exist on this branch. Where a path is referenced (e.g. `app/insights/core/escalation_engine.py`) the file is present and current. Where a threshold or score cap is quoted, the value is the value in code, not in design notes.
+1. [`README.md`](../README.md): what the service does, how to run it, and its [*Project status*](../README.md#project-status).
+2. [`FACT-CHECK-AGENT-STATUS.md`](FACT-CHECK-AGENT-STATUS.md): where Sprint 7, the fact-check agent, stands.
+3. [`CONTEXT.md`](CONTEXT.md) for background, then [`EXPLANATION.md`](EXPLANATION.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`SYSTEM.md`](SYSTEM.md), [`SECURITY.md`](SECURITY.md) and [`DECISIONS.md`](DECISIONS.md).
+
+Files 01–10 are historical snapshots of the Sprint 1–4 handoff, not the current state. Their claims were derived from the source files in `app/insights/` when they were written, and the code has changed since; for anything current, use the maintained documents above.

@@ -1,8 +1,13 @@
-Last verified: 2026-12-07, 71a8d74
+Last verified: 2026-12-14, 1e036fd
 # Architecture
 
 This document describes the code structure of VoiceIQ at commit
-`71a8d74`, the merge commit of pull request #25, which merged one docs
+`1e036fd`, the merge commit of pull request #27, which merged four
+commits (`25a0aab`, `d0a5c12`, `14e854c`, `3e6412f`: the README's
+quick start rewritten for a fresh clone and its follow-ups) into `main`
+at `d12f5c8`, the merge commit of pull request #26, which merged one
+docs commit (`4442636`) into `main` at `71a8d74`, the merge commit of
+pull request #25, which merged one docs
 commit (`8eea666`) into `main` at `78baf22`, the merge commit of pull
 request #24, which merged three docs commits (`74c6146`, `a7f4291`,
 `fa4f1b1`) into `main` at `2128cd3`, the merge commit of pull request
@@ -30,15 +35,17 @@ docs only). `b261ed4` closes AMB-29 in the harness: `report.py`'s
 `OPEN_RULINGS` is now empty, `client.py`'s NEEDS-OWNER(AMB-29) marker
 becomes a plain comment, and two tests change. `e8b76ca` adds the gold
 freeze files `cap-sessions.json` and `EXPECTED-FREEZE.json` to
-`app/evaluation/frozen/` and changes its README. Outside
+`app/evaluation/frozen/` and changes its README. Under `app/`,
+`25a0aab` changes only the docstring of `app/insight_main.py` (it names
+the routes the app mounts and port 8888; no line number moves). Outside
 `app/evaluation/gold/v1.0/`, the gold README, the four files `b261ed4`
-changes and the three `e8b76ca` changes, `app/` at `71a8d74` (as at
-`3605f7a`) equals `a67178a`'s.
+changes, the three `e8b76ca` changes and `app/insight_main.py`, `app/`
+at `1e036fd` equals `a67178a`'s.
 Pull request #14 (`bec15ec`) merged H5a's code, the claim-fidelity
 metrics, a first part of H5b and the fact-check demo, all under
 `app/evaluation/`, beside milestones H1 to H4b of the D6 bake-off
-harness. Outside `app/evaluation/`, `app/` is the same as at `631e658`,
-after pull request #13. This document shows how the packages fit
+harness. Outside `app/evaluation/`, `app/` at `bec15ec` was the same as
+at `631e658` (pull request #13). This document shows how the packages fit
 together, how data moves between them, where faults are contained, what
 is stored, and how to extend the system without breaking it.
 
@@ -723,19 +730,21 @@ silent, and missing tables are created.
 ## 9. Sprint 7 fact-check agent — planned, not built
 
 **Everything in this section is planned, not built.** No code of the
-fact-check agent exists at `71a8d74`. A search of `app/` at `efb1f03` found
+fact-check agent exists at `1e036fd`. A search of `app/` at `efb1f03` found
 no `/v2` route, no `fact_check_report` key and no `factcheck_agent_*` table;
-since then only `app/evaluation/` has changed, and its `bakeoff/` and `demo/`
-hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s. `a67178a`,
-merged by pull request #16, adds only data files under `app/`, in
+from then up to `1f6d793` only `app/evaluation/` changed, and its `bakeoff/`
+and `demo/` hold none of them at `1f6d793`, whose `app/` equals `bec15ec`'s.
+`a67178a`, merged by pull request #16, adds only data files under `app/`, in
 `app/evaluation/frozen/` and `app/evaluation/devset/`; `6f6e3ad`, merged
 by pull request #20 (`29775cd`), adds only the gold set v1.0 in
 `app/evaluation/gold/v1.0/` and changes the gold README; `b261ed4`,
 merged by pull request #22 (`3605f7a`), changes only a constant and
 comments in two harness modules (`report.py` and `client.py`) and two
-of their tests; and `e8b76ca`, merged by the same pull request, adds
+of their tests; `e8b76ca`, merged by the same pull request, adds
 only the two gold freeze files in `app/evaluation/frozen/` and changes
-its README. Outside them, `app/` at `71a8d74` equals `a67178a`'s.
+its README; and `25a0aab`, merged by pull request #27 (`1e036fd`),
+changes only the docstring of `app/insight_main.py`. Outside them,
+`app/` at `1e036fd` equals `a67178a`'s.
 The Phase 1 bake-off harness and the demo (section 2) are evaluation
 tooling, and the Sprint 7 diarization fixes (`9887e0b`, `670b4de`) change
 an existing service; none of them is part of the agent.
