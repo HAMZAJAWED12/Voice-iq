@@ -1,4 +1,4 @@
-Last verified: 2026-12-07, 71a8d74
+Last verified: 2026-12-14, 1e036fd
 # Project Context
 
 Background for people joining, reviewing or sponsoring VoiceIQ: what the
@@ -117,10 +117,12 @@ are commit dates; some ranges overlap.
 | 2026-12-02 | The docs that record pull request #22 (`d6f1093`), merged into `main` by pull request #23 (`2128cd3`); the first real bake-off run, on the night of 2026-12-02; its report (2026-12-06), which pins nothing under rule 5; and the senior sponsor's choice, on 2026-12-06, to revisit D6 by a new signed decision, with no runtime pin. | `d6f1093` to `2128cd3` |
 | 2026-12-06 | The docs that record pull request #23, the first real bake-off run, its report and the senior sponsor's choice to revisit D6 (`74c6146`), with two fix-ups (`a7f4291`, `fa4f1b1`), merged into `main` by pull request #24 (`78baf22`); and the new signed D6 decision of 2026-12-07 ([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)): nothing pinned now, and a second bake-off run with Qwen3-4B and Qwen3.5-4B only (Qwen3-8B dropped), on prompts redeveloped on non-gold synthetic material only and gated on a fresh sealed held-out set in place of gold v1.0, under criteria note S4, still to be signed. | `74c6146` to `78baf22` |
 | 2026-12-07 | The new signed D6 decision ([DECISIONS #58](DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4)), with the docs that record it and pull request #24 (`8eea666`), merged into `main` by pull request #25 (`71a8d74`). | `8eea666` to `71a8d74` |
+| 2026-12-07 to 12-14 | The docs that record pull request #25 (`4442636`), merged into `main` by pull request #26 (`d12f5c8`); and the README's quick start, rewritten for a fresh clone, with its Docker notes corrected after a second fresh-clone check and a security review (`25a0aab` to `3e6412f`), merged into `main` by pull request #27 (`1e036fd`). | `4442636` to `1e036fd` |
 
 Sprint and tier labels come from commit subjects and from the sprint table
 that CLAUDE.md held until `0ea4ddd`. The historical Sprint 1-4 view is
-[00-index.md](00-index.md) and [10-current-status.md](10-current-status.md).
+files 01-10, listed in [00-index.md](00-index.md);
+[10-current-status.md](10-current-status.md) is that set's sprint-by-sprint summary.
 Per-change detail is in [CHANGES.md](CHANGES.md).
 
 ---
@@ -132,7 +134,7 @@ language model, evidence retrieval, and verdicts that cite their evidence
 (the Sprint 7 row of the sprint table that CLAUDE.md held until `0ea4ddd`,
 line 90 at `c86f0fc`). It is planned, not built. The plan has eight phases,
 0 to 7 (source plan v1.1, 2026-09-04, named in
-[FACT-CHECK-AGENT-STATUS.md](FACT-CHECK-AGENT-STATUS.md) lines 8-9; "Phases
+[FACT-CHECK-AGENT-STATUS.md](FACT-CHECK-AGENT-STATUS.md) lines 13-14; "Phases
 0–7" in the same row).
 
 - **Phase 0, contract and scope lock**, is complete (signed 2026-10-19).
@@ -226,6 +228,11 @@ before any held-out row reaches a model; any later run first stops the
 WSL VM swapping ([FACT-CHECK-AGENT-STATUS.md](FACT-CHECK-AGENT-STATUS.md),
 *Next milestone*). Some values are still open
 ([FACTCHECK-AGENT-PHASE-0.md §8](FACTCHECK-AGENT-PHASE-0.md#8-exit-checklist)).
+`main` is at `1e036fd`: pull request #26 (`d12f5c8`) merged the docs
+that record pull request #25, and pull request #27 (`1e036fd`,
+2026-12-14) merged the README's quick start, rewritten for a fresh
+clone; under `app/`, pull request #27 changes only the docstring of
+`app/insight_main.py`.
 
 For live progress, the next milestone and its acceptance checks, read
 [FACT-CHECK-AGENT-STATUS.md](FACT-CHECK-AGENT-STATUS.md). This doc does not
@@ -285,4 +292,4 @@ Security controls and known limitations, in general terms, are in
 | [DECISIONS.md](DECISIONS.md) | Decisions made so far, with links to the register |
 | [CHANGES.md](CHANGES.md) | What changed, commit by commit |
 | [WORKFLOW.md](WORKFLOW.md) | How work is done in this repo |
-| [00-index.md](00-index.md) | Index of the historical Sprint 1-4 handoff set |
+| [00-index.md](00-index.md) | Start page of the docs: the maintained documents, a reading order, and the historical Sprint 1-4 handoff set (files 01-10) |

@@ -8,7 +8,7 @@ Audio Upload → Normalize (ffmpeg) → Quality Guardrails → Whisper ASR
             → Insight Engines → Fact-Check → Agent Brain → PDF + JSON Response
 ```
 
-Built as the Python audio-AI service of the VoiceIQ platform (an internship project at beepeeO; a separate Java action layer consumes this service's HMAC-signed callbacks).
+Built as the Python audio-AI service of the VoiceIQ platform (an internship project at beepeeO; a separate Java action layer consumes this service's HMAC-signed callbacks). Current status: see [Project status](#project-status).
 
 ## What it does
 
@@ -158,6 +158,16 @@ Dockerfile · docker-compose.yml
 - **Extraction vocabulary is English-only today.** The routing that selects a per-language vocabulary is in place and tested; the Urdu and Arabic tables are deliberately empty, because guessing terms in a language you don't speak produces confident, untraceable false positives. Non-English input falls back to English behaviour.
 - Diarization degrades with heavy overlap or noise; warnings make this visible instead of hiding it.
 - Results are decision support, not ground truth.
+
+## Project status
+
+- **Works today on `main`:** the audio pipeline (transcript, speakers, NLP enrichment, PDF report), the Insight Service's nine engines, live v1 fact-checking (claims checked against external sources), the Agent Brain and the security tier described above.
+- **In progress:** Sprint 7, a fact-check agent on an open-source language model, planned in eight phases (0 to 7).
+- **Phase 0 (contract and scope lock):** complete, signed on 2026-10-19.
+- **Phase 1 (model bake-off):** in progress. The gold set is frozen (v1.0), and the bake-off harness (milestones H1 to H5b) is built and has been used for one real run; an optional Markdown report renderer (H5c) and two memory-measurement tools are still to come (the JSON report is the report of record). The first bake-off run, on the night of 2026-12-02, pinned no model; a [signed decision of 2026-12-07](DOCS/DECISIONS.md#58-d6-revisited-a-second-bake-off-run-under-a-new-criteria-note-s4) calls for a second run, on redeveloped prompts and a fresh sealed held-out set, under a new criteria note (S4) that is still to be signed.
+- **Phases 2 to 7:** not started. No fact-check agent application code exists yet; the bake-off harness and the demo are evaluation tooling under `app/evaluation/`.
+- **Demo:** a fact-check demo on synthetic transcripts, on a model that is not pinned, was accepted by the project owner on 2026-11-28.
+- **More:** live status, progress and the next milestone: [`DOCS/FACT-CHECK-AGENT-STATUS.md`](DOCS/FACT-CHECK-AGENT-STATUS.md). The docs index, with a reading order: [`DOCS/00-index.md`](DOCS/00-index.md).
 
 ## Planned work
 

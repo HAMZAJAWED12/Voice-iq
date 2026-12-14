@@ -1,4 +1,4 @@
-Last verified: 2026-12-07, 71a8d74
+Last verified: 2026-12-14, 1e036fd
 # Changelog
 
 What changed in VoiceIQ, backfilled from git history. Newest first, grouped
@@ -22,10 +22,10 @@ Taken from git at write time.
 
 | Measure | Value | Command |
 |---|---|---|
-| Commits reachable from HEAD (`71a8d74`) | 295 | `git rev-list --count HEAD` |
-| Non-merge commits | 268 | `git rev-list --count --no-merges HEAD` |
-| Merge commits | 27 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`, `f7bc409`, `29775cd`, `626dca4`, `3605f7a`, `2128cd3`, `78baf22`, `71a8d74`) | `git rev-list --count --merges HEAD` |
-| Commits on `origin/main` (`71a8d74`) | 295 | `git rev-list --count origin/main` |
+| Commits reachable from HEAD (`1e036fd`) | 302 | `git rev-list --count HEAD` |
+| Non-merge commits | 273 | `git rev-list --count --no-merges HEAD` |
+| Merge commits | 29 (`032d822`, `49063bb`, `6e92898`, `4025199`, `c021e03`, `3a22ed2`, `a16f72c`, `c86f0fc`, `cbc3e2f`, `6534094`, `b2f32d1`, `0bd99d0`, `b7ec04f`, `efb1f03`, `631e658`, `bec15ec`, `d81e697`, `0138099`, `9aabbff`, `e2ef1ba`, `f7bc409`, `29775cd`, `626dca4`, `3605f7a`, `2128cd3`, `78baf22`, `71a8d74`, `d12f5c8`, `1e036fd`) | `git rev-list --count --merges HEAD` |
+| Commits on `origin/main` (`1e036fd`) | 302 | `git rev-list --count origin/main` |
 | Commits merged from `sprint7/doc-sync` by pull request #1 | 72 | `git rev-list --count 8fd3972..aa453f0` |
 | Commits merged from `sprint7/phase0-decisions` by pull request #2 | 2 | `git rev-list --count 49063bb..415dd88` |
 | Commits merged from `sprint7/diarization-fix` by pull request #3 | 2 | `git rev-list --count 6e92898..378d748` |
@@ -51,9 +51,11 @@ Taken from git at write time.
 | Commits merged from `sprint7/phase1-harness` by pull request #23 | 1 | `git rev-list --count 3605f7a..d6f1093` |
 | Commits merged from `sprint7/run1-result` by pull request #24 | 3 | `git rev-list --count 2128cd3..fa4f1b1` |
 | Commits merged from `sprint7/d6-revisited` by pull request #25 | 1 | `git rev-list --count 78baf22..8eea666` |
+| Commits merged from `sprint7/d6-merged` by pull request #26 | 1 | `git rev-list --count 71a8d74..4442636` |
+| Commits merged from `sprint7/submission-docs` by pull request #27 | 4 | `git rev-list --count d12f5c8..3e6412f` |
 | First commit | `f21300a`, 2026-02-10 | `git log --reverse --format="%h %ad" --date=short` |
 
-Each of the 295 commits reachable from HEAD is listed in exactly one row
+Each of the 302 commits reachable from HEAD is listed in exactly one row
 below; a few hashes also appear elsewhere as cross-references. Small
 commits of the same kind (wave-completion notes, a batch of stage
 extractions) share a row. Sections are ordered by their most recent
@@ -61,7 +63,8 @@ commit. Dates are author dates.
 
 | Section | Dates | Commits |
 |---|---|---|
-| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-12-07 | 54 |
+| [README quick start and Docker notes on `sprint7/submission-docs`](#readme-quick-start-and-docker-notes-on-sprint7submission-docs) | 2026-12-07 to 2026-12-14 | 5 |
+| [D6 bake-off harness on `sprint7/phase1-harness`](#d6-bake-off-harness-on-sprint7phase1-harness) | 2026-11-04 to 2026-12-07 | 56 |
 | [Docker image without the evaluation tooling on `sprint7/image-no-evaluation`](#docker-image-without-the-evaluation-tooling-on-sprint7image-no-evaluation) | 2026-11-28 | 3 |
 | [Fact-check demo on `sprint7/demo`](#fact-check-demo-on-sprint7demo) | 2026-11-27 to 2026-11-28 | 5 |
 | [Diarization login removal on `sprint7/diarization-no-login`](#diarization-login-removal-on-sprint7diarization-no-login) | 2026-10-24 to 2026-11-09 | 3 |
@@ -84,9 +87,32 @@ commit. Dates are author dates.
 | [Sprint 5: fact-check engine](#sprint-5-fact-check-engine) | 2026-05-03 | 2 |
 | [Initial code and Sprints 1 to 4](#initial-code-and-sprints-1-to-4) | 2026-02-10 to 2026-04-25 | 9 |
 
+## README quick start and Docker notes on `sprint7/submission-docs`
+
+5 commits, 2026-12-07 to 2026-12-14: 4 on `sprint7/submission-docs`,
+cut from `main` at `d12f5c8` (the merge commit of pull request #26),
+and the merge commit of pull request #27 (`1e036fd`), which merged them
+into `main` on 2026-12-14. A fresh-clone check on `d12f5c8` found that
+the README's Docker step failed on every new clone, because
+`docker-compose.yml` reads a `.env` file that the README never said to
+create. These commits rewrite the README's quick start, correct its
+Docker notes after a second fresh-clone check and a security review,
+and bring the Docker files' header comments, the ignore files,
+`.env.example`, one docstring, CLAUDE.md, SYSTEM.md and DATA-FLOW.md
+into line with it. Under `app/`, only the docstring of
+`app/insight_main.py` changes; no test count changes.
+
+| Date | Change | Commit |
+|---|---|---|
+| 2026-12-07 | The README's quick start is rewritten for a fresh clone: Python 3.10 to 3.14 for the lightweight service and tests and 3.10 to 3.12 for the full pipeline; venv steps; a first run (`/docs`, `/healthz`, a safe first call, and the API-key behaviour in each mode); the test command and its expected counts; the Docker steps, with `cp .env.example .env`; the full pipeline in its own environment; and clean-up steps. The engineering highlights drop the orchestrator coverage figure, which nothing can reproduce, because no requirements file installs a coverage tool, and the test-suite bullet stays on line 34 with its counts. The Dockerfile's and `docker-compose.yml`'s header comments match the image and the compose file; `.gitignore` and `.dockerignore` match `.venv*`; `.env.example` says the database default is relative to the working directory; the `app/insight_main.py` docstring names the routes it mounts and port 8888 (docstring only); and CLAUDE.md's Docker candidate now lists only a full-pipeline image. | `25a0aab` |
+| 2026-12-07 | SYSTEM.md is verified at `25a0aab`: its README citations are re-derived, and it gains the spaCy model, how `.env` is loaded, the model cache folders and the variables that move them, a row for the hosts the API docs pages load from, and more precise CI notes. DATA-FLOW.md gains a Summary row for the assets that a browser loads when it opens `/docs` or `/redoc` (no call content is sent; production hides both pages), and its "Nothing else egresses" line now says "from the service". Docs only. | `d0a5c12` |
+| 2026-12-13 | A fresh-clone re-check of the README's Docker steps on `d0a5c12` corrects three README lines, none of which moves: line 107 says that `docker compose down -v --rmi all` keeps Docker's build cache, which holds the base layers (it used to say the base image itself was kept), and gives `docker builder prune -a`; line 97 asks for the Compose plugin, v2 or later; and line 105 names `docker compose up` as the command that stops when `.env` is missing. Docs only. | `14e854c` |
+| 2026-12-13 | After a security review before the push, the README's Docker production step (line 105) asks for a long random value in `VOICEIQ_API_KEYS`, with a command that makes one, and for a reverse proxy that terminates TLS before the service is reached from other machines, with a link to SECURITY.md; line 85 marks the `my-key` example as a test value; and `docker-compose.yml` (line 13) and the Dockerfile header (line 17) ask for a long random key too. No line moves. Comments and docs only. | `3e6412f` |
+| 2026-12-14 | Pull request #27 merges `sprint7/submission-docs` into `main` (merge commit; the tree equals `3e6412f`), bringing the 4 commits `25a0aab`, `d0a5c12`, `14e854c` and `3e6412f`. With it, the rewritten README quick start is on `main`. | `1e036fd` |
+
 ## D6 bake-off harness on `sprint7/phase1-harness`
 
-54 commits, 2026-11-04 to 2026-12-07, in fourteen groups: 10 from a
+56 commits, 2026-11-04 to 2026-12-07, in fifteen groups: 10 from a
 branch cut from `main` at `c021e03` (three harness milestones, a merge
 of `main` into the branch, three docs commits and three commits that
 correct stale notes); the merge commit of pull request #8 (`6534094`),
@@ -121,9 +147,12 @@ branch after it was fast-forwarded from `f4d9758` to `3605f7a` on
 merged it into `main` on 2026-12-02; 4 more, the 3 docs commits on
 `sprint7/run1-result`, cut from `main` at `2128cd3`, and the merge
 commit of pull request #24 (`78baf22`), which merged them into `main`
-on 2026-12-06; and 2 more, the docs commit `8eea666` on
+on 2026-12-06; 2 more, the docs commit `8eea666` on
 `sprint7/d6-revisited`, cut from `main` at `78baf22`, and the merge
 commit of pull request #25 (`71a8d74`), which merged it into `main` on
+2026-12-07; and 2 more, the docs commit `4442636` on
+`sprint7/d6-merged`, cut from `main` at `71a8d74`, and the merge
+commit of pull request #26 (`d12f5c8`), which merged it into `main` on
 2026-12-07.
 Pull request #9 merged the first of the 4, a docs commit, into `main`
 on 2026-11-09. Pull request #10 merged the other 3 on 2026-11-10:
@@ -158,7 +187,8 @@ section's count in this file's table (`a7f4291`); and correct a
 timeline date, the Annex A size labels and a plural (`fa4f1b1`).
 The docs commit `8eea666` adds the new signed D6 decision
 (DECISIONS #58: a second bake-off run under a new criteria note S4)
-and records pull request #24.
+and records pull request #24. The docs commit `4442636` records pull
+request #25 on `main`.
 The harness is Phase 1 evaluation tooling in
 `app/evaluation/bakeoff/`, with its frozen inputs and the gold freeze
 in `app/evaluation/frozen/`, a synthetic dev set in
@@ -222,6 +252,8 @@ outside CI's pytest and mypy paths and linted by CI's ruff
 | 2026-12-06 | Pull request #24 merges `sprint7/run1-result` into `main` (merge commit; the tree equals `fa4f1b1`), bringing the 3 commits `74c6146`, `a7f4291` and `fa4f1b1`. With it, the record of the first bake-off run and DECISIONS #57 are on `main`. | `78baf22` |
 | 2026-12-07 | The new signed D6 decision, DECISIONS #58, with the docs that record it and pull request #24 on `main` at `78baf22`. After the first bake-off run pinned nothing, the senior sponsor chose rule 5 option (b) of criteria note S3, a new signed decision (DECISIONS #57); #58 is that decision. Nothing is pinned now, and no runtime pin is set. A second bake-off run compares Qwen3-4B and Qwen3.5-4B only (Qwen3-8B is dropped), on prompts redeveloped on non-gold synthetic material only, gated on a fresh sealed held-out set in place of gold v1.0, under criteria note S4, still to be signed before any held-out row reaches a model; every gate threshold, the model share, the score and the literal margin test are kept, and S4's margin governs that run. S3 stays as signed. Phase 1 stays not complete, and Phase 2 may proceed with Phase 1 shown as not complete. DECISIONS.md gains entry #58 and its Index row, and its Open decisions entry now names S4. In the PHASE-0 register, the D6 row records #58 and, with the exit checklist's D6 item, notes the amended margin clause. The status doc's branch and phase rows, Verified line, Completed, Remaining, Blockers, Next milestone and Acceptance evidence record #58 and point to S4 and the second run; the measured-baseline item stays open, and the percentage stays 6.94 %. This file gains rows for `74c6146`, `a7f4291`, `fa4f1b1` and `78baf22` and a counts row for pull request #24, with the counts at `78baf22`. CLAUDE.md's sprint status, CONTEXT.md (a timeline row and *Where the project is now*), EXPLANATION.md (the Sprint 7 row) and WORKFLOW.md (the branch and push rows, and the milestone loop) are brought up to date. The commit is the senior sponsor's signature of DECISIONS #58. Docs only. | `8eea666` |
 | 2026-12-07 | Pull request #25 merges `sprint7/d6-revisited` into `main` (merge commit; the tree equals `8eea666`), bringing the one commit `8eea666`. With it, DECISIONS #58 is on `main`. | `71a8d74` |
+| 2026-12-07 | The docs record pull request #25 on `main` at `71a8d74`. The status doc's branch row names `main` at `71a8d74`, records pull request #25, names `sprint7/d6-merged` for this commit and adds `sprint7/d6-revisited` to the remote branches; the phase row and the Completed item on DECISIONS #58 record the merge; the Verified line is at `71a8d74`; and Next milestone's memory-measurement sentence is in the past tense. The percentage stays 6.94 %. This file gains rows for `8eea666` and `71a8d74` and a counts row for pull request #25, with the counts at `71a8d74`; the harness section then counts 54. CLAUDE.md's sprint status, CONTEXT.md (a timeline row, the 2026-12-06 row's note that S4 is still to be signed, and *Where the project is now*), WORKFLOW.md (the branch and push rows, the test passage and the milestone loop) and ARCHITECTURE.md (the baseline commit and DECISIONS #58 in the harness part) are brought up to date. Docs only. | `4442636` |
+| 2026-12-07 | Pull request #26 merges `sprint7/d6-merged` into `main` (merge commit; the tree equals `4442636`), bringing the one commit `4442636`. | `d12f5c8` |
 
 ## Docker image without the evaluation tooling on `sprint7/image-no-evaluation`
 
@@ -705,8 +737,8 @@ gate. Labels in parentheses are the Tier 3 item ids from the commit subjects.
 9 commits, 2026-02-10 to 2026-04-25. Sprint scopes, from the sprint table
 that CLAUDE.md held until `0ea4ddd` (lines 79 to 82 at `c86f0fc`): 1, foundation engines; 2, escalation
 and inconsistency engines; 3, SQLite persistence and the Dockerfile; 4,
-handoff documentation. DOCS/00 to 10 (index:
-[00-index.md](00-index.md)) are the Sprint 1 to 4 snapshot.
+handoff documentation. DOCS/01 to 10 (listed in
+[00-index.md](00-index.md), now the docs' start page) are the Sprint 1 to 4 snapshot.
 
 | Date | Change | Commit |
 |---|---|---|
